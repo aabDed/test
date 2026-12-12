@@ -78,8 +78,20 @@ enum NativeGeometry {
         Key(w: 430, h: 932): Measured(rowPitch: 56, keyH: 45, bottom: 5, shiftW: 47),
         Key(w: 440, h: 956): Measured(rowPitch: 56, keyH: 45, bottom: 5, shiftW: 48.33),
     ]
-    /// 玻璃 iOS 26（iOS 26.2 模拟器实测）
-    static let glass26Table: [Key: Measured] = [:]
+    /// 玻璃 iOS 26（iOS 26.5 模拟器实测；375×667、402×874 另有 26.2 实测，相同）。和 iOS 27 的差别：全面屏小屏底行不伸出（底距 3；mini 2.6），
+    /// 大屏（≥ 414）末行底距 5（27 是 7）
+    static let glass26Table: [Key: Measured] = [
+        Key(w: 375, h: 667): Measured(rowPitch: 54, keyH: 42, bottom: 4, shiftW: 42),
+        Key(w: 375, h: 812): Measured(rowPitch: 56.25, keyH: 45.33, bottom: 2.6, shiftW: 41.83),
+        Key(w: 390, h: 844): Measured(rowPitch: 54, keyH: 43, bottom: 3, shiftW: 43.83),
+        Key(w: 393, h: 852): Measured(rowPitch: 54, keyH: 43, bottom: 3, shiftW: 44.17),
+        Key(w: 402, h: 874): Measured(rowPitch: 54, keyH: 43, bottom: 3, shiftW: 45.5),
+        Key(w: 414, h: 896): Measured(rowPitch: 56, keyH: 45, bottom: 5, shiftW: 47),
+        Key(w: 420, h: 912): Measured(rowPitch: 56, keyH: 45, bottom: 5, shiftW: 47.83),
+        Key(w: 428, h: 926): Measured(rowPitch: 56, keyH: 45, bottom: 5, shiftW: 48.83),
+        Key(w: 430, h: 932): Measured(rowPitch: 56, keyH: 45, bottom: 5, shiftW: 48.83),
+        Key(w: 440, h: 956): Measured(rowPitch: 56, keyH: 45, bottom: 5, shiftW: 50.17),
+    ]
     /// 玻璃 iOS 27 起（iOS 27.2 模拟器实测）
     static let glass27Table: [Key: Measured] = [
         Key(w: 375, h: 667): Measured(rowPitch: 54, keyH: 42, bottom: 4, shiftW: 42),
