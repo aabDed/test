@@ -29,7 +29,7 @@ final class KBTests: XCTestCase {
     func kbFrame() -> CGRect {
         let kb = app.keyboards.firstMatch
         if kb.exists, kb.frame.height > 50 { return kb.frame }
-        let l = app.staticTexts["kbframe"]
+        let l = app.staticTexts.matching(identifier: "kbframe").firstMatch
         if l.exists {
             let v = l.label.split(separator: ",").compactMap { Double($0) }
             if v.count == 4 { return CGRect(x: v[0], y: v[1], width: v[2], height: v[3]) }
@@ -43,9 +43,11 @@ final class KBTests: XCTestCase {
         let kb = app.keyboards.firstMatch
         let root: XCUIElement = kb.exists ? kb : app
         guard let snap = try? root.snapshot() else { return r }
+        // 第三方键盘：元素 frame 是扩展视图里的坐标（没加键盘在屏幕上的位置），按宿主报的键盘 frame 平移
+        let off: CGPoint = kb.exists ? .zero : { let f = kbFrame(); return CGPoint(x: f.minX, y: f.minY) }()
         func walk(_ e: XCUIElementSnapshot) {
             let id = e.identifier
-            if id.hasPrefix("kb_") { r.append(K(label: String(id.dropFirst(3)), frame: e.frame)) }
+            if id.hasPrefix("kb_") { r.append(K(label: String(id.dropFirst(3)), frame: e.frame.offsetBy(dx: off.x, dy: off.y))) }
             else if kb.exists, e.elementType == .key || e.elementType == .button, e.frame.width > 4 { r.append(K(label: e.label, frame: e.frame)) }
             e.children.forEach(walk)
         }
@@ -102,6 +104,23 @@ final class KBTests: XCTestCase {
         Thread.sleep(forTimeInterval: 0.8)
     }
 
+    /// 长按后横向拖 dx 点（选中弹出层里别的格子）再按住，按住期间截屏
+    func longPressDrag(_ name: String, _ p: CGPoint, _ dx: CGFloat) {
+        mark(name)
+        let t0 = Date()
+        let path = out + "/" + name
+        let timer = Timer(timeInterval: shotAt + 1.2, repeats: false) { [weak self] _ in
+            let png = XCUIScreen.main.screenshot().pngRepresentation
+            try? png.write(to: URL(fileURLWithPath: path + ".png"))
+            self?.log("shot \(name) timer \(String(format: "%.2f", Date().timeIntervalSince(t0)))")
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        at(p).press(forDuration: 1.0, thenDragTo: at(CGPoint(x: p.x + dx, y: p.y - 4)), withVelocity: .slow, thenHoldForDuration: hold)
+        log("released \(name) \(String(format: "%.2f", Date().timeIntervalSince(t0)))")
+        timer.invalidate()
+        Thread.sleep(forTimeInterval: 0.8)
+    }
+
     /// 导航：「>」分隔的几步，每步「|」分隔的候选标签
     func nav(_ s: String) {
         for step in s.split(separator: ">").map(String.init) {
@@ -150,6 +169,12 @@ final class KBTests: XCTestCase {
                 if let k = find(p[2]) { longPress(p[1], CGPoint(x: k.frame.midX, y: k.frame.midY)) }
                 else { log("lp: 没找到 \(p[2])") }
             case "lpxy": longPress(p[1], rel(p[2]))
+            case "lpdrag":
+                // lpdrag:名字:标签|候选,dx
+                let q = p[2], i = q.lastIndex(of: ",") ?? q.endIndex
+                let lab = String(q[..<i]), dx = i < q.endIndex ? Double(q[q.index(after: i)...]) ?? 0 : 0
+                if let k = find(lab) { longPressDrag(p[1], CGPoint(x: k.frame.midX, y: k.frame.midY), CGFloat(dx)) }
+                else { log("lpdrag: 没找到 \(lab)") }
             case "lpall":
                 // lpall:名字:回到这一页的导航（从字母页起，见 nav）。长按上屏后系统可能跳回字母页，每个键按之前检查、不在就重新导航
                 let back = p.count > 2 ? p[2] : ""

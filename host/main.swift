@@ -14,9 +14,11 @@ final class VC: UIViewController {
         kbLabel.accessibilityIdentifier = "kbframe"
         kbLabel.font = .systemFont(ofSize: 9); kbLabel.textColor = .clear
         view.addSubview(kbLabel)
-        NotificationCenter.default.addObserver(forName: UIResponder.keyboardDidShowNotification, object: nil, queue: .main) { [weak self] n in
-            guard let f = n.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
-            self?.kbLabel.text = "\(f.minX),\(f.minY),\(f.width),\(f.height)"
+        for name in [UIResponder.keyboardDidShowNotification, UIResponder.keyboardDidChangeFrameNotification] {
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] n in
+                guard let f = n.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
+                self?.kbLabel.text = "\(f.minX),\(f.minY),\(f.width),\(f.height)"
+            }
         }
     }
     override func viewDidLayoutSubviews() {
