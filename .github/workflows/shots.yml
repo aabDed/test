@@ -1,0 +1,44 @@
+name: shots
+# 模拟器里截 iPhone 竖屏键盘（系统原生英文键盘；有 kb/ 时也截测试键盘），推到 shots-<镜像>-<run_id> 分支并存 artifact。
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "机型@系统，逗号分隔"
+        default: "iPhone 16 Pro@18"
+      image:
+        description: "托管镜像（macos-15 / macos-26 / macos-14）"
+        default: "macos-15"
+      xcode:
+        description: "Xcode 版本前缀（空 = 最新正式版）"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ${{ inputs.image }}
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          X=$(ls -d /Applications/Xcode_${{ inputs.xcode }}*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$X"; xcodebuild -version
+          xcrun simctl list runtimes
+      - name: Build
+        run: sh build.sh
+      - name: Screenshots
+        run: python3 shot.py "${{ inputs.spec }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-${{ inputs.image }}-${{ github.run_id }}
+          path: shots
+      - name: Push to shots branch
+        if: always()
+        run: |
+          [ -d shots ] || exit 0
+          cd shots && git init -q && git checkout -q -b shots && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "shots ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "shots:shots-${{ inputs.image }}-${{ github.run_id }}"
