@@ -76,10 +76,41 @@ final class KBTests: XCTestCase {
         try? "\(Date().timeIntervalSince1970)".write(toFile: d + "/" + name + ".hold", atomically: true, encoding: .utf8)
         log("@@HOLD " + name)
     }
+    /// 按住期间截屏：外面 simctl io screenshot 会被按住的事件挡住（要等松手才返回），所以在测试里截——
+    /// 主线程 runloop 上的定时器（XCUITest 等事件完成时会转 runloop）和后台线程各截一张；外面另录整段视频兜底。
+    lazy var shotAt = Double(env["SHOT_AT"] ?? "") ?? 2.0
     func longPress(_ name: String, _ p: CGPoint) {
         mark(name)
+        let t0 = Date()
+        let path = out + "/" + name
+        let timer = Timer(timeInterval: shotAt, repeats: false) { [weak self] _ in
+            let png = XCUIScreen.main.screenshot().pngRepresentation
+            try? png.write(to: URL(fileURLWithPath: path + ".png"))
+            self?.log("shot \(name) timer \(String(format: "%.2f", Date().timeIntervalSince(t0)))")
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        if env["BG_SHOT"] == "1" {
+            DispatchQueue.global().asyncAfter(deadline: .now() + shotAt + 0.5) { [weak self] in
+                let png = XCUIScreen.main.screenshot().pngRepresentation
+                try? png.write(to: URL(fileURLWithPath: path + "_bg.png"))
+                self?.log("shot \(name) bg \(String(format: "%.2f", Date().timeIntervalSince(t0)))")
+            }
+        }
         at(p).press(forDuration: hold)
+        log("released \(name) \(String(format: "%.2f", Date().timeIntervalSince(t0)))")
+        timer.invalidate()
         Thread.sleep(forTimeInterval: 0.8)
+    }
+
+    /// 导航：「>」分隔的几步，每步「|」分隔的候选标签
+    func nav(_ s: String) {
+        for step in s.split(separator: ">").map(String.init) {
+            if let k = find(step) { at(CGPoint(x: k.frame.midX, y: k.frame.midY)).tap(); Thread.sleep(forTimeInterval: 0.8) }
+            else { log("nav: 没找到 \(step)") }
+        }
+    }
+    func present(_ k: K) -> Bool {
+        keys().contains { $0.label == k.label && abs($0.frame.midX - k.frame.midX) < 3 && abs($0.frame.midY - k.frame.midY) < 3 }
     }
 
     static func hex(_ s: String) -> String { s.unicodeScalars.map { String(format: "%04X", $0.value) }.joined(separator: "-") }
@@ -120,15 +151,16 @@ final class KBTests: XCTestCase {
                 else { log("lp: 没找到 \(p[2])") }
             case "lpxy": longPress(p[1], rel(p[2]))
             case "lpall":
-                let skip = Set((p.count > 2 ? p[2] : "").split(separator: ",").map(String.init))
+                // lpall:名字:回到这一页的导航（从字母页起，见 nav）。长按上屏后系统可能跳回字母页，每个键按之前检查、不在就重新导航
+                let back = p.count > 2 ? p[2] : ""
                 let page = keys()
-                let labels = Set(page.map(\.label))
-                for k in page where isSymbol(k.label) && !skip.contains(k.label) {
-                    // 上一个长按上屏后系统可能换了页：标签集变了就跳过并记下
-                    let now = Set(keys().map(\.label))
-                    if now != labels { log("lpall \(p[1]): 页面变了，停在 \(k.label)"); break }
+                for k in page where isSymbol(k.label) {
+                    if !present(k) { log("lpall \(p[1]): \(k.label) 不在，重新导航"); nav(back) }
+                    if !present(k) { log("lpall \(p[1]): \(k.label) 还是不在，跳过"); continue }
                     longPress(p[1] + "__" + Self.hex(k.label), CGPoint(x: k.frame.midX, y: k.frame.midY))
                 }
+                if !back.isEmpty, let first = page.first(where: { isSymbol($0.label) }), !present(first) { nav(back) }
+            case "nav": nav(p[1])
             default: log("未知步骤 " + step)
             }
         }

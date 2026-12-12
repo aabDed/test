@@ -27,6 +27,9 @@ on:
       plan_ours:
         description: "长按弹出层：测试键盘用的步骤（空 = 同 plan）"
         default: ""
+      plan_en:
+        description: "长按弹出层：系统英文键盘用的步骤（空 = 同 plan）"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -57,7 +60,7 @@ jobs:
       - name: Build UI tests
         if: ${{ inputs.which != '' }}
         run: |
-          brew install xcodegen >/dev/null 2>&1 || brew install xcodegen
+          brew install xcodegen ffmpeg >/dev/null 2>&1 || brew install xcodegen
           cd uitest && xcodegen generate && cd ..
           xcodebuild build-for-testing -project uitest/KBUITest.xcodeproj -scheme Dummy \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd 2>&1 | tail -40
@@ -70,6 +73,8 @@ jobs:
         env:
           PLAN: ${{ inputs.plan }}
           PLAN_OURS: ${{ inputs.plan_ours }}
+          PLAN_EN: ${{ inputs.plan_en }}
+          BG_SHOT: "1"
         run: python3 popup.py "${{ inputs.spec }}" "${{ inputs.which }}" "$PLAN" "$PLAN_OURS"
       - uses: actions/upload-artifact@v4
         if: always()
