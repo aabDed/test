@@ -9,21 +9,24 @@ import UIKit
 /// 2026-12-12（用户）：长按弹出层（AltPopup）里「全 / 半」角标，对齐系统简体拼音键盘。
 /// 念青五笔、念青拼音、念青仓颉三个仓库共用这一个文件，内容一致——改一处，三个仓库同步。
 ///
-/// 规则：同一个弹出层里，某个符号的全角和半角形态都在时，全角那格右上角标「全」、半角那格标「半」；
-/// 只有一种形态的符号不标。弹出层的大小、顺序、默认选中项都不动。
-/// 范围：只 iPhone 竖屏（applies）；iPad、横屏、Duo 内屏不加。
+/// 规则（用户 2026-12-12 定）：只给与当前键盘状态宽度不同的那一格标角标——
+///   中文状态：弹出层里的半角（英文）标点那格标「半」；英文状态：弹出层里的全角（中文）标点那格标「全」；
+///   与当前状态同宽的那格不标。只在同一个弹出层里同时有这个符号的另一种宽度时才标（只有一种形态的不标）。
+///   字母页、符号页、#+= 页、数字页都按它所处的中 / 英状态（调用方传 chinese）。
+/// 弹出层的大小、顺序、默认选中项都不动。范围：只 iPhone 竖屏（applies）；iPad、横屏、Duo 内屏不加。
 ///
-/// 位置、字号、字重、透明度来自模拟器截图实测（公开截图仓库 aabDed/test，fullhalf-badge-1212 分支的 popup.py；
-/// 测量记录见各仓库 docs/fullhalf/测量.md）。iOS 26 起一套（glass），iOS 18 及以下一套（classic），运行时按系统版本选。
-/// 颜色跟随主题：用该格文字色（未选中 = 主题 keyText，选中 = accentText）乘以系统量出的透明度。
+/// 位置、字号、字重、透明度来自模拟器截图实测（公开截图仓库 aabDed/test，fullhalf-badge-1212 分支的 popup.py）。
+/// iOS 26 起一套（glass），iOS 18 及以下一套（classic），运行时按系统版本选。
+/// 颜色跟随主题：用该格文字色（未选中 = 主题 keyText，选中 = accentText 或 keyText，见 Style）乘以系统量出的透明度。
 ///
 /// 纯判断（forms / style / frame）不依赖 UIKit：单元测试 tools/test/popupbadge（Linux 能跑）。
 enum PopupBadge {
     enum Form: Equatable { case full, half }
 
-    /// 全角 → 半角（同一个符号的两种宽度），同系统简体拼音键盘（iOS 18 / 26 截图逐个长按核对）：
-    /// 全角 ASCII 标点 U+FF01～U+FF5E 对应 U+0021～U+007E（不含字母、数字），另加 ￥（U+FFE5）↔ ¥（U+00A5）。
-    /// 系统不配对的：。和 .（. 的全角是 ．）、“ ” 和 "（" 的全角是 ＂）、‘ ’ 和 '、、和 \、《》【】—— … 等——这些不标。
+    /// 全角 → 半角（同一个符号的两种宽度）：
+    /// 全角 ASCII 标点 U+FF01～U+FF5E 对应 U+0021～U+007E（不含字母、数字）；￥（U+FFE5）↔ ¥（U+00A5）；
+    /// 引号（用户定，系统不配）：“ ” ↔ "，‘ ’ ↔ '（另外 ＂ ↔ "、＇ ↔ ' 本来就在 U+FF02 / U+FF07 里）。
+    /// 不配对：。和 .（. 的全角是 ．）、、和 \、《》【】—— … 等——这些不标。
     static let fullToHalf: [String: String] = {
         var m: [String: String] = [:]
         for v in 0xFF01...0xFF5E {
@@ -34,15 +37,22 @@ enum PopupBadge {
             m[String(fu)] = String(hu)
         }
         m["￥"] = "¥"
+        m["\u{201C}"] = "\""; m["\u{201D}"] = "\""      // “ ” → "
+        m["\u{2018}"] = "'"; m["\u{2019}"] = "'"          // ‘ ’ → '
         return m
     }()
 
-    /// 每格的角标：nil = 不标
-    static func forms(_ choices: [String]) -> [Form?] {
+    /// 每格的角标：nil = 不标。chinese = 弹出层所在键盘的中 / 英状态；nil = 不标（@键短语等不是符号的弹出层）
+    static func forms(_ choices: [String], chinese: Bool?) -> [Form?] {
+        guard let zh = chinese else { return choices.map { _ in nil } }
         let set = Set(choices)
         return choices.map { c in
+            if zh {
+                // 中文状态：半角那格，且同一层里有它的某个全角形态
+                return fullToHalf.contains(where: { $0.value == c && set.contains($0.key) }) ? .half : nil
+            }
+            // 英文状态：全角那格，且同一层里有它的半角形态
             if let h = fullToHalf[c], set.contains(h) { return .full }
-            if fullToHalf.contains(where: { $0.value == c && set.contains($0.key) }) { return .half }
             return nil
         }
     }
@@ -69,18 +79,26 @@ enum PopupBadge {
         var selectedAccent: Bool
     }
 
-    /// iOS 26 起（glass）/ iOS 18 及以下（classic），浅色 / 深色（深色 = 主题文字是浅色）
-    static func style(osMajor: Int, dark: Bool) -> Style {
+    /// iOS 26 起（glass）/ iOS 18 及以下（classic），浅色 / 深色（深色 = 主题文字是浅色）；
+    /// compact = 小屏（屏宽 ≤ 375pt，如 iPhone SE / 13 mini）：iOS 18 及以下原生角标位置不同（SE 实测），iOS 26 大小屏一样
+    static func style(osMajor: Int, dark: Bool, compact: Bool = false) -> Style {
         if osMajor >= 26 {
             return dark ? glassDark : glassLight
         }
+        if compact { return dark ? classicDarkCompact : classicLightCompact }
         return dark ? classicDark : classicLight
     }
-    // 实测（iPhone 16 Pro Max 440×956 / iPhone SE 375×667，模拟器 iOS 18.6 / 26.5），见测量.md
-    static let classicLight = Style(right: 5, top: 4.33, size: 10, weight: 0, alpha: 0.40, selectedAlpha: 1, selectedAccent: true)
-    static let classicDark = Style(right: 5, top: 4.33, size: 10, weight: 0, alpha: 0.77, selectedAlpha: 1, selectedAccent: true)
-    static let glassLight = Style(right: 2.67, top: 1.67, size: 10, weight: 0, alpha: 0.455, selectedAlpha: 0.31, selectedAccent: false)
-    static let glassDark = Style(right: 2.67, top: 1.67, size: 10, weight: 0, alpha: 0.537, selectedAlpha: 0.537, selectedAccent: false)
+    // 系统原生实测（模拟器 iOS 18.6 / 26.5，iPhone 16 Pro Max 440×956 @3x、iPhone SE 3 375×667 @2x，浅 / 深色；测量.md）：
+    //   iOS 26：墨迹右 / 上离格子右 / 上 2.67 / 1.67pt（SE 2.5 / 1.5，同值按 2x 取整），墨迹约 9×9pt；
+    //           未选中 = 文字色 × 0.454（浅）/ × 0.537（深）；选中格（蓝底）浅色 = 黑 × 0.39，深色 = 白 × 0.52（都是文字色）。
+    //   iOS 18：大屏 5.0 / 4.33pt，SE 4.5 / 4.5pt，墨迹约 9×9pt；未选中 = 文字色 × 0.40（浅）/ × 0.78（深）；选中格 = 白（选中文字色）不透明。
+    // 下面 right / top 是设定值：按我们的截图校准过（UILabel 字形落到像素格时有约 1px 偏差），使量出的墨迹位置对上上面的原生值。
+    static let classicLight = Style(right: 4.67, top: 4.33, size: 10, weight: 0, alpha: 0.40, selectedAlpha: 1, selectedAccent: true)
+    static let classicDark = Style(right: 4.67, top: 4.33, size: 10, weight: 0, alpha: 0.78, selectedAlpha: 1, selectedAccent: true)
+    static let classicLightCompact = Style(right: 4.5, top: 4.5, size: 10, weight: 0, alpha: 0.40, selectedAlpha: 1, selectedAccent: true)
+    static let classicDarkCompact = Style(right: 4.5, top: 4.5, size: 10, weight: 0, alpha: 0.78, selectedAlpha: 1, selectedAccent: true)
+    static let glassLight = Style(right: 2.34, top: 1.34, size: 10, weight: 0, alpha: 0.454, selectedAlpha: 0.39, selectedAccent: false)
+    static let glassDark = Style(right: 2.34, top: 1.34, size: 10, weight: 0, alpha: 0.537, selectedAlpha: 0.52, selectedAccent: false)
 
     /// 汉字墨迹在系统字体行框里的位置（相对字号）：墨迹上沿离行框顶 inkTop×size，墨迹右沿离字宽右边 inkRight×size。
     /// 苹方「全」「半」实测（UILabel sizeToFit 的行框）。
@@ -100,16 +118,19 @@ extension PopupBadge {
     /// 系统主版本（运行时）
     static var osMajor: Int { ProcessInfo.processInfo.operatingSystemVersion.majorVersion }
 
+    /// 小屏（SE / mini）：屏宽 ≤ 375pt
+    static var compactHere: Bool { min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) <= 375 }
+
     /// 当前是否该加角标（iPhone 竖屏）
     static var enabledHere: Bool {
         let b = UIScreen.main.bounds
         return applies(isPad: UIDevice.current.userInterfaceIdiom == .pad, screenWidth: b.width, screenHeight: b.height)
     }
 
-    /// 给弹出层每格建角标标签（不该加的格子 = nil）；调用方 addSubview（加在格子标签之后，盖在上面）
-    static func makeLabels(for choices: [String]) -> [UILabel?] {
+    /// 给弹出层每格建角标标签（不该加的格子 = nil；chinese 见 forms）；调用方 addSubview（加在格子标签之后，盖在上面）
+    static func makeLabels(for choices: [String], chinese: Bool?) -> [UILabel?] {
         guard enabledHere else { return choices.map { _ in nil } }
-        return forms(choices).map { f in
+        return forms(choices, chinese: chinese).map { f in
             guard let f else { return nil }
             let l = UILabel()
             l.text = text(f)
@@ -129,7 +150,7 @@ extension PopupBadge {
     /// 排角标：cell = 这一格在弹出层里的 frame；keyText / accentText = 主题的按键文字色 / 选中文字色
     static func update(_ badge: UILabel?, cell: CGRect, keyText: UIColor, accentText: UIColor, selected: Bool) {
         guard let b = badge else { return }
-        let s = style(osMajor: osMajor, dark: isDark(keyText: keyText))
+        let s = style(osMajor: osMajor, dark: isDark(keyText: keyText), compact: compactHere)
         let base = selected && s.selectedAccent ? accentText : keyText
         var r: CGFloat = 0, g: CGFloat = 0, bl: CGFloat = 0, a: CGFloat = 1
         base.getRed(&r, green: &g, blue: &bl, alpha: &a)

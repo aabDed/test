@@ -28,7 +28,8 @@ final class AltPopup: UIView {
         return w
     }
 
-    init(choices: [String], cellW: CGFloat, theme: Theme, selected sel: Int = 0, wide: Set<Int> = [], maxWidth: CGFloat = 0) {
+    init(choices: [String], cellW: CGFloat, theme: Theme, selected sel: Int = 0, wide: Set<Int> = [], maxWidth: CGFloat = 0,
+         chinese: Bool? = nil) {
         self.choices = choices
         self.cellW = cellW
         self.widths = AltPopup.cellWidths(choices, cellW: cellW, wide: wide, maxWidth: maxWidth)
@@ -53,7 +54,7 @@ final class AltPopup: UIView {
             addSubview(l)
             cells.append(l)
         }
-        badges = PopupBadge.makeLabels(for: choices)
+        badges = PopupBadge.makeLabels(for: choices, chinese: chinese)   // chinese：所在键盘的中 / 英状态（nil = 不标）
         badges.forEach { if let b = $0 { addSubview(b) } }
         select(sel)
     }

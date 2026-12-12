@@ -278,7 +278,7 @@ final class KeysView: UIView {
         let key = rows[k.0][k.1], f = caps[k.0][k.1].frame
         let cw = key.alts.contains(where: { $0.count > 2 }) ? 54 : max(30, min(f.width, 44))
         let sel = max(0, min(key.alts.count - 1, key.altDefault))
-        let p = AltPopup(choices: key.alts, cellW: cw, theme: theme, selected: sel)
+        let p = AltPopup(choices: key.alts, cellW: cw, theme: theme, selected: sel, chinese: chinese)   // 正式键盘：符号页 symChinese，其余 chinese
         let w = p.preferredWidth, h = f.height + 8
         var x = f.midX - p.cellWidth(sel) / 2 - p.cellX(sel)
         x = min(max(x, 0), bounds.width - w)
