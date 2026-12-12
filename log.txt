@@ -1,0 +1,276 @@
+[1s] $ xcrun simctl list devicetypes -j
+ "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Watch Series 3 (38mm).simdevicetype",
+      "maxRuntimeVersion" : 589823,
+      "maxRuntimeVersionString" : "8.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-3-38mm",
+      "modelIdentifier" : "Watch3,3",
+      "minRuntimeVersionString" : "4.0.0",
+      "minRuntimeVersion" : 262144,
+      "name" : "Apple Watch Series 3 (38mm)"
+    },
+    {
+      "productFamily" : "Apple Watch",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Watch Series 2 (42mm).simdevicetype",
+      "maxRuntimeVersion" : 458751,
+      "maxRuntimeVersionString" : "6.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-2-42mm",
+      "modelIdentifier" : "Watch2,4",
+      "minRuntimeVersionString" : "3.0.0",
+      "minRuntimeVersion" : 196608,
+      "name" : "Apple Watch Series 2 (42mm)"
+    },
+    {
+      "productFamily" : "Apple Watch",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Watch Series 2 (38mm).simdevicetype",
+      "maxRuntimeVersion" : 458751,
+      "maxRuntimeVersionString" : "6.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-2-38mm",
+      "modelIdentifier" : "Watch2,3",
+      "minRuntimeVersionString" : "3.0.0",
+      "minRuntimeVersion" : 196608,
+      "name" : "Apple Watch Series 2 (38mm)"
+    },
+    {
+      "productFamily" : "Apple Vision",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+      "maxRuntimeVersion" : 4294967295,
+      "maxRuntimeVersionString" : "65535.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+      "modelIdentifier" : "RealityDevice14,1",
+      "minRuntimeVersionString" : "3.0.0",
+      "minRuntimeVersion" : 196608,
+      "name" : "Apple Vision Pro"
+    },
+    {
+      "productFamily" : "Apple Vision",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro (at 2732x2048).simdevicetype",
+      "maxRuntimeVersion" : 156416,
+      "maxRuntimeVersionString" : "2.99.0",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro",
+      "modelIdentifier" : "RealityDevice14,1",
+      "minRuntimeVersionString" : "1.0.0",
+      "minRuntimeVersion" : 65536,
+      "name" : "Apple Vision Pro (at 2732x2048)"
+    },
+    {
+      "productFamily" : "iPhone",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/iPod touch (7th generation).simdevicetype",
+      "maxRuntimeVersion" : 1048575,
+      "maxRuntimeVersionString" : "15.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.iPod-touch--7th-generation-",
+      "modelIdentifier" : "iPod9,1",
+      "minRuntimeVersionString" : "12.3.1",
+      "minRuntimeVersion" : 787201,
+      "name" : "iPod touch (7th generation)"
+    }
+  ]
+}
+
+[1s] $ xcrun simctl list runtimes -j
+imulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+          "name" : "Apple Vision Pro",
+          "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+          "productFamily" : "Apple Vision"
+        }
+      ],
+      "identifier" : "com.apple.CoreSimulator.SimRuntime.xrOS-26-2",
+      "platform" : "xrOS",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23N301\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.2.simruntime",
+      "runtimeRoot" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23N301\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.2.simruntime\/Contents\/Resources\/RuntimeRoot",
+      "lastUsage" : {
+        "arm64" : "0001-01-01T00:00:00Z"
+      },
+      "name" : "visionOS 26.2"
+    },
+    {
+      "isAvailable" : true,
+      "version" : "26.4.1",
+      "isInternal" : false,
+      "buildversion" : "23O249a",
+      "supportedArchitectures" : [
+        "arm64"
+      ],
+      "supportedDeviceTypes" : [
+        {
+          "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+          "name" : "Apple Vision Pro",
+          "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+          "productFamily" : "Apple Vision"
+        }
+      ],
+      "identifier" : "com.apple.CoreSimulator.SimRuntime.xrOS-26-4",
+      "platform" : "xrOS",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23O249a\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.4.simruntime",
+      "runtimeRoot" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23O249a\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.4.simruntime\/Contents\/Resources\/RuntimeRoot",
+      "lastUsage" : {
+        "arm64" : "0001-01-01T00:00:00Z"
+      },
+      "name" : "visionOS 26.4"
+    },
+    {
+      "isAvailable" : true,
+      "version" : "26.5",
+      "isInternal" : false,
+      "buildversion" : "23O470",
+      "supportedArchitectures" : [
+        "arm64"
+      ],
+      "supportedDeviceTypes" : [
+        {
+          "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+          "name" : "Apple Vision Pro",
+          "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+          "productFamily" : "Apple Vision"
+        }
+      ],
+      "identifier" : "com.apple.CoreSimulator.SimRuntime.xrOS-26-5",
+      "platform" : "xrOS",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23O470\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.5.simruntime",
+      "runtimeRoot" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23O470\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.5.simruntime\/Contents\/Resources\/RuntimeRoot",
+      "lastUsage" : {
+        "arm64" : "0001-01-01T00:00:00Z"
+      },
+      "name" : "visionOS 26.5"
+    }
+  ]
+}
+
+[1s] $ xcodebuild -version
+Xcode 26.6
+Build version 17F113
+
+[1s] $ defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+
+[2s] $ xcrun simctl create pop com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max com.apple.CoreSimulator.SimRuntime.iOS-26-5
+5716A655-108F-4248-A77A-F3B98CD76051
+
+[4s] $ xcrun simctl boot 5716A655-108F-4248-A77A-F3B98CD76051
+
+[159s] $ xcrun simctl bootstatus 5716A655-108F-4248-A77A-F3B98CD76051 -b
+:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:42 seconds
+
+[2026-12-12 14:13:30 +0000] Status=2, isTerminal=NO, Elapsed=01:49.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:43 seconds
+
+[2026-12-12 14:13:31 +0000] Status=2, isTerminal=NO, Elapsed=01:50.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:44 seconds
+
+[2026-12-12 14:13:32 +0000] Status=2, isTerminal=NO, Elapsed=01:51.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:45 seconds
+
+[2026-12-12 14:13:33 +0000] Status=2, isTerminal=NO, Elapsed=01:52.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:46 seconds
+
+[2026-12-12 14:13:34 +0000] Status=2, isTerminal=NO, Elapsed=01:53.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:47 seconds
+
+[2026-12-12 14:13:35 +0000] Status=2, isTerminal=NO, Elapsed=01:54.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:48 seconds
+
+[2026-12-12 14:13:39 +0000] Status=2, isTerminal=NO, Elapsed=01:58.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:49 seconds
+
+[2026-12-12 14:13:42 +0000] Status=2, isTerminal=NO, Elapsed=02:00.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:52 seconds
+
+[2026-12-12 14:13:44 +0000] Status=2, isTerminal=NO, Elapsed=02:03.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.CloudTabsMigrator.migrator (CloudTabsMigrator.migrator)
+		Migration Elapsed:01:54 seconds
+
+[2026-12-12 14:13:50 +0000] Status=2, isTerminal=NO, Elapsed=02:08.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.PreferencesMigrator (PreferencesMigrator.migrator)
+		Migration Elapsed:01:57 seconds
+
+[2026-12-12 14:13:51 +0000] Status=4, isTerminal=NO, Elapsed=02:10.
+	Waiting on System App
+
+[2026-12-12 14:13:52 +0000] Status=4, isTerminal=NO, Elapsed=02:11.
+	Waiting on System App
+
+[2026-12-12 14:13:52 +0000] Status=4, isTerminal=NO, Elapsed=02:11.
+	Waiting on System App
+
+[2026-12-12 14:13:53 +0000] Status=4, isTerminal=NO, Elapsed=02:12.
+	Waiting on System App
+
+[2026-12-12 14:13:54 +0000] Status=4, isTerminal=NO, Elapsed=02:13.
+	Waiting on System App
+
+[2026-12-12 14:13:56 +0000] Status=4, isTerminal=NO, Elapsed=02:14.
+	Waiting on System App
+
+[2026-12-12 14:13:57 +0000] Status=4, isTerminal=NO, Elapsed=02:15.
+	Waiting on System App
+
+[2026-12-12 14:14:06 +0000] Status=4294967295, isTerminal=YES, Elapsed=02:24.
+	Finished
+
+
+[226s] $ xcrun simctl install 5716A655-108F-4248-A77A-F3B98CD76051 build/Host.app
+
+[231s] $ xcrun simctl spawn 5716A655-108F-4248-A77A-F3B98CD76051 defaults write -g AppleLanguages -array zh-Hans-CN en-US
+
+[232s] $ xcrun simctl spawn 5716A655-108F-4248-A77A-F3B98CD76051 defaults write -g AppleLocale zh_CN
+
+[233s] $ xcrun simctl spawn 5716A655-108F-4248-A77A-F3B98CD76051 defaults write -g AppleKeyboards -array zh_Hans-Pinyin@sw=Pinyin-Simplified;hw=Automatic emoji@sw=Emoji
+
+[234s] $ xcrun simctl spawn 5716A655-108F-4248-A77A-F3B98CD76051 defaults write -g AppleKeyboardsExpanded -int 1
+
+[236s] $ xcrun simctl spawn 5716A655-108F-4248-A77A-F3B98CD76051 defaults write -g KeyboardLastUsed -string zh_Hans-Pinyin@sw=Pinyin-Simplified;hw=Automatic
+
+[237s] $ xcrun simctl spawn 5716A655-108F-4248-A77A-F3B98CD76051 defaults write com.apple.Preferences KeyboardLastUsed -string zh_Hans-Pinyin@sw=Pinyin-Simplified;hw=Automatic
+
+[238s] $ xcrun simctl spawn 5716A655-108F-4248-A77A-F3B98CD76051 defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+
+[238s] $ xcrun simctl spawn 5716A655-108F-4248-A77A-F3B98CD76051 defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true
+
+[239s] $ xcrun simctl spawn 5716A655-108F-4248-A77A-F3B98CD76051 defaults write com.apple.Preferences KeyboardPrediction -bool true
+
+[243s] $ xcrun simctl shutdown 5716A655-108F-4248-A77A-F3B98CD76051
+
+[246s] $ xcrun simctl boot 5716A655-108F-4248-A77A-F3B98CD76051
+
+[282s] $ xcrun simctl bootstatus 5716A655-108F-4248-A77A-F3B98CD76051 -b
+Monitoring boot status for pop (5716A655-108F-4248-A77A-F3B98CD76051).
+Device already booted, nothing to do.
+
+
+[294s] $ xcrun simctl status_bar 5716A655-108F-4248-A77A-F3B98CD76051 override --time 9:41 --batteryState charged --batteryLevel 100
+
+[295s] $ xcrun simctl ui 5716A655-108F-4248-A77A-F3B98CD76051 appearance light
+
+[522s] $ xcrun simctl ui 5716A655-108F-4248-A77A-F3B98CD76051 appearance dark
+
+[530s] $ xcrun simctl io 5716A655-108F-4248-A77A-F3B98CD76051 screenshot /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__002D.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: FEDA4740-E1D7-40F5-A209-7B7B4610F177 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__002D.png
+
+[587s] $ xcrun simctl io 5716A655-108F-4248-A77A-F3B98CD76051 screenshot /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__002D.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: FEDA4740-E1D7-40F5-A209-7B7B4610F177 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__002D.png
+
+[614s] $ xcrun simctl shutdown 5716A655-108F-4248-A77A-F3B98CD76051
+
+[614s] $ xcrun simctl delete 5716A655-108F-4248-A77A-F3B98CD76051
+

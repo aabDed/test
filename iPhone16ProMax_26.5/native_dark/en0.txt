@@ -1,0 +1,23 @@
+kbframe (0.0, 610.0, 440.0, 346.0)
+
+==== tree
+Optional(Attributes: Application, 0x11781fd40, pid: 11915, label: 'Host'
+Element subtree:
+ →Application, 0x11781fd40, pid: 11915, label: 'Host'
+    Window (Main), 0x11781f0c0, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x11781cc80, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x11781c640, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x11781c3c0, {{0.0, 0.0}, {440.0, 956.0}}
+            TextField, 0x11781fac0, {{20.0, 102.0}, {400.0, 44.0}}, placeholderValue: 'Type here', value: -
+            StaticText, 0x11781ef80, {{20.0, 152.0}, {400.0, 12.0}}, identifier: 'kbframe', label: '0.0,610.0,440.0,346.0'
+    Window, 0x11781f980, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x11781c140, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x11781fe80, {{0.0, 0.0}, {440.0, 956.0}}
+Path to element:
+ →Application, 0x11781fd40, pid: 11915, label: 'Host'
+Query chain:
+ →Find: Application 'test.geom.host'
+  Output: {
+    Application, 0x11781c280, pid: 11915, label: 'Host'
+  }
+)

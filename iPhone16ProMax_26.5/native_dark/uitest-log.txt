@@ -1,0 +1,12 @@
+plan: dump:zh0;tap:123|数字|更多|more|Numbers;dump:num;lpall:num;tap:#+=|符号|more|Symbols;dump:sym;tap:ABC|拼音|返回|字母|letters;dump:back;tap:英|中/英|English|英文|中英|中;dump:en0
+dump zh0: 31 keys
+tap 数字
+dump num: 31 keys
+@@HOLD num__002D
+lpall num: 页面变了，停在 /
+tap: 没找到 #+=|符号|more|Symbols
+dump sym: 0 keys
+tap: 没找到 ABC|拼音|返回|字母|letters
+dump back: 0 keys
+tap: 没找到 英|中/英|English|英文|中英|中
+dump en0: 0 keys
