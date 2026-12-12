@@ -1,0 +1,8 @@
+plan: dump:en0;lp:enL_e:e;tap:数字|123|more|更多;dump:num;lpall:num:数字|123|more|更多;nav:数字|123|more|更多;tap:符号|#+=|symbols|更多符号;dump:sym;lpall:sym:数字|123|more|更多>符号|#+=|symbols|更多符号
+dump en0: 32 keys
+lp: 没找到 e
+tap: 没找到 数字|123|more|更多
+dump num: 32 keys
+nav: 没找到 数字|123|more|更多
+tap: 没找到 符号|#+=|symbols|更多符号
+dump sym: 32 keys

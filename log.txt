@@ -1,0 +1,465 @@
+[2s] $ xcrun simctl list devicetypes -j
+ "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Watch Series 3 (38mm).simdevicetype",
+      "maxRuntimeVersion" : 589823,
+      "maxRuntimeVersionString" : "8.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-3-38mm",
+      "modelIdentifier" : "Watch3,3",
+      "minRuntimeVersionString" : "4.0.0",
+      "minRuntimeVersion" : 262144,
+      "name" : "Apple Watch Series 3 (38mm)"
+    },
+    {
+      "productFamily" : "Apple Watch",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Watch Series 2 (42mm).simdevicetype",
+      "maxRuntimeVersion" : 458751,
+      "maxRuntimeVersionString" : "6.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-2-42mm",
+      "modelIdentifier" : "Watch2,4",
+      "minRuntimeVersionString" : "3.0.0",
+      "minRuntimeVersion" : 196608,
+      "name" : "Apple Watch Series 2 (42mm)"
+    },
+    {
+      "productFamily" : "Apple Watch",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Watch Series 2 (38mm).simdevicetype",
+      "maxRuntimeVersion" : 458751,
+      "maxRuntimeVersionString" : "6.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-2-38mm",
+      "modelIdentifier" : "Watch2,3",
+      "minRuntimeVersionString" : "3.0.0",
+      "minRuntimeVersion" : 196608,
+      "name" : "Apple Watch Series 2 (38mm)"
+    },
+    {
+      "productFamily" : "Apple Vision",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+      "maxRuntimeVersion" : 4294967295,
+      "maxRuntimeVersionString" : "65535.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+      "modelIdentifier" : "RealityDevice14,1",
+      "minRuntimeVersionString" : "3.0.0",
+      "minRuntimeVersion" : 196608,
+      "name" : "Apple Vision Pro"
+    },
+    {
+      "productFamily" : "Apple Vision",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro (at 2732x2048).simdevicetype",
+      "maxRuntimeVersion" : 156416,
+      "maxRuntimeVersionString" : "2.99.0",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro",
+      "modelIdentifier" : "RealityDevice14,1",
+      "minRuntimeVersionString" : "1.0.0",
+      "minRuntimeVersion" : 65536,
+      "name" : "Apple Vision Pro (at 2732x2048)"
+    },
+    {
+      "productFamily" : "iPhone",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/iPod touch (7th generation).simdevicetype",
+      "maxRuntimeVersion" : 1048575,
+      "maxRuntimeVersionString" : "15.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.iPod-touch--7th-generation-",
+      "modelIdentifier" : "iPod9,1",
+      "minRuntimeVersionString" : "12.3.1",
+      "minRuntimeVersion" : 787201,
+      "name" : "iPod touch (7th generation)"
+    }
+  ]
+}
+
+[3s] $ xcrun simctl list runtimes -j
+imulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+          "name" : "Apple Vision Pro",
+          "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+          "productFamily" : "Apple Vision"
+        }
+      ],
+      "identifier" : "com.apple.CoreSimulator.SimRuntime.xrOS-26-2",
+      "platform" : "xrOS",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23N301\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.2.simruntime",
+      "runtimeRoot" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23N301\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.2.simruntime\/Contents\/Resources\/RuntimeRoot",
+      "lastUsage" : {
+        "arm64" : "0001-01-01T00:00:00Z"
+      },
+      "name" : "visionOS 26.2"
+    },
+    {
+      "isAvailable" : true,
+      "version" : "26.4.1",
+      "isInternal" : false,
+      "buildversion" : "23O249a",
+      "supportedArchitectures" : [
+        "arm64"
+      ],
+      "supportedDeviceTypes" : [
+        {
+          "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+          "name" : "Apple Vision Pro",
+          "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+          "productFamily" : "Apple Vision"
+        }
+      ],
+      "identifier" : "com.apple.CoreSimulator.SimRuntime.xrOS-26-4",
+      "platform" : "xrOS",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23O249a\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.4.simruntime",
+      "runtimeRoot" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23O249a\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.4.simruntime\/Contents\/Resources\/RuntimeRoot",
+      "lastUsage" : {
+        "arm64" : "0001-01-01T00:00:00Z"
+      },
+      "name" : "visionOS 26.4"
+    },
+    {
+      "isAvailable" : true,
+      "version" : "26.5",
+      "isInternal" : false,
+      "buildversion" : "23O470",
+      "supportedArchitectures" : [
+        "arm64"
+      ],
+      "supportedDeviceTypes" : [
+        {
+          "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+          "name" : "Apple Vision Pro",
+          "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+          "productFamily" : "Apple Vision"
+        }
+      ],
+      "identifier" : "com.apple.CoreSimulator.SimRuntime.xrOS-26-5",
+      "platform" : "xrOS",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23O470\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.5.simruntime",
+      "runtimeRoot" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23O470\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.5.simruntime\/Contents\/Resources\/RuntimeRoot",
+      "lastUsage" : {
+        "arm64" : "0001-01-01T00:00:00Z"
+      },
+      "name" : "visionOS 26.5"
+    }
+  ]
+}
+
+[3s] $ xcodebuild -version
+Xcode 26.6
+Build version 17F113
+
+[3s] $ defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+
+[3s] $ xcrun simctl create pop com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max com.apple.CoreSimulator.SimRuntime.iOS-26-5
+7BF645AF-4CAC-4373-B4A7-FABFB4C40D20
+
+[7s] $ xcrun simctl boot 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20
+
+[107s] $ xcrun simctl bootstatus 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 -b
+psed=01:11.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:01:03 seconds
+
+[2026-12-12 14:29:17 +0000] Status=2, isTerminal=NO, Elapsed=01:12.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:01:04 seconds
+
+[2026-12-12 14:29:18 +0000] Status=2, isTerminal=NO, Elapsed=01:13.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:01:05 seconds
+
+[2026-12-12 14:29:19 +0000] Status=2, isTerminal=NO, Elapsed=01:14.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:01:06 seconds
+
+[2026-12-12 14:29:20 +0000] Status=2, isTerminal=NO, Elapsed=01:15.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:01:07 seconds
+
+[2026-12-12 14:29:26 +0000] Status=2, isTerminal=NO, Elapsed=01:20.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.securityd.KeychainMigrator (KeychainMigrator.migrator, user-agnostic)
+		Migration Elapsed:01:09 seconds
+
+[2026-12-12 14:29:27 +0000] Status=2, isTerminal=NO, Elapsed=01:21.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:01:13 seconds
+
+[2026-12-12 14:29:29 +0000] Status=2, isTerminal=NO, Elapsed=01:24.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:01:14 seconds
+
+[2026-12-12 14:29:31 +0000] Status=2, isTerminal=NO, Elapsed=01:26.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.preferences.InternationalSupportMigrator (InternationalSupportMigrator.migrator)
+		Migration Elapsed:01:16 seconds
+
+[2026-12-12 14:29:32 +0000] Status=4, isTerminal=NO, Elapsed=01:27.
+	Waiting on System App
+
+[2026-12-12 14:29:33 +0000] Status=4, isTerminal=NO, Elapsed=01:28.
+	Waiting on System App
+
+[2026-12-12 14:29:34 +0000] Status=4, isTerminal=NO, Elapsed=01:29.
+	Waiting on System App
+
+[2026-12-12 14:29:35 +0000] Status=4, isTerminal=NO, Elapsed=01:29.
+	Waiting on System App
+
+[2026-12-12 14:29:35 +0000] Status=4, isTerminal=NO, Elapsed=01:30.
+	Waiting on System App
+
+[2026-12-12 14:29:36 +0000] Status=4, isTerminal=NO, Elapsed=01:31.
+	Waiting on System App
+
+[2026-12-12 14:29:37 +0000] Status=4, isTerminal=NO, Elapsed=01:32.
+	Waiting on System App
+
+[2026-12-12 14:29:39 +0000] Status=4, isTerminal=NO, Elapsed=01:34.
+	Waiting on System App
+
+[2026-12-12 14:29:39 +0000] Status=4, isTerminal=NO, Elapsed=01:34.
+	Waiting on System App
+
+[2026-12-12 14:29:46 +0000] Status=4294967295, isTerminal=YES, Elapsed=01:40.
+	Finished
+
+
+[192s] $ xcrun simctl install 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 build/Host.app
+
+[208s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write -g AppleLanguages -array zh-Hans-CN en-US
+
+[219s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write -g AppleLocale zh_CN
+
+[224s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write -g AppleKeyboards -array zh_Hans-Pinyin@sw=Pinyin-Simplified;hw=Automatic en_US@sw=QWERTY;hw=Automatic emoji@sw=Emoji
+
+[228s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write -g AppleKeyboardsExpanded -int 1
+
+[231s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write -g KeyboardLastUsed -string zh_Hans-Pinyin@sw=Pinyin-Simplified;hw=Automatic
+
+[232s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write com.apple.Preferences KeyboardLastUsed -string zh_Hans-Pinyin@sw=Pinyin-Simplified;hw=Automatic
+
+[233s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+
+[234s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true
+
+[235s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write com.apple.Preferences KeyboardPrediction -bool true
+
+[239s] $ xcrun simctl shutdown 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20
+
+[243s] $ xcrun simctl boot 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20
+
+[301s] $ xcrun simctl bootstatus 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 -b
+Monitoring boot status for pop (7BF645AF-4CAC-4373-B4A7-FABFB4C40D20).
+Device already booted, nothing to do.
+
+
+[302s] $ xcrun simctl status_bar 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 override --time 9:41 --batteryState charged --batteryLevel 100
+
+[307s] $ xcrun simctl ui 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 appearance light
+
+[905s] $ ffmpeg -loglevel error -y -ss 218.06 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__002D_vid.png
+
+[906s] $ ffmpeg -loglevel error -y -ss 343.04 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__002E_vid.png
+
+[907s] $ ffmpeg -loglevel error -y -ss 224.24 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__002F_vid.png
+
+[908s] $ ffmpeg -loglevel error -y -ss 269.29 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__0040_vid.png
+
+[909s] $ ffmpeg -loglevel error -y -ss 262.65 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__00A5_vid.png
+
+[910s] $ ffmpeg -loglevel error -y -ss 278.36 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__201C_vid.png
+
+[911s] $ ffmpeg -loglevel error -y -ss 289.07 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__201D_vid.png
+
+[912s] $ ffmpeg -loglevel error -y -ss 315.22 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__3001_vid.png
+
+[912s] $ ffmpeg -loglevel error -y -ss 297.20 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__3002_vid.png
+
+[912s] $ ffmpeg -loglevel error -y -ss 334.90 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__FF01_vid.png
+
+[913s] $ ffmpeg -loglevel error -y -ss 245.24 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__FF08_vid.png
+
+[914s] $ ffmpeg -loglevel error -y -ss 253.08 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__FF09_vid.png
+
+[915s] $ ffmpeg -loglevel error -y -ss 305.84 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__FF0C_vid.png
+
+[915s] $ ffmpeg -loglevel error -y -ss 230.75 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__FF1A_vid.png
+
+[916s] $ ffmpeg -loglevel error -y -ss 237.09 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__FF1B_vid.png
+
+[917s] $ ffmpeg -loglevel error -y -ss 324.73 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/num__FF1F_vid.png
+
+[918s] $ ffmpeg -loglevel error -y -ss 398.21 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__0023_vid.png
+
+[918s] $ ffmpeg -loglevel error -y -ss 524.06 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__0024_vid.png
+
+[919s] $ ffmpeg -loglevel error -y -ss 407.62 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__0025_vid.png
+
+[920s] $ ffmpeg -loglevel error -y -ss 578.97 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__0027_vid.png
+
+[921s] $ ffmpeg -loglevel error -y -ss 427.40 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__002A_vid.png
+
+[921s] $ ffmpeg -loglevel error -y -ss 439.73 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__002B_vid.png
+
+[922s] $ ffmpeg -loglevel error -y -ss 452.07 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__003D_vid.png
+
+[923s] $ ffmpeg -loglevel error -y -ss 478.28 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__005C_vid.png
+
+[923s] $ ffmpeg -loglevel error -y -ss 417.54 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__005E_vid.png
+
+[924s] $ ffmpeg -loglevel error -y -ss 462.24 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__005F_vid.png
+
+[924s] $ ffmpeg -loglevel error -y -ss 530.39 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__00B7_vid.png
+
+[925s] $ ffmpeg -loglevel error -y -ss 472.21 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__2014_vid.png
+
+[925s] $ ffmpeg -loglevel error -y -ss 540.72 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__2026_vid.png
+
+[926s] $ ffmpeg -loglevel error -y -ss 504.18 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__300A_vid.png
+
+[926s] $ ffmpeg -loglevel error -y -ss 514.08 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__300B_vid.png
+
+[927s] $ ffmpeg -loglevel error -y -ss 357.12 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__3010_vid.png
+
+[928s] $ ffmpeg -loglevel error -y -ss 368.00 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__3011_vid.png
+
+[928s] $ ffmpeg -loglevel error -y -ss 568.80 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__FF01_vid.png
+
+[929s] $ ffmpeg -loglevel error -y -ss 547.44 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__FF0C_vid.png
+
+[930s] $ ffmpeg -loglevel error -y -ss 558.20 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__FF1F_vid.png
+
+[930s] $ ffmpeg -loglevel error -y -ss 378.63 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__FF5B_vid.png
+
+[931s] $ ffmpeg -loglevel error -y -ss 488.55 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__FF5C_vid.png
+
+[931s] $ ffmpeg -loglevel error -y -ss 388.68 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__FF5D_vid.png
+
+[932s] $ ffmpeg -loglevel error -y -ss 498.22 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/sym__FF5E_vid.png
+
+[932s] $ ffmpeg -loglevel error -y -ss 206.65 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/zhL_a_vid.png
+
+[933s] $ ffmpeg -loglevel error -y -ss 199.74 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_light/zhL_q_vid.png
+
+[937s] $ xcrun simctl ui 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 appearance dark
+
+[1353s] $ ffmpeg -loglevel error -y -ss 54.89 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__002D_vid.png
+
+[1353s] $ ffmpeg -loglevel error -y -ss 170.28 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__002E_vid.png
+
+[1353s] $ ffmpeg -loglevel error -y -ss 60.93 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__002F_vid.png
+
+[1353s] $ ffmpeg -loglevel error -y -ss 104.14 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__0040_vid.png
+
+[1354s] $ ffmpeg -loglevel error -y -ss 97.77 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__00A5_vid.png
+
+[1354s] $ ffmpeg -loglevel error -y -ss 112.45 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__201C_vid.png
+
+[1354s] $ ffmpeg -loglevel error -y -ss 120.82 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__201D_vid.png
+
+[1354s] $ ffmpeg -loglevel error -y -ss 145.82 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__3001_vid.png
+
+[1354s] $ ffmpeg -loglevel error -y -ss 129.12 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__3002_vid.png
+
+[1355s] $ ffmpeg -loglevel error -y -ss 162.14 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__FF01_vid.png
+
+[1355s] $ ffmpeg -loglevel error -y -ss 82.04 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__FF08_vid.png
+
+[1355s] $ ffmpeg -loglevel error -y -ss 90.12 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__FF09_vid.png
+
+[1355s] $ ffmpeg -loglevel error -y -ss 136.88 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__FF0C_vid.png
+
+[1355s] $ ffmpeg -loglevel error -y -ss 67.27 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__FF1A_vid.png
+
+[1356s] $ ffmpeg -loglevel error -y -ss 73.39 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__FF1B_vid.png
+
+[1356s] $ ffmpeg -loglevel error -y -ss 154.09 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/num__FF1F_vid.png
+
+[1356s] $ ffmpeg -loglevel error -y -ss 221.02 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__0023_vid.png
+
+[1356s] $ ffmpeg -loglevel error -y -ss 347.00 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__0024_vid.png
+
+[1356s] $ ffmpeg -loglevel error -y -ss 232.09 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__0025_vid.png
+
+[1357s] $ ffmpeg -loglevel error -y -ss 400.77 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__0027_vid.png
+
+[1357s] $ ffmpeg -loglevel error -y -ss 253.66 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__002A_vid.png
+
+[1357s] $ ffmpeg -loglevel error -y -ss 263.75 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__002B_vid.png
+
+[1357s] $ ffmpeg -loglevel error -y -ss 274.28 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__003D_vid.png
+
+[1357s] $ ffmpeg -loglevel error -y -ss 300.90 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__005C_vid.png
+
+[1358s] $ ffmpeg -loglevel error -y -ss 242.62 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__005E_vid.png
+
+[1358s] $ ffmpeg -loglevel error -y -ss 284.48 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__005F_vid.png
+
+[1358s] $ ffmpeg -loglevel error -y -ss 353.60 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__00B7_vid.png
+
+[1358s] $ ffmpeg -loglevel error -y -ss 294.64 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__2014_vid.png
+
+[1359s] $ ffmpeg -loglevel error -y -ss 364.14 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__2026_vid.png
+
+[1359s] $ ffmpeg -loglevel error -y -ss 326.86 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__300A_vid.png
+
+[1359s] $ ffmpeg -loglevel error -y -ss 336.92 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__300B_vid.png
+
+[1359s] $ ffmpeg -loglevel error -y -ss 181.23 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__3010_vid.png
+
+[1359s] $ ffmpeg -loglevel error -y -ss 191.21 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__3011_vid.png
+
+[1360s] $ ffmpeg -loglevel error -y -ss 390.78 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__FF01_vid.png
+
+[1360s] $ ffmpeg -loglevel error -y -ss 370.56 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__FF0C_vid.png
+
+[1360s] $ ffmpeg -loglevel error -y -ss 380.73 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__FF1F_vid.png
+
+[1360s] $ ffmpeg -loglevel error -y -ss 201.51 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__FF5B_vid.png
+
+[1360s] $ ffmpeg -loglevel error -y -ss 310.83 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__FF5C_vid.png
+
+[1360s] $ ffmpeg -loglevel error -y -ss 211.18 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__FF5D_vid.png
+
+[1361s] $ ffmpeg -loglevel error -y -ss 320.65 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/sym__FF5E_vid.png
+
+[1361s] $ ffmpeg -loglevel error -y -ss 44.28 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/zhL_a_vid.png
+
+[1361s] $ ffmpeg -loglevel error -y -ss 37.01 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/native_dark/zhL_q_vid.png
+
+[1363s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write -g AppleLanguages -array zh-Hans-CN en-US
+
+[1364s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write -g AppleLocale zh_CN
+
+[1365s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write -g AppleKeyboards -array zh_Hans-Pinyin@sw=Pinyin-Simplified;hw=Automatic en_US@sw=QWERTY;hw=Automatic emoji@sw=Emoji
+
+[1366s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write -g AppleKeyboardsExpanded -int 1
+
+[1367s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write -g KeyboardLastUsed -string en_US@sw=QWERTY;hw=Automatic
+
+[1367s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write com.apple.Preferences KeyboardLastUsed -string en_US@sw=QWERTY;hw=Automatic
+
+[1368s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+
+[1369s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true
+
+[1369s] $ xcrun simctl spawn 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 defaults write com.apple.Preferences KeyboardPrediction -bool true
+
+[1374s] $ xcrun simctl shutdown 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20
+
+[1376s] $ xcrun simctl boot 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20
+
+[1414s] $ xcrun simctl bootstatus 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 -b
+Monitoring boot status for pop (7BF645AF-4CAC-4373-B4A7-FABFB4C40D20).
+Device already booted, nothing to do.
+
+
+[1421s] $ xcrun simctl status_bar 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 override --time 9:41 --batteryState charged --batteryLevel 100
+
+[1425s] $ xcrun simctl ui 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 appearance light
+
+[1554s] $ xcrun simctl ui 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20 appearance dark
+
+[1606s] $ xcrun simctl shutdown 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20
+
+[1606s] $ xcrun simctl delete 7BF645AF-4CAC-4373-B4A7-FABFB4C40D20
+
