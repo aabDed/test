@@ -1,5 +1,8 @@
 name: shots
-# 模拟器里截 iPhone 竖屏键盘（系统原生英文键盘；有 kb/ 时也截测试键盘），推到 shots-<镜像>-<run_id> 分支并存 artifact。
+# 模拟器里截 iPhone 竖屏键盘。
+#  which 空：几何对照（shot.py：系统英文键盘 + 测试键盘，native/ours 浅深）；
+#  which = native / ours / both：长按弹出层（popup.py + uitest/：XCUITest 长按、外面 simctl 截屏；native = 系统简体拼音）。
+# 推到 shots-<镜像>-<run_id> 分支并存 artifact。
 on:
   workflow_dispatch:
     inputs:
@@ -7,13 +10,22 @@ on:
         description: "机型@系统，逗号分隔"
         default: "iPhone 16 Pro@18"
       image:
-        description: "托管镜像（macos-15 / macos-26 / macos-14）"
+        description: "托管镜像（macos-15 / macos-26）"
         default: "macos-15"
       xcode:
         description: "Xcode 版本前缀（空 = 最新正式版）"
         default: ""
       runtime:
         description: "另下载的 iOS 模拟器运行时（如 16.4；空 = 不下载）"
+        default: ""
+      which:
+        description: "空 = 几何对照；native / ours / both = 长按弹出层"
+        default: ""
+      plan:
+        description: "长按弹出层：UI 测试步骤（见 uitest/Tests/KBTests.swift）"
+        default: "dump:start"
+      plan_ours:
+        description: "长按弹出层：测试键盘用的步骤（空 = 同 plan）"
         default: ""
 permissions:
   contents: write
@@ -42,8 +54,23 @@ jobs:
             xcrun simctl runtime list; xcrun simctl list runtimes ) 2>&1 | tee shots/runtime.txt
       - name: Build
         run: sh build.sh
+      - name: Build UI tests
+        if: ${{ inputs.which != '' }}
+        run: |
+          brew install xcodegen >/dev/null 2>&1 || brew install xcodegen
+          cd uitest && xcodegen generate && cd ..
+          xcodebuild build-for-testing -project uitest/KBUITest.xcodeproj -scheme Dummy \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd 2>&1 | tail -40
+          ls build/dd/Build/Products
       - name: Screenshots
+        if: ${{ inputs.which == '' }}
         run: python3 shot.py "${{ inputs.spec }}"
+      - name: Popup screenshots
+        if: ${{ inputs.which != '' }}
+        env:
+          PLAN: ${{ inputs.plan }}
+          PLAN_OURS: ${{ inputs.plan_ours }}
+        run: python3 popup.py "${{ inputs.spec }}" "${{ inputs.which }}" "$PLAN" "$PLAN_OURS"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
