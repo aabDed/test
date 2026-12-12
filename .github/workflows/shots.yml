@@ -60,8 +60,12 @@ jobs:
       - name: Build UI tests
         if: ${{ inputs.which != '' }}
         run: |
-          brew install xcodegen ffmpeg >/dev/null 2>&1 || brew install xcodegen
-          cd uitest && xcodegen generate && cd ..
+          # xcodegen 用发布包（Intel 镜像上 brew 可能从源码编，很慢）；ffmpeg 只在 arm64 上装（录屏抽帧兜底，可缺）
+          curl -sSL -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
+          unzip -q -o /tmp/xcodegen.zip -d /tmp/xg && XG=$(find /tmp/xg -type f -name xcodegen -perm -u+x | head -1)
+          [ -n "$XG" ] || { brew install xcodegen; XG=xcodegen; }
+          if [ "$(uname -m)" = arm64 ]; then brew install ffmpeg >/dev/null 2>&1 || true; fi
+          cd uitest && "$XG" generate && cd ..
           xcodebuild build-for-testing -project uitest/KBUITest.xcodeproj -scheme Dummy \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd 2>&1 | tail -40
           ls build/dd/Build/Products
