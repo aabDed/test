@@ -1,0 +1,10 @@
+plan: tap:数字;lpdrag:dragComma:，,-50;lpdrag:dragMinus:-,100;lpdrag:dragYen:¥,-50;nav:符号;lpdrag:dragHash:#,45;lpdrag:dragPct:%,-45
+tap 数字
+@@HOLD dragComma
+shot dragComma timer 3.47
+released dragComma 5.71
+lpdrag: 没找到 -
+lpdrag: 没找到 ¥
+nav: 没找到 符号
+lpdrag: 没找到 #
+lpdrag: 没找到 %

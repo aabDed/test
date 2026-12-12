@@ -1,0 +1,340 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun build/dd/Build/Products/Dummy_iphonesimulator26.2-arm64-x86_64.xctestrun -destination id=2ADF9C4B-E90F-447B-8159-C862531A50BD "-only-testing:KBUITests/KBTests/testPlan"
+
+2026-12-12 15:05:39.136 xcodebuild[8840:33292] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-12 15:05:39.240 xcodebuild[8840:33292] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2ADF9C4B-E90F-447B-8159-C862531A50BD, OS:18.6, name:pop }
+{ platform:iOS Simulator, arch:x86_64, id:2ADF9C4B-E90F-447B-8159-C862531A50BD, OS:18.6, name:pop }
+2026-12-12 15:05:48.148 xcodebuild[8840:33292] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-12 15:10:19.240794+0000 KBUITests-Runner[20111:61008] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-12 15:10:40.719.
+Test Suite 'KBUITests.xctest' started at 2026-12-12 15:10:40.726.
+Test Suite 'KBTests' started at 2026-12-12 15:10:40.726.
+Test Case '-[KBUITests.KBTests testPlan]' started.
+    t =     0.00s Start Test at 2026-12-12 15:10:40.730
+    t =     1.17s Set Up
+    t =     1.21s Open test.geom.host
+    t =     1.21s     Launch test.geom.host
+    t =    12.38s         Setting up automation session
+    t =    12.61s         Wait for test.geom.host to idle
+    t =    13.62s Waiting 12.0s for Keyboard (First Match) to exist
+    t =    14.66s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    14.66s         Checking existence of `Keyboard (First Match)`
+plan: tap:数字;lpdrag:dragComma:，,-50;lpdrag:dragMinus:-,100;lpdrag:dragYen:¥,-50;nav:符号;lpdrag:dragHash:#,45;lpdrag:dragPct:%,-45
+    t =    16.75s Checking existence of `Keyboard (First Match)`
+    t =    16.79s Find the Keyboard (First Match)
+    t =    16.90s Checking existence of `Keyboard`
+    t =    16.93s Checking existence of `Keyboard`
+    t =    16.97s Checking existence of `Keyboard`
+    t =    16.99s Checking existence of `Keyboard`
+    t =    17.03s Checking existence of `Keyboard`
+    t =    17.06s Checking existence of `Keyboard`
+    t =    17.09s Checking existence of `Keyboard`
+    t =    17.11s Checking existence of `Keyboard`
+    t =    17.18s Checking existence of `Keyboard`
+    t =    17.19s Checking existence of `Keyboard`
+    t =    17.22s Checking existence of `Keyboard`
+    t =    17.27s Checking existence of `Keyboard`
+    t =    17.30s Checking existence of `Keyboard`
+    t =    17.33s Checking existence of `Keyboard`
+    t =    17.37s Checking existence of `Keyboard`
+    t =    17.39s Checking existence of `Keyboard`
+    t =    17.42s Checking existence of `Keyboard`
+    t =    17.45s Checking existence of `Keyboard`
+    t =    17.47s Checking existence of `Keyboard`
+    t =    17.48s Checking existence of `Keyboard`
+    t =    17.50s Checking existence of `Keyboard`
+    t =    17.52s Checking existence of `Keyboard`
+    t =    17.54s Checking existence of `Keyboard`
+    t =    17.59s Checking existence of `Keyboard`
+    t =    17.62s Checking existence of `Keyboard`
+    t =    17.64s Checking existence of `Keyboard`
+    t =    17.65s Checking existence of `Keyboard`
+    t =    17.67s Checking existence of `Keyboard`
+    t =    17.68s Checking existence of `Keyboard`
+    t =    17.71s Checking existence of `Keyboard`
+    t =    17.72s Checking existence of `Keyboard`
+    t =    17.76s Checking existence of `Keyboard`
+    t =    17.79s Checking existence of `Keyboard`
+    t =    17.81s Checking existence of `Keyboard`
+    t =    17.84s Checking existence of `Keyboard`
+    t =    17.85s Checking existence of `Keyboard`
+    t =    17.87s Tap Application 'test.geom.host'[0.00, 0.00] -> (29.2, 854.5)
+    t =    17.87s     Wait for test.geom.host to idle
+    t =    17.88s     Find the Application 'test.geom.host'
+    t =    17.96s     Check for interrupting elements affecting "Host" Application
+    t =    18.05s     Synthesize event
+    t =    18.06s         Find the Application 'test.geom.host'
+    t =    18.09s         Find the Application 'test.geom.host'
+    t =    18.14s         Find the Application 'test.geom.host'
+    t =    18.69s     Wait for test.geom.host to idle
+tap 数字
+    t =    19.55s Checking existence of `Keyboard (First Match)`
+    t =    19.90s Find the Keyboard (First Match)
+    t =    20.06s Checking existence of `Keyboard`
+    t =    20.08s Checking existence of `Keyboard`
+    t =    20.16s Checking existence of `Keyboard`
+    t =    20.19s Checking existence of `Keyboard`
+    t =    20.23s Checking existence of `Keyboard`
+    t =    20.25s Checking existence of `Keyboard`
+    t =    20.29s Checking existence of `Keyboard`
+    t =    20.31s Checking existence of `Keyboard`
+    t =    20.34s Checking existence of `Keyboard`
+    t =    20.37s Checking existence of `Keyboard`
+    t =    20.39s Checking existence of `Keyboard`
+    t =    20.43s Checking existence of `Keyboard`
+    t =    20.46s Checking existence of `Keyboard`
+    t =    20.48s Checking existence of `Keyboard`
+    t =    20.50s Checking existence of `Keyboard`
+    t =    20.54s Checking existence of `Keyboard`
+    t =    20.56s Checking existence of `Keyboard`
+    t =    20.59s Checking existence of `Keyboard`
+    t =    20.63s Checking existence of `Keyboard`
+    t =    20.66s Checking existence of `Keyboard`
+    t =    20.69s Checking existence of `Keyboard`
+    t =    20.74s Checking existence of `Keyboard`
+    t =    20.78s Checking existence of `Keyboard`
+    t =    20.82s Checking existence of `Keyboard`
+    t =    20.85s Checking existence of `Keyboard`
+    t =    20.89s Checking existence of `Keyboard`
+    t =    20.91s Checking existence of `Keyboard`
+    t =    20.93s Checking existence of `Keyboard`
+    t =    20.99s Checking existence of `Keyboard`
+    t =    21.02s Checking existence of `Keyboard`
+    t =    21.04s Checking existence of `Keyboard`
+    t =    21.07s Checking existence of `Keyboard`
+    t =    21.09s Checking existence of `Keyboard`
+    t =    21.13s Checking existence of `Keyboard`
+    t =    21.17s Checking existence of `Keyboard`
+    t =    21.21s Checking existence of `Keyboard`
+@@HOLD dragComma
+    t =    21.26s Press Application 'test.geom.host'[0.00, 0.00] -> (140.3, 798.5) for 1.0 seconds, then drag to Application 'test.geom.host'[0.00, 0.00] -> (90.3, 794.5) with velocity of 250.00 pixels per second, and then hold for 4.0 seconds 
+    t =    21.26s     Wait for test.geom.host to idle
+    t =    21.26s     Find the Application 'test.geom.host'
+    t =    21.31s     Check for interrupting elements affecting "Host" Application
+    t =    21.38s     Synthesize event
+    t =    21.38s         Find the Application 'test.geom.host'
+    t =    21.44s         Find the Application 'test.geom.host'
+    t =    21.58s         Find the Application 'test.geom.host'
+    t =    21.62s         Find the Application 'test.geom.host'
+    t =    21.68s         Find the Application 'test.geom.host'
+shot dragComma timer 3.45
+    t =    27.19s     Wait for test.geom.host to idle
+released dragComma 6.01
+    t =    28.11s Checking existence of `Keyboard (First Match)`
+    t =    28.18s Find the Keyboard (First Match)
+    t =    28.29s Checking existence of `Keyboard`
+    t =    28.33s Checking existence of `Keyboard`
+    t =    28.38s Checking existence of `Keyboard`
+    t =    28.42s Checking existence of `Keyboard`
+    t =    28.45s Checking existence of `Keyboard`
+    t =    28.48s Checking existence of `Keyboard`
+    t =    28.49s Checking existence of `Keyboard`
+    t =    28.53s Checking existence of `Keyboard`
+    t =    28.56s Checking existence of `Keyboard`
+    t =    28.57s Checking existence of `Keyboard`
+    t =    28.59s Checking existence of `Keyboard`
+    t =    28.62s Checking existence of `Keyboard`
+    t =    28.66s Checking existence of `Keyboard`
+    t =    28.69s Checking existence of `Keyboard`
+    t =    28.71s Checking existence of `Keyboard`
+    t =    28.72s Checking existence of `Keyboard`
+    t =    28.74s Checking existence of `Keyboard`
+    t =    28.77s Checking existence of `Keyboard`
+    t =    28.80s Checking existence of `Keyboard`
+    t =    28.81s Checking existence of `Keyboard`
+    t =    28.84s Checking existence of `Keyboard`
+    t =    28.88s Checking existence of `Keyboard`
+    t =    28.94s Checking existence of `Keyboard`
+    t =    28.96s Checking existence of `Keyboard`
+    t =    28.98s Checking existence of `Keyboard`
+    t =    29.02s Checking existence of `Keyboard`
+    t =    29.04s Checking existence of `Keyboard`
+    t =    29.09s Checking existence of `Keyboard`
+    t =    29.11s Checking existence of `Keyboard`
+    t =    29.14s Checking existence of `Keyboard`
+    t =    29.16s Checking existence of `Keyboard`
+    t =    30.38s Checking existence of `Keyboard`
+    t =    30.40s Checking existence of `Keyboard`
+    t =    30.41s Checking existence of `Keyboard`
+    t =    30.44s Checking existence of `Keyboard`
+    t =    30.46s Checking existence of `Keyboard`
+lpdrag: 没找到 -
+    t =    30.49s Checking existence of `Keyboard (First Match)`
+    t =    30.50s Find the Keyboard (First Match)
+    t =    30.55s Checking existence of `Keyboard`
+    t =    30.57s Checking existence of `Keyboard`
+    t =    30.59s Checking existence of `Keyboard`
+    t =    30.61s Checking existence of `Keyboard`
+    t =    30.62s Checking existence of `Keyboard`
+    t =    30.63s Checking existence of `Keyboard`
+    t =    30.65s Checking existence of `Keyboard`
+    t =    30.68s Checking existence of `Keyboard`
+    t =    30.70s Checking existence of `Keyboard`
+    t =    30.72s Checking existence of `Keyboard`
+    t =    30.74s Checking existence of `Keyboard`
+    t =    30.75s Checking existence of `Keyboard`
+    t =    30.77s Checking existence of `Keyboard`
+    t =    30.78s Checking existence of `Keyboard`
+    t =    30.78s Checking existence of `Keyboard`
+    t =    30.80s Checking existence of `Keyboard`
+    t =    30.97s Checking existence of `Keyboard`
+    t =    30.99s Checking existence of `Keyboard`
+    t =    31.00s Checking existence of `Keyboard`
+    t =    31.04s Checking existence of `Keyboard`
+    t =    31.06s Checking existence of `Keyboard`
+    t =    31.08s Checking existence of `Keyboard`
+    t =    31.11s Checking existence of `Keyboard`
+    t =    31.13s Checking existence of `Keyboard`
+    t =    31.16s Checking existence of `Keyboard`
+    t =    31.18s Checking existence of `Keyboard`
+    t =    31.19s Checking existence of `Keyboard`
+    t =    31.23s Checking existence of `Keyboard`
+    t =    31.24s Checking existence of `Keyboard`
+    t =    31.27s Checking existence of `Keyboard`
+    t =    31.30s Checking existence of `Keyboard`
+    t =    31.33s Checking existence of `Keyboard`
+    t =    31.35s Checking existence of `Keyboard`
+    t =    31.37s Checking existence of `Keyboard`
+    t =    31.40s Checking existence of `Keyboard`
+    t =    31.41s Checking existence of `Keyboard`
+lpdrag: 没找到 ¥
+    t =    31.43s Checking existence of `Keyboard (First Match)`
+    t =    31.44s Find the Keyboard (First Match)
+    t =    31.47s Checking existence of `Keyboard`
+    t =    31.50s Checking existence of `Keyboard`
+    t =    31.51s Checking existence of `Keyboard`
+    t =    31.52s Checking existence of `Keyboard`
+    t =    31.54s Checking existence of `Keyboard`
+    t =    31.56s Checking existence of `Keyboard`
+    t =    31.59s Checking existence of `Keyboard`
+    t =    31.61s Checking existence of `Keyboard`
+    t =    31.62s Checking existence of `Keyboard`
+    t =    31.63s Checking existence of `Keyboard`
+    t =    31.65s Checking existence of `Keyboard`
+    t =    31.66s Checking existence of `Keyboard`
+    t =    31.68s Checking existence of `Keyboard`
+    t =    31.70s Checking existence of `Keyboard`
+    t =    31.72s Checking existence of `Keyboard`
+    t =    31.74s Checking existence of `Keyboard`
+    t =    32.07s Checking existence of `Keyboard`
+    t =    32.09s Checking existence of `Keyboard`
+    t =    32.12s Checking existence of `Keyboard`
+    t =    32.13s Checking existence of `Keyboard`
+    t =    32.15s Checking existence of `Keyboard`
+    t =    32.17s Checking existence of `Keyboard`
+    t =    32.19s Checking existence of `Keyboard`
+    t =    32.20s Checking existence of `Keyboard`
+    t =    32.23s Checking existence of `Keyboard`
+    t =    32.26s Checking existence of `Keyboard`
+    t =    32.28s Checking existence of `Keyboard`
+    t =    32.31s Checking existence of `Keyboard`
+    t =    32.33s Checking existence of `Keyboard`
+    t =    32.35s Checking existence of `Keyboard`
+    t =    32.36s Checking existence of `Keyboard`
+    t =    32.39s Checking existence of `Keyboard`
+    t =    32.42s Checking existence of `Keyboard`
+    t =    32.44s Checking existence of `Keyboard`
+    t =    32.46s Checking existence of `Keyboard`
+    t =    32.49s Checking existence of `Keyboard`
+nav: 没找到 符号
+    t =    32.51s Checking existence of `Keyboard (First Match)`
+    t =    32.52s Find the Keyboard (First Match)
+    t =    32.57s Checking existence of `Keyboard`
+    t =    32.59s Checking existence of `Keyboard`
+    t =    33.19s Checking existence of `Keyboard`
+    t =    33.20s Checking existence of `Keyboard`
+    t =    33.22s Checking existence of `Keyboard`
+    t =    33.22s Checking existence of `Keyboard`
+    t =    33.23s Checking existence of `Keyboard`
+    t =    33.25s Checking existence of `Keyboard`
+    t =    33.27s Checking existence of `Keyboard`
+    t =    33.29s Checking existence of `Keyboard`
+    t =    33.32s Checking existence of `Keyboard`
+    t =    33.36s Checking existence of `Keyboard`
+    t =    33.39s Checking existence of `Keyboard`
+    t =    33.43s Checking existence of `Keyboard`
+    t =    33.44s Checking existence of `Keyboard`
+    t =    33.46s Checking existence of `Keyboard`
+    t =    33.48s Checking existence of `Keyboard`
+    t =    33.51s Checking existence of `Keyboard`
+    t =    33.52s Checking existence of `Keyboard`
+    t =    33.55s Checking existence of `Keyboard`
+    t =    33.59s Checking existence of `Keyboard`
+    t =    33.63s Checking existence of `Keyboard`
+    t =    33.66s Checking existence of `Keyboard`
+    t =    33.68s Checking existence of `Keyboard`
+    t =    33.71s Checking existence of `Keyboard`
+    t =    33.74s Checking existence of `Keyboard`
+    t =    33.77s Checking existence of `Keyboard`
+    t =    33.80s Checking existence of `Keyboard`
+    t =    33.93s Checking existence of `Keyboard`
+    t =    33.96s Checking existence of `Keyboard`
+    t =    33.98s Checking existence of `Keyboard`
+    t =    34.00s Checking existence of `Keyboard`
+    t =    34.03s Checking existence of `Keyboard`
+    t =    34.07s Checking existence of `Keyboard`
+    t =    34.09s Checking existence of `Keyboard`
+    t =    34.11s Checking existence of `Keyboard`
+lpdrag: 没找到 #
+    t =    34.13s Checking existence of `Keyboard (First Match)`
+    t =    34.16s Find the Keyboard (First Match)
+    t =    34.24s Checking existence of `Keyboard`
+    t =    34.27s Checking existence of `Keyboard`
+    t =    34.30s Checking existence of `Keyboard`
+    t =    34.32s Checking existence of `Keyboard`
+    t =    34.34s Checking existence of `Keyboard`
+    t =    34.38s Checking existence of `Keyboard`
+    t =    34.39s Checking existence of `Keyboard`
+    t =    34.40s Checking existence of `Keyboard`
+    t =    34.41s Checking existence of `Keyboard`
+    t =    34.42s Checking existence of `Keyboard`
+    t =    34.43s Checking existence of `Keyboard`
+    t =    34.45s Checking existence of `Keyboard`
+    t =    34.47s Checking existence of `Keyboard`
+    t =    34.50s Checking existence of `Keyboard`
+    t =    34.53s Checking existence of `Keyboard`
+    t =    34.55s Checking existence of `Keyboard`
+    t =    34.56s Checking existence of `Keyboard`
+    t =    34.58s Checking existence of `Keyboard`
+    t =    34.59s Checking existence of `Keyboard`
+    t =    34.62s Checking existence of `Keyboard`
+    t =    34.63s Checking existence of `Keyboard`
+    t =    34.64s Checking existence of `Keyboard`
+    t =    34.65s Checking existence of `Keyboard`
+    t =    34.66s Checking existence of `Keyboard`
+    t =    34.67s Checking existence of `Keyboard`
+    t =    34.68s Checking existence of `Keyboard`
+    t =    34.70s Checking existence of `Keyboard`
+    t =    34.72s Checking existence of `Keyboard`
+    t =    34.73s Checking existence of `Keyboard`
+    t =    34.74s Checking existence of `Keyboard`
+    t =    34.76s Checking existence of `Keyboard`
+    t =    34.77s Checking existence of `Keyboard`
+    t =    34.81s Checking existence of `Keyboard`
+    t =    34.82s Checking existence of `Keyboard`
+    t =    34.84s Checking existence of `Keyboard`
+    t =    34.86s Checking existence of `Keyboard`
+lpdrag: 没找到 %
+    t =    34.88s Tear Down
+Test Case '-[KBUITests.KBTests testPlan]' passed (35.254 seconds).
+Test Suite 'KBTests' passed at 2026-12-12 15:11:15.983.
+	 Executed 1 test, with 0 failures (0 unexpected) in 35.254 (35.257) seconds
+Test Suite 'KBUITests.xctest' passed at 2026-12-12 15:11:15.984.
+	 Executed 1 test, with 0 failures (0 unexpected) in 35.254 (35.258) seconds
+Test Suite 'Selected tests' passed at 2026-12-12 15:11:15.984.
+	 Executed 1 test, with 0 failures (0 unexpected) in 35.254 (35.266) seconds
+2026-12-12 15:11:18.311 xcodebuild[8840:33292] [MT] IDETestOperationsObserverDebug: 329.892 elapsed -- Testing started completed.
+2026-12-12 15:11:18.311 xcodebuild[8840:33292] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-12 15:11:18.311 xcodebuild[8840:33292] [MT] IDETestOperationsObserverDebug: 329.892 sec, +329.892 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/KBUITest-abyewvyathnnuvgsslgjzyobnuiu/Logs/Test/Test-Dummy-2026.12.12_15-05-39-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
+
+exit 0
