@@ -1,0 +1,265 @@
+[3s] $ xcrun simctl list devicetypes -j
+ "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Watch Series 3 (38mm).simdevicetype",
+      "maxRuntimeVersion" : 589823,
+      "maxRuntimeVersionString" : "8.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-3-38mm",
+      "modelIdentifier" : "Watch3,3",
+      "minRuntimeVersionString" : "4.0.0",
+      "minRuntimeVersion" : 262144,
+      "name" : "Apple Watch Series 3 (38mm)"
+    },
+    {
+      "productFamily" : "Apple Watch",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Watch Series 2 (42mm).simdevicetype",
+      "maxRuntimeVersion" : 458751,
+      "maxRuntimeVersionString" : "6.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-2-42mm",
+      "modelIdentifier" : "Watch2,4",
+      "minRuntimeVersionString" : "3.0.0",
+      "minRuntimeVersion" : 196608,
+      "name" : "Apple Watch Series 2 (42mm)"
+    },
+    {
+      "productFamily" : "Apple Watch",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Watch Series 2 (38mm).simdevicetype",
+      "maxRuntimeVersion" : 458751,
+      "maxRuntimeVersionString" : "6.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-2-38mm",
+      "modelIdentifier" : "Watch2,3",
+      "minRuntimeVersionString" : "3.0.0",
+      "minRuntimeVersion" : 196608,
+      "name" : "Apple Watch Series 2 (38mm)"
+    },
+    {
+      "productFamily" : "Apple Vision",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+      "maxRuntimeVersion" : 4294967295,
+      "maxRuntimeVersionString" : "65535.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+      "modelIdentifier" : "RealityDevice14,1",
+      "minRuntimeVersionString" : "3.0.0",
+      "minRuntimeVersion" : 196608,
+      "name" : "Apple Vision Pro"
+    },
+    {
+      "productFamily" : "Apple Vision",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro (at 2732x2048).simdevicetype",
+      "maxRuntimeVersion" : 156416,
+      "maxRuntimeVersionString" : "2.99.0",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro",
+      "modelIdentifier" : "RealityDevice14,1",
+      "minRuntimeVersionString" : "1.0.0",
+      "minRuntimeVersion" : 65536,
+      "name" : "Apple Vision Pro (at 2732x2048)"
+    },
+    {
+      "productFamily" : "iPhone",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/iPod touch (7th generation).simdevicetype",
+      "maxRuntimeVersion" : 1048575,
+      "maxRuntimeVersionString" : "15.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.iPod-touch--7th-generation-",
+      "modelIdentifier" : "iPod9,1",
+      "minRuntimeVersionString" : "12.3.1",
+      "minRuntimeVersion" : 787201,
+      "name" : "iPod touch (7th generation)"
+    }
+  ]
+}
+
+[4s] $ xcrun simctl list runtimes -j
+les\/DeviceTypes\/Apple Vision Pro (at 2732x2048).simdevicetype",
+          "name" : "Apple Vision Pro (at 2732x2048)",
+          "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro",
+          "productFamily" : "Apple Vision"
+        }
+      ],
+      "identifier" : "com.apple.CoreSimulator.SimRuntime.xrOS-2-5",
+      "platform" : "xrOS",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_22O473\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 2.5.simruntime",
+      "runtimeRoot" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_22O473\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 2.5.simruntime\/Contents\/Resources\/RuntimeRoot",
+      "lastUsage" : {
+        "arm64" : "0001-01-01T00:00:00Z"
+      },
+      "name" : "visionOS 2.5"
+    },
+    {
+      "isAvailable" : true,
+      "version" : "26.1",
+      "isInternal" : false,
+      "buildversion" : "23N47",
+      "supportedArchitectures" : [
+        "arm64"
+      ],
+      "supportedDeviceTypes" : [
+        {
+          "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+          "name" : "Apple Vision Pro",
+          "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+          "productFamily" : "Apple Vision"
+        }
+      ],
+      "identifier" : "com.apple.CoreSimulator.SimRuntime.xrOS-26-1",
+      "platform" : "xrOS",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23N47\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.1.simruntime",
+      "runtimeRoot" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23N47\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.1.simruntime\/Contents\/Resources\/RuntimeRoot",
+      "lastUsage" : {
+        "arm64" : "0001-01-01T00:00:00Z"
+      },
+      "name" : "visionOS 26.1"
+    },
+    {
+      "isAvailable" : true,
+      "version" : "26.2",
+      "isInternal" : false,
+      "buildversion" : "23N301",
+      "supportedArchitectures" : [
+        "arm64"
+      ],
+      "supportedDeviceTypes" : [
+        {
+          "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+          "name" : "Apple Vision Pro",
+          "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+          "productFamily" : "Apple Vision"
+        }
+      ],
+      "identifier" : "com.apple.CoreSimulator.SimRuntime.xrOS-26-2",
+      "platform" : "xrOS",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23N301\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.2.simruntime",
+      "runtimeRoot" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23N301\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.2.simruntime\/Contents\/Resources\/RuntimeRoot",
+      "lastUsage" : {
+        "arm64" : "0001-01-01T00:00:00Z"
+      },
+      "name" : "visionOS 26.2"
+    }
+  ]
+}
+
+[4s] $ xcodebuild -version
+Xcode 16.4
+Build version 16F6
+
+[4s] $ defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+
+[5s] $ xcrun simctl create geom com.apple.CoreSimulator.SimDeviceType.iPhone-13-Pro-Max com.apple.CoreSimulator.SimRuntime.iOS-16-4
+34B0571D-7C53-4469-AA86-4BD2BB55A1BE
+
+[9s] $ xcrun simctl boot 34B0571D-7C53-4469-AA86-4BD2BB55A1BE
+
+[397s] $ xcrun simctl bootstatus 34B0571D-7C53-4469-AA86-4BD2BB55A1BE -b
+Monitoring boot status for geom (34B0571D-7C53-4469-AA86-4BD2BB55A1BE).
+Device already booted, nothing to do.
+
+
+[418s] $ xcrun simctl install 34B0571D-7C53-4469-AA86-4BD2BB55A1BE build/Host.app
+
+[442s] $ xcrun simctl spawn 34B0571D-7C53-4469-AA86-4BD2BB55A1BE defaults write -g AppleLanguages -array en-US
+
+[447s] $ xcrun simctl spawn 34B0571D-7C53-4469-AA86-4BD2BB55A1BE defaults write -g AppleLocale en_US
+
+[450s] $ xcrun simctl spawn 34B0571D-7C53-4469-AA86-4BD2BB55A1BE defaults write -g AppleKeyboards -array en_US@sw=QWERTY;hw=Automatic
+
+[459s] $ xcrun simctl spawn 34B0571D-7C53-4469-AA86-4BD2BB55A1BE defaults write -g AppleKeyboardsExpanded -int 1
+
+[470s] $ xcrun simctl spawn 34B0571D-7C53-4469-AA86-4BD2BB55A1BE defaults write -g KeyboardLastUsed -string en_US@sw=QWERTY;hw=Automatic
+
+[475s] $ xcrun simctl spawn 34B0571D-7C53-4469-AA86-4BD2BB55A1BE defaults write com.apple.Preferences KeyboardLastUsed -string en_US@sw=QWERTY;hw=Automatic
+
+[478s] $ xcrun simctl spawn 34B0571D-7C53-4469-AA86-4BD2BB55A1BE defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+
+[489s] $ xcrun simctl shutdown 34B0571D-7C53-4469-AA86-4BD2BB55A1BE
+
+[499s] $ xcrun simctl boot 34B0571D-7C53-4469-AA86-4BD2BB55A1BE
+
+[566s] $ xcrun simctl bootstatus 34B0571D-7C53-4469-AA86-4BD2BB55A1BE -b
+Monitoring boot status for geom (34B0571D-7C53-4469-AA86-4BD2BB55A1BE).
+Device already booted, nothing to do.
+
+
+[568s] $ xcrun simctl status_bar 34B0571D-7C53-4469-AA86-4BD2BB55A1BE override --time 9:41 --batteryState charged --batteryLevel 100
+
+[576s] $ xcrun simctl ui 34B0571D-7C53-4469-AA86-4BD2BB55A1BE appearance light
+
+[583s] $ xcrun simctl terminate 34B0571D-7C53-4469-AA86-4BD2BB55A1BE test.geom.host
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate test.geom.host.
+found nothing to terminate
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	The operation couldn’t be completed. found nothing to terminate
+	found nothing to terminate
+
+[588s] $ xcrun simctl launch 34B0571D-7C53-4469-AA86-4BD2BB55A1BE test.geom.host
+test.geom.host: 9954
+
+[611s] $ xcrun simctl io 34B0571D-7C53-4469-AA86-4BD2BB55A1BE screenshot shots/iPhone13ProMax_16.4/native_light.png
+Detected file type 'PNG' from extension
+Wrote screenshot to: shots/iPhone13ProMax_16.4/native_light.png
+
+[614s] $ xcrun simctl ui 34B0571D-7C53-4469-AA86-4BD2BB55A1BE appearance dark
+
+[619s] $ xcrun simctl terminate 34B0571D-7C53-4469-AA86-4BD2BB55A1BE test.geom.host
+
+[624s] $ xcrun simctl launch 34B0571D-7C53-4469-AA86-4BD2BB55A1BE test.geom.host
+test.geom.host: 10905
+
+[650s] $ xcrun simctl io 34B0571D-7C53-4469-AA86-4BD2BB55A1BE screenshot shots/iPhone13ProMax_16.4/native_dark.png
+Detected file type 'PNG' from extension
+Wrote screenshot to: shots/iPhone13ProMax_16.4/native_dark.png
+
+[654s] $ xcrun simctl spawn 34B0571D-7C53-4469-AA86-4BD2BB55A1BE defaults write -g AppleLanguages -array en-US
+
+[658s] $ xcrun simctl spawn 34B0571D-7C53-4469-AA86-4BD2BB55A1BE defaults write -g AppleLocale en_US
+
+[660s] $ xcrun simctl spawn 34B0571D-7C53-4469-AA86-4BD2BB55A1BE defaults write -g AppleKeyboards -array test.geom.host.kb en_US@sw=QWERTY;hw=Automatic
+
+[661s] $ xcrun simctl spawn 34B0571D-7C53-4469-AA86-4BD2BB55A1BE defaults write -g AppleKeyboardsExpanded -int 1
+
+[662s] $ xcrun simctl spawn 34B0571D-7C53-4469-AA86-4BD2BB55A1BE defaults write -g KeyboardLastUsed -string test.geom.host.kb
+
+[663s] $ xcrun simctl spawn 34B0571D-7C53-4469-AA86-4BD2BB55A1BE defaults write com.apple.Preferences KeyboardLastUsed -string test.geom.host.kb
+
+[664s] $ xcrun simctl spawn 34B0571D-7C53-4469-AA86-4BD2BB55A1BE defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+
+[668s] $ xcrun simctl shutdown 34B0571D-7C53-4469-AA86-4BD2BB55A1BE
+
+[670s] $ xcrun simctl boot 34B0571D-7C53-4469-AA86-4BD2BB55A1BE
+
+[721s] $ xcrun simctl bootstatus 34B0571D-7C53-4469-AA86-4BD2BB55A1BE -b
+Monitoring boot status for geom (34B0571D-7C53-4469-AA86-4BD2BB55A1BE).
+Device already booted, nothing to do.
+
+
+[724s] $ xcrun simctl status_bar 34B0571D-7C53-4469-AA86-4BD2BB55A1BE override --time 9:41 --batteryState charged --batteryLevel 100
+
+[726s] $ xcrun simctl ui 34B0571D-7C53-4469-AA86-4BD2BB55A1BE appearance light
+
+[727s] $ xcrun simctl terminate 34B0571D-7C53-4469-AA86-4BD2BB55A1BE test.geom.host
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate test.geom.host.
+found nothing to terminate
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	The operation couldn’t be completed. found nothing to terminate
+	found nothing to terminate
+
+[732s] $ xcrun simctl launch 34B0571D-7C53-4469-AA86-4BD2BB55A1BE test.geom.host
+test.geom.host: 13396
+
+[755s] $ xcrun simctl io 34B0571D-7C53-4469-AA86-4BD2BB55A1BE screenshot shots/iPhone13ProMax_16.4/ours_light.png
+Detected file type 'PNG' from extension
+Wrote screenshot to: shots/iPhone13ProMax_16.4/ours_light.png
+
+[758s] $ xcrun simctl ui 34B0571D-7C53-4469-AA86-4BD2BB55A1BE appearance dark
+
+[761s] $ xcrun simctl terminate 34B0571D-7C53-4469-AA86-4BD2BB55A1BE test.geom.host
+
+[766s] $ xcrun simctl launch 34B0571D-7C53-4469-AA86-4BD2BB55A1BE test.geom.host
+test.geom.host: 14847
+
+[782s] $ xcrun simctl io 34B0571D-7C53-4469-AA86-4BD2BB55A1BE screenshot shots/iPhone13ProMax_16.4/ours_dark.png
+Detected file type 'PNG' from extension
+Wrote screenshot to: shots/iPhone13ProMax_16.4/ours_dark.png
+
+[788s] $ xcrun simctl shutdown 34B0571D-7C53-4469-AA86-4BD2BB55A1BE
+
+[789s] $ xcrun simctl delete 34B0571D-7C53-4469-AA86-4BD2BB55A1BE
+
