@@ -1,0 +1,18 @@
+plan: dump:zh0;lp:zhL_A:A;lpdrag:dragA:A,120;tap:符;dump:sym;lp:symComma:，;lpdrag:dragComma:，,-45;tap:中;lp:symEnComma:,;tap:123;dump:num;lp:numDot:.
+dump zh0: 33 keys
+@@HOLD zhL_A
+shot zhL_A timer 2.29
+shot zhL_A bg 2.92
+released zhL_A 4.70
+@@HOLD dragA
+shot dragA timer 3.57
+released dragA 6.37
+tap 符
+dump sym: 33 keys
+lp: 没找到 ，
+lpdrag: 没找到 ，
+tap 中
+lp: 没找到 ,
+tap 123
+dump num: 33 keys
+lp: 没找到 .
