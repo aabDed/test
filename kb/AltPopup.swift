@@ -91,9 +91,8 @@ final class AltPopup: UIView {
 
     /// 2026-12-12 角标随格子位置、选中状态（文字色）更新
     private func layoutBadges() {
-        let dark = PopupBadge.isDark(keyText: theme.keyText)
         for (k, b) in badges.enumerated() where b != nil && k < cells.count {
-            PopupBadge.update(b, cell: cells[k].frame, textColor: cells[k].textColor ?? theme.keyText, selected: k == selected, dark: dark)
+            PopupBadge.update(b, cell: cells[k].frame, keyText: theme.keyText, accentText: theme.accentText, selected: k == selected)
         }
     }
 }

@@ -48,8 +48,10 @@ def run_test(U, d, plan):
     p = subprocess.Popen(["xcodebuild", "test-without-building", "-xctestrun", XTR, "-destination", f"id={U}",
                           "-only-testing:KBUITests/KBTests/testPlan"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)
     tl = open(d + "/xcodebuild.txt", "w")
+    import threading
+    killer = threading.Timer(float(os.environ.get("TEST_TIMEOUT", "1500")), p.kill); killer.start()
     for line in p.stdout: tl.write(line)
-    p.wait()
+    p.wait(); killer.cancel()
     tl.write(f"\nexit {p.returncode}\n"); tl.close()
     rec.send_signal(2)
     try: rec.wait(timeout=30)

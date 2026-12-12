@@ -25,6 +25,9 @@ final class KeyboardViewController: UIInputViewController {
     private let bar = UIView()
     private let keys = KeysView()
     private var hc: NSLayoutConstraint?
+    /// UI 测试定位用：品红小方块（4pt，候选栏左下角）。XCUITest 拿到的扩展里元素 frame 没加键盘在屏幕上的位置，
+    /// 测试截屏找这块品红，和它的元素 frame 相减得到平移量
+    private let mark = UIView()
 
     private var keysH: CGFloat {
         let sc = UIScreen.main.bounds
@@ -36,6 +39,9 @@ final class KeyboardViewController: UIInputViewController {
         let c = view.heightAnchor.constraint(equalToConstant: 52 + keysH)
         c.priority = .required; c.isActive = true; hc = c
         view.addSubview(bar); view.addSubview(keys)
+        mark.backgroundColor = UIColor(red: 1, green: 0, blue: 1, alpha: 1)
+        mark.isAccessibilityElement = true; mark.accessibilityIdentifier = "kb_@mark"; mark.accessibilityLabel = "@mark"
+        view.addSubview(mark)
         keys.onText = { [weak self] s in self?.textDocumentProxy.insertText(s) }
         keys.onBack = { [weak self] in self?.textDocumentProxy.deleteBackward() }
         keys.rebuild()
@@ -46,6 +52,7 @@ final class KeyboardViewController: UIInputViewController {
         let k = keysH
         bar.frame = CGRect(x: 0, y: h - k - 52, width: w, height: 52)
         keys.frame = CGRect(x: 0, y: h - k, width: w, height: k)
+        mark.frame = CGRect(x: 2, y: h - k - 8, width: 4, height: 4)
         let dark = traitCollection.userInterfaceStyle == .dark
         view.backgroundColor = dark ? UIColor(red: 32/255, green: 32/255, blue: 32/255, alpha: 1) : UIColor(red: 224/255, green: 225/255, blue: 232/255, alpha: 1)
         if keys.dark != dark { keys.dark = dark; keys.rebuild() }

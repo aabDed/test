@@ -21,8 +21,9 @@ import UIKit
 enum PopupBadge {
     enum Form: Equatable { case full, half }
 
-    /// 全角 → 半角（同一个符号的两种宽度）。全角 ASCII 标点 U+FF01～U+FF5E 对应 U+0021～U+007E（不含字母、数字），
-    /// 另加中文排版里当全角用的 。“ ” ‘ ’ 和 ￥。、《》【】—— … 这些和半角不是同一个符号，不算。
+    /// 全角 → 半角（同一个符号的两种宽度），同系统简体拼音键盘（iOS 18 / 26 截图逐个长按核对）：
+    /// 全角 ASCII 标点 U+FF01～U+FF5E 对应 U+0021～U+007E（不含字母、数字），另加 ￥（U+FFE5）↔ ¥（U+00A5）。
+    /// 系统不配对的：。和 .（. 的全角是 ．）、“ ” 和 "（" 的全角是 ＂）、‘ ’ 和 '、、和 \、《》【】—— … 等——这些不标。
     static let fullToHalf: [String: String] = {
         var m: [String: String] = [:]
         for v in 0xFF01...0xFF5E {
@@ -32,9 +33,6 @@ enum PopupBadge {
             if hc.isLetter || hc.isNumber { continue }
             m[String(fu)] = String(hu)
         }
-        m["。"] = "."
-        m["“"] = "\""; m["”"] = "\""
-        m["‘"] = "'"; m["’"] = "'"
         m["￥"] = "¥"
         return m
     }()
@@ -57,7 +55,10 @@ enum PopupBadge {
     }
 
     /// 角标样式。right / top：角标文字墨迹（字形实际笔画）右边、上边距离格子右边、上边的点数；
-    /// size：字号（pt，系统字体）；weight：UIFont.Weight 的数值；alpha：相对该格文字色的透明度。
+    /// size：字号（pt，系统字体）；weight：UIFont.Weight 的数值；
+    /// alpha：未选中格，角标 = 主题文字色（keyText）× alpha；
+    /// 选中格（蓝底）：selectedAccent = true 时用选中文字色（accentText）× selectedAlpha（iOS 18：白字），
+    /// false 时仍用主题文字色 × selectedAlpha（iOS 26：浅色模式蓝底上是半透明黑）。
     struct Style: Equatable {
         var right: CGFloat
         var top: CGFloat
@@ -65,19 +66,21 @@ enum PopupBadge {
         var weight: CGFloat
         var alpha: CGFloat
         var selectedAlpha: CGFloat
+        var selectedAccent: Bool
     }
 
-    /// iOS 26 起（glass）/ iOS 18 及以下（classic），浅色 / 深色
+    /// iOS 26 起（glass）/ iOS 18 及以下（classic），浅色 / 深色（深色 = 主题文字是浅色）
     static func style(osMajor: Int, dark: Bool) -> Style {
         if osMajor >= 26 {
             return dark ? glassDark : glassLight
         }
         return dark ? classicDark : classicLight
     }
-    static let classicLight = Style(right: 3, top: 3, size: 9, weight: 0, alpha: 0.55, selectedAlpha: 0.8)
-    static let classicDark = Style(right: 3, top: 3, size: 9, weight: 0, alpha: 0.55, selectedAlpha: 0.8)
-    static let glassLight = Style(right: 3, top: 3, size: 9, weight: 0, alpha: 0.55, selectedAlpha: 0.8)
-    static let glassDark = Style(right: 3, top: 3, size: 9, weight: 0, alpha: 0.55, selectedAlpha: 0.8)
+    // 实测（iPhone 16 Pro Max 440×956 / iPhone SE 375×667，模拟器 iOS 18.6 / 26.5），见测量.md
+    static let classicLight = Style(right: 5, top: 4.33, size: 10, weight: 0, alpha: 0.40, selectedAlpha: 1, selectedAccent: true)
+    static let classicDark = Style(right: 5, top: 4.33, size: 10, weight: 0, alpha: 0.77, selectedAlpha: 1, selectedAccent: true)
+    static let glassLight = Style(right: 2.67, top: 1.67, size: 10, weight: 0, alpha: 0.455, selectedAlpha: 0.31, selectedAccent: false)
+    static let glassDark = Style(right: 2.67, top: 1.67, size: 10, weight: 0, alpha: 0.537, selectedAlpha: 0.537, selectedAccent: false)
 
     /// 汉字墨迹在系统字体行框里的位置（相对字号）：墨迹上沿离行框顶 inkTop×size，墨迹右沿离字宽右边 inkRight×size。
     /// 苹方「全」「半」实测（UILabel sizeToFit 的行框）。
@@ -123,15 +126,15 @@ extension PopupBadge {
         return white > 0.5
     }
 
-    /// 排角标：cell = 这一格在弹出层里的 frame；textColor = 这一格现在的文字色（选中时是 accentText）；
-    /// dark = isDark(keyText: 主题 keyText)
-    static func update(_ badge: UILabel?, cell: CGRect, textColor: UIColor, selected: Bool, dark: Bool) {
+    /// 排角标：cell = 这一格在弹出层里的 frame；keyText / accentText = 主题的按键文字色 / 选中文字色
+    static func update(_ badge: UILabel?, cell: CGRect, keyText: UIColor, accentText: UIColor, selected: Bool) {
         guard let b = badge else { return }
-        var white: CGFloat = 0, a: CGFloat = 1
-        textColor.getWhite(&white, alpha: &a)
-        let s = style(osMajor: osMajor, dark: dark)
+        let s = style(osMajor: osMajor, dark: isDark(keyText: keyText))
+        let base = selected && s.selectedAccent ? accentText : keyText
+        var r: CGFloat = 0, g: CGFloat = 0, bl: CGFloat = 0, a: CGFloat = 1
+        base.getRed(&r, green: &g, blue: &bl, alpha: &a)
         b.font = .systemFont(ofSize: s.size, weight: UIFont.Weight(rawValue: s.weight))
-        b.textColor = textColor.withAlphaComponent(a * (selected ? s.selectedAlpha : s.alpha))
+        b.textColor = UIColor(red: r, green: g, blue: bl, alpha: a * (selected ? s.selectedAlpha : s.alpha))
         b.sizeToFit()
         b.frame = frame(cell: cell, labelSize: b.bounds.size, style: s)
     }

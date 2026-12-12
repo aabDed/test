@@ -43,8 +43,8 @@ final class KBTests: XCTestCase {
         let kb = app.keyboards.firstMatch
         let root: XCUIElement = kb.exists ? kb : app
         guard let snap = try? root.snapshot() else { return r }
-        // 第三方键盘：元素 frame 是扩展视图里的坐标（没加键盘在屏幕上的位置），按宿主报的键盘 frame 平移
-        let off: CGPoint = kb.exists ? .zero : { let f = kbFrame(); return CGPoint(x: f.minX, y: f.minY) }()
+        // 第三方键盘：元素 frame 是扩展视图里的坐标（没加键盘在屏幕上的位置），按测试键盘里品红定位块平移
+        let off: CGPoint = kb.exists ? .zero : thirdPartyOffset(snap)
         func walk(_ e: XCUIElementSnapshot) {
             let id = e.identifier
             if id.hasPrefix("kb_") { r.append(K(label: String(id.dropFirst(3)), frame: e.frame.offsetBy(dx: off.x, dy: off.y))) }
@@ -53,6 +53,31 @@ final class KBTests: XCTestCase {
         }
         walk(snap)
         return r
+    }
+
+    var cachedOff: CGPoint?
+    func thirdPartyOffset(_ snap: XCUIElementSnapshot) -> CGPoint {
+        if let o = cachedOff { return o }
+        var local: CGRect?
+        func w(_ e: XCUIElementSnapshot) { if e.identifier == "kb_@mark" { local = e.frame }; e.children.forEach(w) }
+        w(snap)
+        guard let lf = local, let cg = XCUIScreen.main.screenshot().image.cgImage else { log("定位块：找不到"); return .zero }
+        let W = cg.width, H = cg.height
+        var px = [UInt8](repeating: 0, count: W * H * 4)
+        let ctx = CGContext(data: &px, width: W, height: H, bitsPerComponent: 8, bytesPerRow: W * 4, space: CGColorSpaceCreateDeviceRGB(),
+                            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: W, height: H))
+        let scale = CGFloat(W) / app.windows.firstMatch.frame.width
+        var minX = W, minY = H
+        for y in 0..<H { for x in 0..<W {
+            let i = (y * W + x) * 4
+            if px[i] > 235 && px[i + 1] < 25 && px[i + 2] > 235 { minX = min(minX, x); minY = min(minY, y) }
+        } }
+        guard minX < W else { log("定位块：截图里没有品红"); return .zero }
+        let o = CGPoint(x: CGFloat(minX) / scale - lf.minX, y: CGFloat(minY) / scale - lf.minY)
+        log("定位块：本地 \(lf.origin) 屏幕 \(CGFloat(minX) / scale),\(CGFloat(minY) / scale) 平移 \(o)")
+        cachedOff = o
+        return o
     }
 
     func find(_ labels: String) -> K? {
