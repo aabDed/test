@@ -1,0 +1,33 @@
+name: KBUITest
+options:
+  bundleIdPrefix: test.geom
+settings:
+  base:
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  Dummy:
+    type: application
+    platform: iOS
+    sources: [Dummy]
+    scheme:
+      testTargets: [KBUITests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: test.geom.dummy
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+  KBUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: Dummy
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: test.geom.uitests
+        TEST_TARGET_NAME: Dummy

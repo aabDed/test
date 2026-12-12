@@ -3,16 +3,26 @@ import UIKit
 
 final class VC: UIViewController {
     let tf = UITextField()
+    /// 键盘 frame（键盘通知里的，屏幕坐标），给 UI 测试找第三方键盘的按键位置用
+    let kbLabel = UILabel()
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemGroupedBackground
         tf.borderStyle = .roundedRect
         tf.placeholder = "Type here"
         view.addSubview(tf)
+        kbLabel.accessibilityIdentifier = "kbframe"
+        kbLabel.font = .systemFont(ofSize: 9); kbLabel.textColor = .clear
+        view.addSubview(kbLabel)
+        NotificationCenter.default.addObserver(forName: UIResponder.keyboardDidShowNotification, object: nil, queue: .main) { [weak self] n in
+            guard let f = n.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
+            self?.kbLabel.text = "\(f.minX),\(f.minY),\(f.width),\(f.height)"
+        }
     }
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         tf.frame = CGRect(x: 20, y: view.safeAreaInsets.top + 40, width: view.bounds.width - 40, height: 44)
+        kbLabel.frame = CGRect(x: 20, y: view.safeAreaInsets.top + 90, width: view.bounds.width - 40, height: 12)
     }
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
