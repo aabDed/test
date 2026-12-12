@@ -20,6 +20,14 @@ import CoreGraphics
 ///   地球 / 话筒条比原生的高，根视图以外又会被裁掉），这几档前三行仍按原生，底行截在区内（矮 4pt）。
 ///  圆角：都是连续曲线（cornerCurve .continuous）——经典 5、玻璃 8（2026-12-12 截图逐行轮廓对照：原生和合成的连续 5 / 连续 8
 ///  每 1pt 行缩进差 ≤ 0.1pt；圆弧 5 / 连续 8.5 都差得更多）；阴影：经典有 1pt 键底阴影，玻璃没有。
+///  （圆弧拟合量出「4.75 / 5.08」那次的差是量法：键 x 不在像素上时边缘抗锯齿把拟合半径拉小；像素对齐的键量出来和原生同为 5.08。）
+///  像素取整（frames 传 scale，2026-12-12 第二轮，逐键对照模拟器截图）：
+///   · 玻璃：每键左右边、上下边各自四舍五入到像素（原生就是这样，11 档实测逐键差 0）；
+///   · 经典：左边四舍五入到像素、宽向下取整到像素（原生键宽都是去尾的，如 36.4 → 36.33）；
+///     大屏（≥ 414）字母行最后一个键左边比公式多 1/3pt（宽少 1/3，右边不动）；2 倍屏（iPhone 11 / XR）右边再收 1/3pt、这个键不取整
+///     ——原生在 2 倍屏上这个键就是 374.33～409.67，不在像素上；
+///     小屏（< 414）9 键行（A～L）和 Z～M：左四个（A～F / Z～C）再往左 0.25、右边的往右 0.25（原生中间那道缝宽 0.5，各档实测）；
+///   · 第二行（A～L）在经典大屏上原生本身就往右偏 0.5（A 左 25.67、L 右 403.33，428 宽），不是对称的，nineShift 照抄。
 ///
 /// 纯计算、不依赖 UIKit：单元测试 tools/test/nativegeom（Linux 能跑，对照 tools/test/nativegeom/table.csv）。
 enum NativeGeometry {
@@ -47,6 +55,10 @@ enum NativeGeometry {
         let radius: CGFloat
         let continuousCorners: Bool
         let shadow: Bool          // 键底 1pt 细阴影
+        var glassSnap: Bool = false        // 玻璃：左右上下边各自四舍五入到像素；经典：左边四舍五入、宽去尾（见文件头）
+        var lastTrim: CGFloat = 0          // 经典大屏：字母行最后一个键左边多收（1/3pt）
+        var nineSplit: CGFloat = 0         // 经典小屏：9 键行左四个往左、其余往右（0.25pt）
+        var bottomRightInset: CGFloat = 0  // 底行右端再往里（见 Measured）
         /// 原生的按键区高度（rows 行，含第一行上面的 8）。取整：从底往上排，取整只动最上面的空白
         func areaHeight(rows: Int) -> CGFloat {
             (top + CGFloat(max(1, rows) - 1) * rowPitch + keyH + bottom).rounded()
@@ -64,13 +76,16 @@ enum NativeGeometry {
     }
 
     /// 实测表的一行：竖向数值 + ⇧ 宽。key = 屏宽 × 屏高（竖屏点数）
-    struct Measured { let rowPitch: CGFloat; let keyH: CGFloat; let bottom: CGFloat; let shiftW: CGFloat }
+    struct Measured {
+        let rowPitch: CGFloat; let keyH: CGFloat; let bottom: CGFloat; let shiftW: CGFloat
+        var bottomRightInset: CGFloat = 0   // 底行最右键右边比边距再往里（经典 13 mini 实测 0.5）
+    }
     struct Key: Hashable { let w: Int; let h: Int }
 
     /// 经典（iOS 18.6 模拟器实测）
     static let classicTable: [Key: Measured] = [
         Key(w: 375, h: 667): Measured(rowPitch: 54, keyH: 42, bottom: 4, shiftW: 42),
-        Key(w: 375, h: 812): Measured(rowPitch: 54, keyH: 42, bottom: 4, shiftW: 42),
+        Key(w: 375, h: 812): Measured(rowPitch: 54, keyH: 42, bottom: 4, shiftW: 42, bottomRightInset: 0.5),
         Key(w: 390, h: 844): Measured(rowPitch: 54, keyH: 42, bottom: 4, shiftW: 44),
         Key(w: 393, h: 852): Measured(rowPitch: 54, keyH: 42, bottom: 4, shiftW: 44.33),
         Key(w: 402, h: 874): Measured(rowPitch: 54, keyH: 42, bottom: 4, shiftW: 45.33),
@@ -131,7 +146,8 @@ enum NativeGeometry {
             let m = lookup(classicTable, w: W, h: H)
             return Metrics(width: W, side: side, pitch: pitch, gap: gap, bottomGap: big ? 5 : 6, keyW: keyW, edge: edge, nineShift: big ? 0.5 : 0,
                            shiftW: m?.shiftW ?? (keyW * 4 / 3), keyH: m?.keyH ?? 42, rowPitch: m?.rowPitch ?? 54,
-                           top: 8, bottom: m?.bottom ?? 4, radius: 5, continuousCorners: true, shadow: true)
+                           top: 8, bottom: m?.bottom ?? 4, radius: 5, continuousCorners: true, shadow: true,
+                           glassSnap: false, lastTrim: big ? 1.0 / 3 : 0, nineSplit: big ? 0 : 0.25, bottomRightInset: m?.bottomRightInset ?? 0)
         case .glass:
             let side: CGFloat = 6.5
             let pitch = (W - 2 * side + gap) / 10
@@ -139,7 +155,8 @@ enum NativeGeometry {
             let m = lookup(osMajor >= 27 ? glass27Table : glass26Table, w: W, h: H)
             return Metrics(width: W, side: side, pitch: pitch, gap: gap, bottomGap: gap, keyW: keyW, edge: 0, nineShift: 0,
                            shiftW: m?.shiftW ?? (keyW * 1.2308 + 4.09), keyH: m?.keyH ?? 43, rowPitch: m?.rowPitch ?? 54,
-                           top: 8, bottom: m?.bottom ?? 3, radius: 8, continuousCorners: true, shadow: false)
+                           top: 8, bottom: m?.bottom ?? 3, radius: 8, continuousCorners: true, shadow: false,
+                           glassSnap: true, lastTrim: 0, nineSplit: 0)
         }
     }
 
@@ -153,7 +170,8 @@ enum NativeGeometry {
     /// 按键区（宽 W、高 H）里每个键的位置。rows[i] = 第 i 行每个键的单位宽度；kinds[i] = 第 i 行类型（最后一行通常是 .bottom）。
     /// 竖向从下往上排：最后一行底边 = H − bottom。H 不等于原生高度（设置里的「键盘高度」倍数）时竖向数值按比例缩放，横向不变。
     /// 返回和 rows 同形状的 frame；某行排不下（不该发生）时返回 nil，由调用方按旧办法排。
-    static func frames(width W: CGFloat, height H: CGFloat, rows: [[CGFloat]], kinds: [RowKind], metrics m: Metrics) -> [[CGRect]]? {
+    /// scale = 屏幕像素倍数（UIScreen / traitCollection.displayScale，2 或 3）：按原生的规则取整到像素（见文件头）；0 = 不取整（只给单测看公式）。
+    static func frames(width W: CGFloat, height H: CGFloat, rows: [[CGFloat]], kinds: [RowKind], metrics m: Metrics, scale: CGFloat = 0) -> [[CGRect]]? {
         guard rows.count == kinds.count, !rows.isEmpty, W > 0, H > 0 else { return nil }
         let n = rows.count
         let s = H / m.areaHeight(rows: n)
@@ -164,14 +182,23 @@ enum NativeGeometry {
             let y = lastY - CGFloat(n - 1 - ri) * rowPitch
             let h = max(1, min(keyH, H - y))           // iOS 27 全面屏小屏：底行截在区内
             var fs: [CGRect] = []
+            /// 一个键：按 scale 取整后放进 fs。keep = 不取整横向（经典 2 倍屏大屏末键，原生本身不在像素上）
+            func put(_ x: CGFloat, _ w: CGFloat, keep: Bool = false, edges: Bool = false) {
+                fs.append(snap(CGRect(x: x, y: y, width: w, height: h), m: m, scale: scale, keepX: keep, edges: edges))
+            }
             switch kinds[ri] {
             case .letters:
                 let cnt = row.count
                 let x0 = (W - (CGFloat(cnt) * m.pitch - m.gap + (cnt > 1 ? 2 * m.edge : 0))) / 2 + (cnt == 9 ? m.nineShift : 0)
                 for i in row.indices {
-                    let x = x0 + CGFloat(i) * m.pitch + (i > 0 ? m.edge : 0)
-                    let w = m.keyW + ((i == 0 || i == cnt - 1) && cnt > 1 ? m.edge : 0)
-                    fs.append(CGRect(x: x, y: y, width: w, height: h))
+                    var x = x0 + CGFloat(i) * m.pitch + (i > 0 ? m.edge : 0)
+                    var w = m.keyW + ((i == 0 || i == cnt - 1) && cnt > 1 ? m.edge : 0)
+                    if cnt == 9 && m.nineSplit != 0 { x += i < 4 ? -m.nineSplit : m.nineSplit }
+                    if i == cnt - 1 && cnt > 1 && m.lastTrim > 0 {
+                        x += m.lastTrim; w -= m.lastTrim
+                        if scale > 0 && scale < 2.5 { w -= 1.0 / 3; put(x, w, keep: true); continue }
+                    }
+                    put(x, w)
                 }
             case .shiftRow:
                 guard row.count >= 3 else { return nil }
@@ -180,24 +207,41 @@ enum NativeGeometry {
                 // 7 个字母（Z～M）：Z 对齐第二行（9 键居中）的第二个键 S；别的个数居中
                 let x0 = mid == 7 ? (W - (9 * m.pitch - m.gap + 2 * m.edge)) / 2 + m.nineShift + m.pitch + m.edge : (W - midW) / 2
                 guard x0 >= m.side + m.shiftW + m.gap - 0.01 else { return nil }
-                fs.append(CGRect(x: m.side, y: y, width: m.shiftW, height: h))
-                for i in 0..<(row.count - 2) { fs.append(CGRect(x: x0 + CGFloat(i) * m.pitch, y: y, width: m.keyW, height: h)) }
-                fs.append(CGRect(x: W - m.side - m.shiftW, y: y, width: m.shiftW, height: h))
+                put(m.side, m.shiftW)
+                for i in 0..<mid {
+                    // Z～C 是第二行的第 2～4 个键（左半），V～M 是第 5～8 个（右半）
+                    let split: CGFloat = mid == 7 && m.nineSplit != 0 ? (i < 3 ? -m.nineSplit : m.nineSplit) : 0
+                    put(x0 + CGFloat(i) * m.pitch + split, m.keyW)
+                }
+                put(W - m.side - m.shiftW, m.shiftW)
             case .bottom:
                 let units = row.reduce(0, +)
                 let rowW = units * m.keyW + (units - 1) * m.gap
-                let avail = W - 2 * m.side - (CGFloat(row.count) - 1) * (m.bottomGap - m.gap)
+                let avail = W - 2 * m.side - m.bottomRightInset - (CGFloat(row.count) - 1) * (m.bottomGap - m.gap)
                 let stretch = (avail - rowW) / CGFloat(max(1, row.count))
                 var x = m.side
                 for u in row {
                     let w = u * m.keyW + (u - 1) * m.gap + stretch
                     guard w > 4 else { return nil }
-                    fs.append(CGRect(x: x, y: y, width: w, height: h))
+                    put(x, w, edges: true)          // 底行（键是我们自己的）：左右边各自四舍五入，两端仍贴边距
                     x += w + m.bottomGap
                 }
             }
             out.append(fs)
         }
         return out
+    }
+
+    /// 取整到像素（scale ≤ 0 不动）。竖向：上下边四舍五入（经典的数值本来就是整点）；横向见文件头
+    static func snap(_ r: CGRect, m: Metrics, scale s: CGFloat, keepX: Bool = false, edges: Bool = false) -> CGRect {
+        guard s > 0 else { return r }
+        func rd(_ v: CGFloat) -> CGFloat { (v * s + 0.5).rounded(.down) / s }
+        let y0 = rd(r.minY), y1 = rd(r.maxY)
+        var x0 = r.minX, x1 = r.maxX
+        if !keepX {
+            if m.glassSnap || edges { x0 = rd(r.minX); x1 = rd(r.maxX) }
+            else { x0 = rd(r.minX); x1 = x0 + (r.width * s + 0.05).rounded(.down) / s }   // +0.05 像素：表里 44.33 之类是 133/3 的近似
+        }
+        return CGRect(x: x0, y: y0, width: max(1 / s, x1 - x0), height: max(1 / s, y1 - y0))
     }
 }

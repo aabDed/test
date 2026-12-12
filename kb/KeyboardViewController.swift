@@ -52,7 +52,8 @@ final class KeysView: UIView {
         }
         let os = ProcessInfo.processInfo.operatingSystemVersion.majorVersion
         let m = NativeGeometry.metrics(screenWidth: sc.width, screenHeight: sc.height, osMajor: os)
-        guard let fr = NativeGeometry.frames(width: bounds.width, height: bounds.height, rows: units, kinds: kinds, metrics: m) else { return }
+        let px = window?.windowScene?.screen.scale ?? traitCollection.displayScale     // 按屏幕像素倍数取整（同正式键盘）
+        guard let fr = NativeGeometry.frames(width: bounds.width, height: bounds.height, rows: units, kinds: kinds, metrics: m, scale: px) else { return }
         for (ri, row) in fr.enumerated() {
             for (ci, f) in row.enumerated() {
                 let v = caps[ri][ci]

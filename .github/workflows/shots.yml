@@ -12,6 +12,9 @@ on:
       xcode:
         description: "Xcode 版本前缀（空 = 最新正式版）"
         default: ""
+      runtime:
+        description: "另下载的 iOS 模拟器运行时（如 16.4；空 = 不下载）"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -26,6 +29,17 @@ jobs:
           X=$(ls -d /Applications/Xcode_${{ inputs.xcode }}*.app | grep -v -i beta | sort -V | tail -1)
           sudo xcode-select -s "$X"; xcodebuild -version
           xcrun simctl list runtimes
+      - name: Download runtime
+        if: ${{ inputs.runtime != '' }}
+        continue-on-error: true
+        run: |
+          mkdir -p shots
+          ( set -x; xcodebuild -version; df -h / ;
+            xcodebuild -downloadPlatform iOS -buildVersion "${{ inputs.runtime }}" \
+              || xcodebuild -downloadPlatform iOS -buildVersion "${{ inputs.runtime }}" -exportPath /tmp/rt \
+              || true
+            ls /tmp/rt 2>/dev/null; for f in /tmp/rt/*.dmg; do [ -f "$f" ] && xcrun simctl runtime add "$f"; done
+            xcrun simctl runtime list; xcrun simctl list runtimes ) 2>&1 | tee shots/runtime.txt
       - name: Build
         run: sh build.sh
       - name: Screenshots
