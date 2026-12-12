@@ -1,0 +1,30 @@
+plan: dump:zh0;lp:zhL_A:A;lpdrag:dragA:A,120;tap:符;dump:sym;lp:symComma:，;lpdrag:dragComma:，,45;tap:中;lp:symEnComma:,;tap:123;dump:num;lp:numDot:.
+定位块：本地 (2.0, 37.0) 屏幕 2.0,647.0 平移 (0.0, 610.0)
+dump zh0: 34 keys
+@@HOLD zhL_A
+shot zhL_A timer 2.50
+shot zhL_A bg 2.87
+released zhL_A 4.70
+@@HOLD dragA
+shot dragA timer 3.45
+released dragA 5.98
+tap 符
+dump sym: 34 keys
+@@HOLD symComma
+shot symComma timer 2.17
+shot symComma bg 2.73
+released symComma 4.36
+@@HOLD dragComma
+shot dragComma timer 3.41
+released dragComma 5.66
+tap 中
+@@HOLD symEnComma
+shot symEnComma timer 2.30
+shot symEnComma bg 2.84
+released symEnComma 4.47
+tap 123
+dump num: 22 keys
+@@HOLD numDot
+shot numDot timer 2.24
+shot numDot bg 2.74
+released numDot 4.51
