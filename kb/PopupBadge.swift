@@ -88,27 +88,33 @@ enum PopupBadge {
         if compact { return dark ? classicDarkCompact : classicLightCompact }
         return dark ? classicDark : classicLight
     }
-    // 系统原生实测（模拟器 iOS 18.6 / 26.5，iPhone 16 Pro Max 440×956 @3x、iPhone SE 3 375×667 @2x，浅 / 深色；测量.md）：
-    //   iOS 26：墨迹右 / 上离格子右 / 上 2.67 / 1.67pt（SE 2.5 / 1.5，同值按 2x 取整），墨迹约 9×9pt；
-    //           未选中 = 文字色 × 0.454（浅）/ × 0.537（深）；选中格（蓝底）浅色 = 黑 × 0.39，深色 = 白 × 0.52（都是文字色）。
-    //   iOS 18：大屏 5.0 / 4.33pt，SE 4.5 / 4.5pt，墨迹约 9×9pt；未选中 = 文字色 × 0.40（浅）/ × 0.78（深）；选中格 = 白（选中文字色）不透明。
-    // 下面 right / top 是设定值：按我们的截图校准过（UILabel 字形落到像素格时有约 1px 偏差），使量出的墨迹位置对上上面的原生值。
-    static let classicLight = Style(right: 4.67, top: 4.33, size: 10, weight: 0, alpha: 0.40, selectedAlpha: 1, selectedAccent: true)
-    static let classicDark = Style(right: 4.67, top: 4.33, size: 10, weight: 0, alpha: 0.78, selectedAlpha: 1, selectedAccent: true)
+    // 系统原生实测（模拟器 iOS 18.6 / 26.5，iPhone 16 Pro Max 440×956 @3x、iPhone SE 3 375×667 @2x，浅 / 深色；测量.md）。
+    // right / top = 墨迹（「全」「半」字形实际笔画）右 / 上离格子右 / 上的点数；墨迹约 9×9pt（字号 10、常规字重）。
+    //   iOS 26：2.67 / 1.67（SE 2.5 / 1.5 = 同值按 2x 取整）；未选中 = 文字色 × 0.454（浅）/ × 0.537（深）；
+    //           选中格（蓝底）也跟文字色：浅色 黑 × 0.42，深色 白 × 0.54。
+    //   iOS 18：大屏 5.0 / 4.33，SE 4.5 / 4.5；未选中 = 文字色 × 0.40（浅）/ 白不透明（深，= 文字色 × 1）；选中格 = 白（选中文字色）不透明。
+    static let classicLight = Style(right: 5, top: 4.33, size: 10, weight: 0, alpha: 0.40, selectedAlpha: 1, selectedAccent: true)
+    static let classicDark = Style(right: 5, top: 4.33, size: 10, weight: 0, alpha: 1, selectedAlpha: 1, selectedAccent: true)
     static let classicLightCompact = Style(right: 4.5, top: 4.5, size: 10, weight: 0, alpha: 0.40, selectedAlpha: 1, selectedAccent: true)
-    static let classicDarkCompact = Style(right: 4.5, top: 4.5, size: 10, weight: 0, alpha: 0.78, selectedAlpha: 1, selectedAccent: true)
-    static let glassLight = Style(right: 2.34, top: 1.34, size: 10, weight: 0, alpha: 0.454, selectedAlpha: 0.39, selectedAccent: false)
-    static let glassDark = Style(right: 2.34, top: 1.34, size: 10, weight: 0, alpha: 0.537, selectedAlpha: 0.52, selectedAccent: false)
+    static let classicDarkCompact = Style(right: 4.5, top: 4.5, size: 10, weight: 0, alpha: 1, selectedAlpha: 1, selectedAccent: true)
+    static let glassLight = Style(right: 2.67, top: 1.67, size: 10, weight: 0, alpha: 0.454, selectedAlpha: 0.42, selectedAccent: false)
+    static let glassDark = Style(right: 2.67, top: 1.67, size: 10, weight: 0, alpha: 0.537, selectedAlpha: 0.54, selectedAccent: false)
 
     /// 汉字墨迹在系统字体行框里的位置（相对字号）：墨迹上沿离行框顶 inkTop×size，墨迹右沿离字宽右边 inkRight×size。
-    /// 苹方「全」「半」实测（UILabel sizeToFit 的行框）。
-    static let inkTop: CGFloat = 0.14
-    static let inkRight: CGFloat = 0.04
+    /// 苹方「全」「半」，按我们的截图校准（UILabel sizeToFit 的行框，iOS 18.6 / 26.5 模拟器）。
+    static let inkTop: CGFloat = 0.155
+    static let inkRight: CGFloat = 0.07
 
-    /// 角标标签（sizeToFit 后大小 = labelSize）在格子 cell 里的 frame：按墨迹对齐 right / top
-    static func frame(cell: CGRect, labelSize: CGSize, style s: Style) -> CGRect {
-        let x = cell.maxX - s.right + inkRight * s.size - labelSize.width
-        let y = cell.minY + s.top - inkTop * s.size
+    /// 角标标签（sizeToFit 后大小 = labelSize）在格子 cell 里的 frame：按墨迹对齐 right / top。
+    /// pixel = 屏幕像素倍数（2 / 3）：原点对齐到屏幕像素格（origin = 弹出层在窗口里的原点），字形不落在半个像素上
+    /// （2x 屏笔画才不发虚，位置也稳定）；0 = 不对齐
+    static func frame(cell: CGRect, labelSize: CGSize, style s: Style, pixel: CGFloat = 0, origin: CGPoint = .zero) -> CGRect {
+        var x = cell.maxX - s.right + inkRight * s.size - labelSize.width
+        var y = cell.minY + s.top - inkTop * s.size
+        if pixel > 0 {
+            x = ((x + origin.x) * pixel).rounded() / pixel - origin.x
+            y = ((y + origin.y) * pixel).rounded() / pixel - origin.y
+        }
         return CGRect(x: x, y: y, width: labelSize.width, height: labelSize.height)
     }
 }
@@ -157,7 +163,8 @@ extension PopupBadge {
         b.font = .systemFont(ofSize: s.size, weight: UIFont.Weight(rawValue: s.weight))
         b.textColor = UIColor(red: r, green: g, blue: bl, alpha: a * (selected ? s.selectedAlpha : s.alpha))
         b.sizeToFit()
-        b.frame = frame(cell: cell, labelSize: b.bounds.size, style: s)
+        let o = b.superview?.convert(CGPoint.zero, to: nil) ?? .zero      // 还没进窗口时 = 弹出层自己的原点（layoutSubviews 时再排一次）
+        b.frame = frame(cell: cell, labelSize: b.bounds.size, style: s, pixel: b.window?.screen.scale ?? UIScreen.main.scale, origin: o)
     }
 }
 #endif
