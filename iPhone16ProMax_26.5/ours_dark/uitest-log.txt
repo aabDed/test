@@ -1,0 +1,98 @@
+plan: dump:zh0;lp:zhL_A:A;lp:zhL_F:F;lp:zhL_K:K;lp:zhL_L:L;lp:zhL_Z:Z;lp:zhL_X:X;lp:zhL_C:C;lp:zhL_V:V;lp:zhL_B:B;lp:zhL_N:N;lp:zhL_M:M;lp:zhL_Q:Q;lp:zhPunct:，。;tap:符;dump:sym;lpall:sym:符;tap:#+=;dump:hash;lpall:hash:符>#+=;tap:123;dump:num;lpall:num:123;tap:返回;tap:中;dump:en0;lp:enL_a:a;lp:enL_f:f;lp:enL_k:k;lp:enL_l:l;lp:enL_x:x;lp:enL_c:c;lp:enL_v:v;lp:enL_b:b;lp:enL_n:n;lp:enL_m:m;lp:enDot:,.;tap:符;dump:symen;lpall:symen:符;tap:#+=;dump:hashen;lpall:hashen:符>#+=
+dump zh0: 33 keys
+@@HOLD zhL_A
+shot zhL_A timer 2.34
+shot zhL_A bg 2.88
+released zhL_A 8.21
+@@HOLD zhL_F
+shot zhL_F timer 2.16
+shot zhL_F bg 2.79
+released zhL_F 4.38
+@@HOLD zhL_K
+shot zhL_K timer 2.20
+shot zhL_K bg 2.85
+released zhL_K 4.43
+@@HOLD zhL_L
+shot zhL_L timer 2.22
+shot zhL_L bg 2.85
+released zhL_L 4.53
+@@HOLD zhL_Z
+shot zhL_Z timer 2.26
+shot zhL_Z bg 2.90
+released zhL_Z 4.44
+@@HOLD zhL_X
+shot zhL_X timer 2.20
+shot zhL_X bg 2.82
+released zhL_X 4.45
+@@HOLD zhL_C
+shot zhL_C timer 2.23
+shot zhL_C bg 2.85
+released zhL_C 4.46
+@@HOLD zhL_V
+shot zhL_V timer 2.27
+shot zhL_V bg 2.76
+released zhL_V 4.41
+@@HOLD zhL_B
+shot zhL_B timer 2.15
+shot zhL_B bg 2.77
+released zhL_B 4.46
+@@HOLD zhL_N
+shot zhL_N timer 2.85
+shot zhL_N bg 2.85
+released zhL_N 4.39
+@@HOLD zhL_M
+shot zhL_M timer 2.23
+shot zhL_M bg 2.76
+released zhL_M 4.44
+@@HOLD zhL_Q
+shot zhL_Q timer 2.30
+shot zhL_Q bg 2.93
+released zhL_Q 4.58
+@@HOLD zhPunct
+shot zhPunct timer 2.35
+shot zhPunct bg 2.91
+released zhPunct 4.55
+tap 符
+dump sym: 33 keys
+@@HOLD sym__232B
+shot sym__232B timer 2.25
+shot sym__232B bg 2.88
+released sym__232B 4.44
+tap: 没找到 #+=
+dump hash: 33 keys
+@@HOLD hash__232B
+shot hash__232B timer 2.22
+shot hash__232B bg 3.06
+released hash__232B 4.50
+tap 123
+dump num: 33 keys
+@@HOLD num__232B
+shot num__232B timer 2.25
+shot num__232B bg 2.74
+released num__232B 4.41
+tap: 没找到 返回
+tap 中
+dump en0: 33 keys
+lp: 没找到 a
+lp: 没找到 f
+lp: 没找到 k
+lp: 没找到 l
+lp: 没找到 x
+lp: 没找到 c
+lp: 没找到 v
+lp: 没找到 b
+lp: 没找到 n
+lp: 没找到 m
+lp: 没找到 ,.
+tap 符
+dump symen: 33 keys
+@@HOLD symen__232B
+shot symen__232B timer 2.24
+shot symen__232B bg 2.74
+released symen__232B 4.42
+tap: 没找到 #+=
+dump hashen: 33 keys
+@@HOLD hashen__232B
+shot hashen__232B timer 2.22
+shot hashen__232B bg 2.84
+released hashen__232B 4.42

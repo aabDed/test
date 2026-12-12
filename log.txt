@@ -1,0 +1,338 @@
+[2s] $ xcrun simctl list devicetypes -j
+ "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Watch Series 3 (38mm).simdevicetype",
+      "maxRuntimeVersion" : 589823,
+      "maxRuntimeVersionString" : "8.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-3-38mm",
+      "modelIdentifier" : "Watch3,3",
+      "minRuntimeVersionString" : "4.0.0",
+      "minRuntimeVersion" : 262144,
+      "name" : "Apple Watch Series 3 (38mm)"
+    },
+    {
+      "productFamily" : "Apple Watch",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Watch Series 2 (42mm).simdevicetype",
+      "maxRuntimeVersion" : 458751,
+      "maxRuntimeVersionString" : "6.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-2-42mm",
+      "modelIdentifier" : "Watch2,4",
+      "minRuntimeVersionString" : "3.0.0",
+      "minRuntimeVersion" : 196608,
+      "name" : "Apple Watch Series 2 (42mm)"
+    },
+    {
+      "productFamily" : "Apple Watch",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Watch Series 2 (38mm).simdevicetype",
+      "maxRuntimeVersion" : 458751,
+      "maxRuntimeVersionString" : "6.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-2-38mm",
+      "modelIdentifier" : "Watch2,3",
+      "minRuntimeVersionString" : "3.0.0",
+      "minRuntimeVersion" : 196608,
+      "name" : "Apple Watch Series 2 (38mm)"
+    },
+    {
+      "productFamily" : "Apple Vision",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+      "maxRuntimeVersion" : 4294967295,
+      "maxRuntimeVersionString" : "65535.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+      "modelIdentifier" : "RealityDevice14,1",
+      "minRuntimeVersionString" : "3.0.0",
+      "minRuntimeVersion" : 196608,
+      "name" : "Apple Vision Pro"
+    },
+    {
+      "productFamily" : "Apple Vision",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro (at 2732x2048).simdevicetype",
+      "maxRuntimeVersion" : 156416,
+      "maxRuntimeVersionString" : "2.99.0",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro",
+      "modelIdentifier" : "RealityDevice14,1",
+      "minRuntimeVersionString" : "1.0.0",
+      "minRuntimeVersion" : 65536,
+      "name" : "Apple Vision Pro (at 2732x2048)"
+    },
+    {
+      "productFamily" : "iPhone",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/iPod touch (7th generation).simdevicetype",
+      "maxRuntimeVersion" : 1048575,
+      "maxRuntimeVersionString" : "15.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.iPod-touch--7th-generation-",
+      "modelIdentifier" : "iPod9,1",
+      "minRuntimeVersionString" : "12.3.1",
+      "minRuntimeVersion" : 787201,
+      "name" : "iPod touch (7th generation)"
+    }
+  ]
+}
+
+[2s] $ xcrun simctl list runtimes -j
+imulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+          "name" : "Apple Vision Pro",
+          "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+          "productFamily" : "Apple Vision"
+        }
+      ],
+      "identifier" : "com.apple.CoreSimulator.SimRuntime.xrOS-26-2",
+      "platform" : "xrOS",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23N301\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.2.simruntime",
+      "runtimeRoot" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23N301\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.2.simruntime\/Contents\/Resources\/RuntimeRoot",
+      "lastUsage" : {
+        "arm64" : "0001-01-01T00:00:00Z"
+      },
+      "name" : "visionOS 26.2"
+    },
+    {
+      "isAvailable" : true,
+      "version" : "26.4.1",
+      "isInternal" : false,
+      "buildversion" : "23O249a",
+      "supportedArchitectures" : [
+        "arm64"
+      ],
+      "supportedDeviceTypes" : [
+        {
+          "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+          "name" : "Apple Vision Pro",
+          "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+          "productFamily" : "Apple Vision"
+        }
+      ],
+      "identifier" : "com.apple.CoreSimulator.SimRuntime.xrOS-26-4",
+      "platform" : "xrOS",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23O249a\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.4.simruntime",
+      "runtimeRoot" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23O249a\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.4.simruntime\/Contents\/Resources\/RuntimeRoot",
+      "lastUsage" : {
+        "arm64" : "0001-01-01T00:00:00Z"
+      },
+      "name" : "visionOS 26.4"
+    },
+    {
+      "isAvailable" : true,
+      "version" : "26.5",
+      "isInternal" : false,
+      "buildversion" : "23O470",
+      "supportedArchitectures" : [
+        "arm64"
+      ],
+      "supportedDeviceTypes" : [
+        {
+          "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+          "name" : "Apple Vision Pro",
+          "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+          "productFamily" : "Apple Vision"
+        }
+      ],
+      "identifier" : "com.apple.CoreSimulator.SimRuntime.xrOS-26-5",
+      "platform" : "xrOS",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23O470\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.5.simruntime",
+      "runtimeRoot" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23O470\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.5.simruntime\/Contents\/Resources\/RuntimeRoot",
+      "lastUsage" : {
+        "arm64" : "0001-01-01T00:00:00Z"
+      },
+      "name" : "visionOS 26.5"
+    }
+  ]
+}
+
+[2s] $ xcodebuild -version
+Xcode 26.6
+Build version 17F113
+
+[2s] $ defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+
+[3s] $ xcrun simctl create pop com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max com.apple.CoreSimulator.SimRuntime.iOS-26-5
+D5450A05-1CFE-487C-ADA8-8C503393F275
+
+[7s] $ xcrun simctl boot D5450A05-1CFE-487C-ADA8-8C503393F275
+
+[102s] $ xcrun simctl bootstatus D5450A05-1CFE-487C-ADA8-8C503393F275 -b
+ seconds
+
+[2026-12-12 14:40:02 +0000] Status=2, isTerminal=NO, Elapsed=00:57.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:50 seconds
+
+[2026-12-12 14:40:03 +0000] Status=2, isTerminal=NO, Elapsed=00:58.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:51 seconds
+
+[2026-12-12 14:40:04 +0000] Status=2, isTerminal=NO, Elapsed=00:59.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:52 seconds
+
+[2026-12-12 14:40:05 +0000] Status=2, isTerminal=NO, Elapsed=01:00.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:53 seconds
+
+[2026-12-12 14:40:06 +0000] Status=2, isTerminal=NO, Elapsed=01:01.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:54 seconds
+
+[2026-12-12 14:40:11 +0000] Status=2, isTerminal=NO, Elapsed=01:07.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.securityd.KeychainMigrator (KeychainMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:56 seconds
+
+[2026-12-12 14:40:14 +0000] Status=2, isTerminal=NO, Elapsed=01:09.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.addressbook.migrator (AddressBookLegacy.migrator)
+		Migration Elapsed:00:59 seconds
+
+[2026-12-12 14:40:15 +0000] Status=2, isTerminal=NO, Elapsed=01:11.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.facetime.migrator (FaceTimeMigrator.migrator)
+		Migration Elapsed:01:02 seconds
+
+[2026-12-12 14:40:17 +0000] Status=2, isTerminal=NO, Elapsed=01:13.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.PreferencesMigrator (PreferencesMigrator.migrator)
+		Migration Elapsed:01:04 seconds
+
+[2026-12-12 14:40:19 +0000] Status=4, isTerminal=NO, Elapsed=01:15.
+	Waiting on System App
+
+[2026-12-12 14:40:21 +0000] Status=4, isTerminal=NO, Elapsed=01:16.
+	Waiting on System App
+
+[2026-12-12 14:40:21 +0000] Status=4, isTerminal=NO, Elapsed=01:17.
+	Waiting on System App
+
+[2026-12-12 14:40:22 +0000] Status=4, isTerminal=NO, Elapsed=01:18.
+	Waiting on System App
+
+[2026-12-12 14:40:23 +0000] Status=4, isTerminal=NO, Elapsed=01:19.
+	Waiting on System App
+
+[2026-12-12 14:40:24 +0000] Status=4, isTerminal=NO, Elapsed=01:20.
+	Waiting on System App
+
+[2026-12-12 14:40:25 +0000] Status=4, isTerminal=NO, Elapsed=01:20.
+	Waiting on System App
+
+[2026-12-12 14:40:26 +0000] Status=4, isTerminal=NO, Elapsed=01:22.
+	Waiting on System App
+
+[2026-12-12 14:40:34 +0000] Status=4, isTerminal=NO, Elapsed=01:30.
+	Waiting on System App
+
+[2026-12-12 14:40:38 +0000] Status=4294967295, isTerminal=YES, Elapsed=01:33.
+	Finished
+
+
+[208s] $ xcrun simctl install D5450A05-1CFE-487C-ADA8-8C503393F275 build/Host.app
+
+[213s] $ xcrun simctl spawn D5450A05-1CFE-487C-ADA8-8C503393F275 defaults write -g AppleLanguages -array zh-Hans-CN en-US
+
+[215s] $ xcrun simctl spawn D5450A05-1CFE-487C-ADA8-8C503393F275 defaults write -g AppleLocale zh_CN
+
+[215s] $ xcrun simctl spawn D5450A05-1CFE-487C-ADA8-8C503393F275 defaults write -g AppleKeyboards -array test.geom.host.kb zh_Hans-Pinyin@sw=Pinyin-Simplified;hw=Automatic en_US@sw=QWERTY;hw=Automatic
+
+[217s] $ xcrun simctl spawn D5450A05-1CFE-487C-ADA8-8C503393F275 defaults write -g AppleKeyboardsExpanded -int 1
+
+[217s] $ xcrun simctl spawn D5450A05-1CFE-487C-ADA8-8C503393F275 defaults write -g KeyboardLastUsed -string test.geom.host.kb
+
+[218s] $ xcrun simctl spawn D5450A05-1CFE-487C-ADA8-8C503393F275 defaults write com.apple.Preferences KeyboardLastUsed -string test.geom.host.kb
+
+[219s] $ xcrun simctl spawn D5450A05-1CFE-487C-ADA8-8C503393F275 defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+
+[220s] $ xcrun simctl spawn D5450A05-1CFE-487C-ADA8-8C503393F275 defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true
+
+[221s] $ xcrun simctl spawn D5450A05-1CFE-487C-ADA8-8C503393F275 defaults write com.apple.Preferences KeyboardPrediction -bool true
+
+[225s] $ xcrun simctl shutdown D5450A05-1CFE-487C-ADA8-8C503393F275
+
+[232s] $ xcrun simctl boot D5450A05-1CFE-487C-ADA8-8C503393F275
+
+[278s] $ xcrun simctl bootstatus D5450A05-1CFE-487C-ADA8-8C503393F275 -b
+Monitoring boot status for pop (D5450A05-1CFE-487C-ADA8-8C503393F275).
+Device already booted, nothing to do.
+
+
+[281s] $ xcrun simctl status_bar D5450A05-1CFE-487C-ADA8-8C503393F275 override --time 9:41 --batteryState charged --batteryLevel 100
+
+[282s] $ xcrun simctl ui D5450A05-1CFE-487C-ADA8-8C503393F275 appearance light
+
+[667s] $ ffmpeg -loglevel error -y -ss 270.38 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/hash__232B_vid.png
+
+[667s] $ ffmpeg -loglevel error -y -ss 343.31 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/hashen__232B_vid.png
+
+[668s] $ ffmpeg -loglevel error -y -ss 287.67 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/num__232B_vid.png
+
+[668s] $ ffmpeg -loglevel error -y -ss 251.07 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/sym__232B_vid.png
+
+[668s] $ ffmpeg -loglevel error -y -ss 327.70 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/symen__232B_vid.png
+
+[668s] $ ffmpeg -loglevel error -y -ss 129.93 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/zhL_A_vid.png
+
+[669s] $ ffmpeg -loglevel error -y -ss 207.88 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/zhL_B_vid.png
+
+[669s] $ ffmpeg -loglevel error -y -ss 193.16 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/zhL_C_vid.png
+
+[669s] $ ffmpeg -loglevel error -y -ss 136.70 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/zhL_F_vid.png
+
+[669s] $ ffmpeg -loglevel error -y -ss 143.72 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/zhL_K_vid.png
+
+[670s] $ ffmpeg -loglevel error -y -ss 150.68 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/zhL_L_vid.png
+
+[670s] $ ffmpeg -loglevel error -y -ss 222.09 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/zhL_M_vid.png
+
+[670s] $ ffmpeg -loglevel error -y -ss 215.34 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/zhL_N_vid.png
+
+[670s] $ ffmpeg -loglevel error -y -ss 228.97 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/zhL_Q_vid.png
+
+[671s] $ ffmpeg -loglevel error -y -ss 200.62 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/zhL_V_vid.png
+
+[671s] $ ffmpeg -loglevel error -y -ss 179.16 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/zhL_X_vid.png
+
+[671s] $ ffmpeg -loglevel error -y -ss 157.40 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/zhL_Z_vid.png
+
+[671s] $ ffmpeg -loglevel error -y -ss 235.67 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_light/zhPunct_vid.png
+
+[678s] $ xcrun simctl ui D5450A05-1CFE-487C-ADA8-8C503393F275 appearance dark
+
+[968s] $ ffmpeg -loglevel error -y -ss 208.65 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/hash__232B_vid.png
+
+[968s] $ ffmpeg -loglevel error -y -ss 277.98 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/hashen__232B_vid.png
+
+[969s] $ ffmpeg -loglevel error -y -ss 226.88 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/num__232B_vid.png
+
+[970s] $ ffmpeg -loglevel error -y -ss 190.60 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/sym__232B_vid.png
+
+[971s] $ ffmpeg -loglevel error -y -ss 263.54 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/symen__232B_vid.png
+
+[971s] $ ffmpeg -loglevel error -y -ss 86.64 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/zhL_A_vid.png
+
+[971s] $ ffmpeg -loglevel error -y -ss 143.17 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/zhL_B_vid.png
+
+[971s] $ ffmpeg -loglevel error -y -ss 130.12 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/zhL_C_vid.png
+
+[971s] $ ffmpeg -loglevel error -y -ss 96.94 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/zhL_F_vid.png
+
+[972s] $ ffmpeg -loglevel error -y -ss 103.50 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/zhL_K_vid.png
+
+[972s] $ ffmpeg -loglevel error -y -ss 110.32 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/zhL_L_vid.png
+
+[972s] $ ffmpeg -loglevel error -y -ss 156.51 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/zhL_M_vid.png
+
+[972s] $ ffmpeg -loglevel error -y -ss 149.79 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/zhL_N_vid.png
+
+[972s] $ ffmpeg -loglevel error -y -ss 163.60 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/zhL_Q_vid.png
+
+[973s] $ ffmpeg -loglevel error -y -ss 136.92 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/zhL_V_vid.png
+
+[973s] $ ffmpeg -loglevel error -y -ss 123.75 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/zhL_X_vid.png
+
+[973s] $ ffmpeg -loglevel error -y -ss 117.06 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/zhL_Z_vid.png
+
+[973s] $ ffmpeg -loglevel error -y -ss 170.87 -i /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/run.mp4 -frames:v 1 /Users/runner/work/test/test/shots/iPhone16ProMax_26.5/ours_dark/zhPunct_vid.png
+
+[980s] $ xcrun simctl shutdown D5450A05-1CFE-487C-ADA8-8C503393F275
+
+[980s] $ xcrun simctl delete D5450A05-1CFE-487C-ADA8-8C503393F275
+
