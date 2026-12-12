@@ -6,113 +6,166 @@ import CoreGraphics
 /// 2026-12-12（用户）：iPhone 竖屏字母区几何对齐系统原生键盘（英文 / 拼音 / 五笔原生键位相同）。
 /// 念青五笔、念青拼音、念青仓颉三个仓库共用这一个文件，内容一致——改一处，三个仓库同步。
 ///
-/// 范围：只 iPhone 竖屏字母页（前三行字母键含 ⇧ / ⌫、底行的高度 / y / 边距 / 键间距；底行键个数和宽度按我们自己的单位宽度）、
-/// 键的圆角和底下的细阴影。横屏、iPad、Duo 内屏、123 / 符号页的排法不走这里。字号、字体、键色、候选栏不管。
+/// 范围：只 iPhone 竖屏字母页——前三行字母键（含 ⇧ / ⌫）每键 x、y、宽、高；底行的 y、高、左右边距、键缝（键个数和宽度按我们
+/// 自己的单位宽度）；圆角；键底细阴影；按键区高度（从键盘底边往上对齐）。横屏、iPad、Duo 内屏、123 / 符号 / 表情页的排法、
+/// 候选栏、字号字体键色都不走这里。
 ///
-/// 数值来自模拟器截图实测（tools/shots/shot_native.py + native_measure.py，数值表 docs/native-geom/），两套：
-///  · 经典（iOS 18 及以下）：键位 = 屏宽 / 10，键宽 = 键位 − 6，左右边距 3，⇧ / ⌫ 宽 = 键宽 × 4/3，
-///    键高 42，行距 54（键缝 12），圆角 5，键底 1pt 阴影；
-///  · 玻璃（iOS 26 起）：键位 = (屏宽 − 7) / 10，键宽 = 键位 − 6，左右边距 6.5，⇧ / ⌫ 宽见 shiftWidth，
-///    键高见 keyHeight，行距 54，圆角 8.5（连续曲线），无阴影。
-/// 竖向都从按键区（我们 216 的那一块）顶上量：第一行顶 = 8（玻璃 iOS 27 起、有底部横条的机型 = 15，
-///   最后一行原生会伸到我们按键区下沿以下 4pt——系统给第三方键盘的底部条更高、根视图以外会被裁掉，只能把底行截到区内）。
-/// 按键区高度不等于 54 × 行数（设置里的「键盘高度」倍数）时，竖向数值按比例缩放，横向不变。
+/// 数值来自模拟器截图实测（tools/shots/shot_native.py、native_measure.py；公开截图仓库 aabDed/test），见 docs/native-geom/：
+///  横向（公式，各档实测误差 ≤ 1 像素）：
+///   · 经典（iOS 18 及以下）屏宽 < 414：左右边距 3，键位 = 屏宽 / 10；屏宽 ≥ 414：边距 4，键位 = (屏宽 − 2) / 10；键缝 6；
+///   · 玻璃（iOS 26 起）：边距 6.5，键位 = (屏宽 − 7) / 10，键缝 6；
+///   · 字母键宽 = 键位 − 6；第二行退半个键位居中；第三行 ⇧ 贴左边距、⌫ 贴右边距（宽见表），Z～M 居中（Z 在 S 下）。
+///  竖向（实测表，按 屏宽 × 屏高 × 系统）：行距、键高、最后一行底边到我们按键区底边的距离；第一行顶到按键区顶固定 8。
+///   iOS 27 起的全面屏小屏（375×812、390、393、402），原生最后一行会伸到第三方键盘底边以下 4pt（系统给第三方键盘的
+///   地球 / 话筒条比原生的高，根视图以外又会被裁掉），这几档前三行仍按原生，底行截在区内（矮 4pt）。
+///  圆角：经典 5（圆弧）、玻璃 8.5（连续曲线）；阴影：经典有 1pt 键底阴影，玻璃没有。
 ///
-/// 纯计算、不依赖 UIKit：单元测试 tools/test/nativegeom（Linux 能跑）。
+/// 纯计算、不依赖 UIKit：单元测试 tools/test/nativegeom（Linux 能跑，对照 tools/test/nativegeom/table.csv）。
 enum NativeGeometry {
     enum Era: Equatable {
-        case classic        // iOS 18 及以下
-        case glass          // iOS 26 起（iOS 19～25 不存在）
+        case classic        // iOS 18 及以下（iOS 19～25 不存在）
+        case glass          // iOS 26 起
     }
     static func era(osMajor: Int) -> Era { osMajor >= 26 ? .glass : .classic }
 
-    /// 一个宽度档 × 系统的数值（单位 pt）。横向都按屏幕宽度（= 键盘宽度）算。
+    /// 一个机型档 × 系统的数值（单位 pt）
     struct Metrics: Equatable {
         let width: CGFloat
+        let side: CGFloat         // 第一行第一个键左边 = 最后一个键右边到屏幕右边；底行左右边距同
         let pitch: CGFloat        // 一个键位（键宽 + 键缝）
-        let gap: CGFloat          // 横向键缝
-        let side: CGFloat         // 第一行第一个键的左边 = 最后一个键右边到屏幕右边
-        let keyW: CGFloat         // 字母键宽
+        let gap: CGFloat          // 字母行键缝
+        let bottomGap: CGFloat    // 底行键缝
+        let keyW: CGFloat         // 字母键宽（字母行首尾两个键另加 edge）
+        let edge: CGFloat         // 经典大屏（≥ 414）字母行首尾键比中间的宽 1
+        let nineShift: CGFloat    // 经典大屏：9 键行（A～L）和 Z～M 比居中再往右 0.5（实测）
         let shiftW: CGFloat       // ⇧ / ⌫ 宽（我们第三行左边的「符」和 ⇧ 同位置同宽）
         let keyH: CGFloat         // 键高
         let rowPitch: CGFloat     // 行距（上一行顶到下一行顶）
         let top: CGFloat          // 第一行顶到按键区顶
-        let radius: CGFloat       // 圆角
+        let bottom: CGFloat       // 最后一行底边到按键区底边（负 = 原生伸出区外，我们截在区内）
+        let radius: CGFloat
         let continuousCorners: Bool
         let shadow: Bool          // 键底 1pt 细阴影
-        /// 按键区内最后一行底边到区底的距离（负数 = 原生伸出区外，我们截在区内）
-        var bottomInset: CGFloat { 0 }   // 只作说明；实际由 frames 按 top / rowPitch / keyH 推出
+        /// 原生的按键区高度（rows 行，含第一行上面的 8）。取整：从底往上排，取整只动最上面的空白
+        func areaHeight(rows: Int) -> CGFloat {
+            (top + CGFloat(max(1, rows) - 1) * rowPitch + keyH + bottom).rounded()
+        }
     }
 
-    /// 屏幕高宽比 > 2 = 全面屏（有底部横条、系统在键盘下面另画地球 / 话筒条）
+    /// 屏幕高宽比 > 2 = 全面屏（有底部横条，系统在第三方键盘下面另画地球 / 话筒条）
     static func hasHomeIndicator(screenWidth w: CGFloat, screenHeight h: CGFloat) -> Bool {
         min(w, h) > 0 && max(w, h) / min(w, h) > 2
     }
 
-    /// 是否走原生几何：iPhone（非 iPad 习惯用法）、竖屏、屏宽不超过 500（Duo 内屏等宽屏不走）
+    /// 是否走原生几何：iPhone、竖屏、屏宽 300～500（Duo 内屏等宽屏不走）
     static func applies(isPad: Bool, screenWidth w: CGFloat, screenHeight h: CGFloat) -> Bool {
         !isPad && w < h && w >= 300 && w <= 500
     }
 
-    // MARK: 实测表（宽度档 → 键高 / ⇧ 宽）。公式算不准的档在这里写实测值；表外宽度用公式。
-    /// 玻璃：键高。实测 375(SE) 42、402 43……（见 docs/native-geom/table.md）
-    static var glassKeyHeight: [Int: CGFloat] = [:]
-    static var glassShiftWidth: [Int: CGFloat] = [:]
-    static var classicKeyHeight: [Int: CGFloat] = [:]
-    static var classicShiftWidth: [Int: CGFloat] = [:]
+    /// 实测表的一行：竖向数值 + ⇧ 宽。key = 屏宽 × 屏高（竖屏点数）
+    struct Measured { let rowPitch: CGFloat; let keyH: CGFloat; let bottom: CGFloat; let shiftW: CGFloat }
+    struct Key: Hashable { let w: Int; let h: Int }
 
-    static func metrics(width W: CGFloat, era: Era, homeIndicator: Bool, osMajor: Int) -> Metrics {
-        let key = Int(W.rounded())
-        switch era {
+    /// 经典（iOS 18.6 模拟器实测）
+    static let classicTable: [Key: Measured] = [
+        Key(w: 375, h: 667): Measured(rowPitch: 54, keyH: 42, bottom: 4, shiftW: 42),
+        Key(w: 375, h: 812): Measured(rowPitch: 54, keyH: 42, bottom: 4, shiftW: 42),
+        Key(w: 390, h: 844): Measured(rowPitch: 54, keyH: 42, bottom: 4, shiftW: 44),
+        Key(w: 393, h: 852): Measured(rowPitch: 54, keyH: 42, bottom: 4, shiftW: 44.33),
+        Key(w: 402, h: 874): Measured(rowPitch: 54, keyH: 42, bottom: 4, shiftW: 45.33),
+        Key(w: 414, h: 896): Measured(rowPitch: 56, keyH: 45, bottom: 5, shiftW: 45),
+        Key(w: 428, h: 926): Measured(rowPitch: 56, keyH: 45, bottom: 5, shiftW: 46.67),
+        Key(w: 430, h: 932): Measured(rowPitch: 56, keyH: 45, bottom: 5, shiftW: 47),
+        Key(w: 440, h: 956): Measured(rowPitch: 56, keyH: 45, bottom: 5, shiftW: 48.33),
+    ]
+    /// 玻璃 iOS 26（iOS 26.2 模拟器实测）
+    static let glass26Table: [Key: Measured] = [:]
+    /// 玻璃 iOS 27 起（iOS 27.2 模拟器实测）
+    static let glass27Table: [Key: Measured] = [
+        Key(w: 375, h: 667): Measured(rowPitch: 54, keyH: 42, bottom: 4, shiftW: 42),
+        Key(w: 375, h: 812): Measured(rowPitch: 56.25, keyH: 45.33, bottom: -4.5, shiftW: 41.83),
+        Key(w: 390, h: 844): Measured(rowPitch: 54, keyH: 43, bottom: -4, shiftW: 43.83),
+        Key(w: 393, h: 852): Measured(rowPitch: 54, keyH: 43, bottom: -4, shiftW: 44.17),
+        Key(w: 402, h: 874): Measured(rowPitch: 54, keyH: 43, bottom: -4, shiftW: 45.5),
+        Key(w: 414, h: 896): Measured(rowPitch: 56, keyH: 45, bottom: 7, shiftW: 47),
+        Key(w: 420, h: 912): Measured(rowPitch: 56, keyH: 45, bottom: 7, shiftW: 47.83),
+        Key(w: 428, h: 926): Measured(rowPitch: 56, keyH: 45, bottom: 7, shiftW: 48.83),
+        Key(w: 430, h: 932): Measured(rowPitch: 56, keyH: 45, bottom: 7, shiftW: 48.83),
+        Key(w: 440, h: 956): Measured(rowPitch: 56, keyH: 45, bottom: 7, shiftW: 50.17),
+    ]
+
+    /// 表里没有的机型：同类（经典 / 玻璃、全面屏与否）里屏宽最近的一档；再没有就按小屏数值
+    static func lookup(_ t: [Key: Measured], w: CGFloat, h: CGFloat) -> Measured? {
+        let wi = Int(w.rounded()), hi = Int(h.rounded())
+        if let m = t[Key(w: wi, h: hi)] { return m }
+        let home = hasHomeIndicator(screenWidth: w, screenHeight: h)
+        let same = t.filter { hasHomeIndicator(screenWidth: CGFloat($0.key.w), screenHeight: CGFloat($0.key.h)) == home }
+        let pool = same.isEmpty ? t : same
+        return pool.min { a, b in
+            let da = abs(a.key.w - wi), db = abs(b.key.w - wi)
+            return da != db ? da < db : abs(a.key.h - hi) < abs(b.key.h - hi)
+        }?.value
+    }
+
+    static func metrics(screenWidth W: CGFloat, screenHeight H: CGFloat, osMajor: Int) -> Metrics {
+        let gap: CGFloat = 6
+        switch era(osMajor: osMajor) {
         case .classic:
-            let pitch = W / 10, gap: CGFloat = 6
-            let keyW = pitch - gap
-            let shiftW = classicShiftWidth[key] ?? (keyW * 4 / 3)
-            let keyH = classicKeyHeight[key] ?? 42
-            return Metrics(width: W, pitch: pitch, gap: gap, side: gap / 2, keyW: keyW, shiftW: shiftW, keyH: keyH,
-                           rowPitch: 54, top: 8, radius: 5, continuousCorners: false, shadow: true)
+            let big = W >= 414
+            let side: CGFloat = big ? 4 : 3, edge: CGFloat = big ? 1 : 0
+            let keyW = (W - 2 * side - 9 * gap - 2 * edge) / 10
+            let pitch = keyW + gap
+            let m = lookup(classicTable, w: W, h: H)
+            return Metrics(width: W, side: side, pitch: pitch, gap: gap, bottomGap: big ? 5 : 6, keyW: keyW, edge: edge, nineShift: big ? 0.5 : 0,
+                           shiftW: m?.shiftW ?? (keyW * 4 / 3), keyH: m?.keyH ?? 42, rowPitch: m?.rowPitch ?? 54,
+                           top: 8, bottom: m?.bottom ?? 4, radius: 5, continuousCorners: false, shadow: true)
         case .glass:
-            let gap: CGFloat = 6, side: CGFloat = 6.5
+            let side: CGFloat = 6.5
             let pitch = (W - 2 * side + gap) / 10
             let keyW = pitch - gap
-            let shiftW = glassShiftWidth[key] ?? (keyW + 12)
-            let keyH = glassKeyHeight[key] ?? (homeIndicator ? 43 : 42)
-            let top: CGFloat = (homeIndicator && osMajor >= 27) ? 15 : 8
-            return Metrics(width: W, pitch: pitch, gap: gap, side: side, keyW: keyW, shiftW: shiftW, keyH: keyH,
-                           rowPitch: 54, top: top, radius: 8.5, continuousCorners: true, shadow: false)
+            let m = lookup(osMajor >= 27 ? glass27Table : glass26Table, w: W, h: H)
+            return Metrics(width: W, side: side, pitch: pitch, gap: gap, bottomGap: gap, keyW: keyW, edge: 0, nineShift: 0,
+                           shiftW: m?.shiftW ?? (keyW * 1.2308 + 4.09), keyH: m?.keyH ?? 43, rowPitch: m?.rowPitch ?? 54,
+                           top: 8, bottom: m?.bottom ?? 3, radius: 8.5, continuousCorners: true, shadow: false)
         }
     }
 
     /// 一行的类型
     enum RowKind: Equatable {
-        case letters        // 全是字母键（宽 1）：按键位排，不足 10 个居中（第二行 A～L 退半格）
+        case letters        // 全是字母键（宽 1）：按键位排，不足 10 个居中（第二行 A～L 退半个键位）
         case shiftRow       // 首 ⇧（或「符」）、尾 ⌫、中间字母：⇧ 贴左边距、⌫ 贴右边距（宽都是 shiftW），字母居中
         case bottom         // 底行：按我们自己的单位宽度排（单位 = 字母键宽，宽键吃掉中间的缝），左右边距、键缝按原生，多的平分
     }
 
     /// 按键区（宽 W、高 H）里每个键的位置。rows[i] = 第 i 行每个键的单位宽度；kinds[i] = 第 i 行类型（最后一行通常是 .bottom）。
+    /// 竖向从下往上排：最后一行底边 = H − bottom。H 不等于原生高度（设置里的「键盘高度」倍数）时竖向数值按比例缩放，横向不变。
     /// 返回和 rows 同形状的 frame；某行排不下（不该发生）时返回 nil，由调用方按旧办法排。
     static func frames(width W: CGFloat, height H: CGFloat, rows: [[CGFloat]], kinds: [RowKind], metrics m: Metrics) -> [[CGRect]]? {
         guard rows.count == kinds.count, !rows.isEmpty, W > 0, H > 0 else { return nil }
-        let n = CGFloat(rows.count)
-        // 竖向：按键区是 54 × 行数时 = 原生；否则（键盘高度倍数）按比例缩放
-        let s = H / (m.rowPitch * n)
-        let rowPitch = m.rowPitch * s, keyH = m.keyH * s, top = m.top * s
+        let n = rows.count
+        let s = H / m.areaHeight(rows: n)
+        let rowPitch = m.rowPitch * s, keyH = m.keyH * s
+        let lastY = H - m.bottom * s - keyH
         var out: [[CGRect]] = []
         for (ri, row) in rows.enumerated() {
-            let y = top + CGFloat(ri) * rowPitch
-            let h = max(1, min(keyH, H - y))           // iOS 27 全面屏：底行截在区内
+            let y = lastY - CGFloat(n - 1 - ri) * rowPitch
+            let h = max(1, min(keyH, H - y))           // iOS 27 全面屏小屏：底行截在区内
             var fs: [CGRect] = []
             switch kinds[ri] {
             case .letters:
-                let cnt = CGFloat(row.count)
-                let x0 = (W - (cnt * m.pitch - m.gap)) / 2
-                for i in row.indices { fs.append(CGRect(x: x0 + CGFloat(i) * m.pitch, y: y, width: m.keyW, height: h)) }
+                let cnt = row.count
+                let x0 = (W - (CGFloat(cnt) * m.pitch - m.gap + (cnt > 1 ? 2 * m.edge : 0))) / 2 + (cnt == 9 ? m.nineShift : 0)
+                for i in row.indices {
+                    let x = x0 + CGFloat(i) * m.pitch + (i > 0 ? m.edge : 0)
+                    let w = m.keyW + ((i == 0 || i == cnt - 1) && cnt > 1 ? m.edge : 0)
+                    fs.append(CGRect(x: x, y: y, width: w, height: h))
+                }
             case .shiftRow:
                 guard row.count >= 3 else { return nil }
-                let mid = CGFloat(row.count - 2)
-                let midW = mid * m.pitch - m.gap
-                let x0 = (W - midW) / 2
+                let mid = row.count - 2
+                let midW = CGFloat(mid) * m.pitch - m.gap
+                // 7 个字母（Z～M）：Z 对齐第二行（9 键居中）的第二个键 S；别的个数居中
+                let x0 = mid == 7 ? (W - (9 * m.pitch - m.gap + 2 * m.edge)) / 2 + m.nineShift + m.pitch + m.edge : (W - midW) / 2
                 guard x0 >= m.side + m.shiftW + m.gap - 0.01 else { return nil }
                 fs.append(CGRect(x: m.side, y: y, width: m.shiftW, height: h))
                 for i in 0..<(row.count - 2) { fs.append(CGRect(x: x0 + CGFloat(i) * m.pitch, y: y, width: m.keyW, height: h)) }
@@ -120,14 +173,14 @@ enum NativeGeometry {
             case .bottom:
                 let units = row.reduce(0, +)
                 let rowW = units * m.keyW + (units - 1) * m.gap
-                let avail = W - 2 * m.side
+                let avail = W - 2 * m.side - (CGFloat(row.count) - 1) * (m.bottomGap - m.gap)
                 let stretch = (avail - rowW) / CGFloat(max(1, row.count))
                 var x = m.side
                 for u in row {
                     let w = u * m.keyW + (u - 1) * m.gap + stretch
                     guard w > 4 else { return nil }
                     fs.append(CGRect(x: x, y: y, width: w, height: h))
-                    x += w + m.gap
+                    x += w + m.bottomGap
                 }
             }
             out.append(fs)

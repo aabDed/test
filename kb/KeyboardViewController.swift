@@ -7,17 +7,24 @@ final class KeyboardViewController: UIInputViewController {
     private let keys = KeysView()
     private var hc: NSLayoutConstraint?
 
+    /// 按键区高度：同正式键盘（iPhone 竖屏 = 原生高度，只按屏幕尺寸和系统算）
+    private var keysH: CGFloat {
+        let sc = UIScreen.main.bounds
+        let m = NativeGeometry.metrics(screenWidth: sc.width, screenHeight: sc.height, osMajor: ProcessInfo.processInfo.operatingSystemVersion.majorVersion)
+        return m.areaHeight(rows: 4)
+    }
     override func viewDidLoad() {
         super.viewDidLoad()
-        let c = view.heightAnchor.constraint(equalToConstant: 268)
+        let c = view.heightAnchor.constraint(equalToConstant: 52 + keysH)
         c.priority = .required; c.isActive = true; hc = c
         view.addSubview(bar); view.addSubview(keys)
     }
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
         let w = view.bounds.width, h = view.bounds.height
-        bar.frame = CGRect(x: 0, y: h - 268, width: w, height: 52)
-        keys.frame = CGRect(x: 0, y: h - 216, width: w, height: 216)
+        let k = keysH
+        bar.frame = CGRect(x: 0, y: h - k - 52, width: w, height: 52)
+        keys.frame = CGRect(x: 0, y: h - k, width: w, height: k)
         let dark = traitCollection.userInterfaceStyle == .dark
         view.backgroundColor = dark ? UIColor(red: 32/255, green: 32/255, blue: 32/255, alpha: 1) : UIColor(red: 224/255, green: 225/255, blue: 232/255, alpha: 1)
         keys.dark = dark
@@ -44,7 +51,7 @@ final class KeysView: UIView {
             caps = want.map { $0.map { _ in let v = UIView(); addSubview(v); return v } }
         }
         let os = ProcessInfo.processInfo.operatingSystemVersion.majorVersion
-        let m = NativeGeometry.metrics(width: bounds.width, era: NativeGeometry.era(osMajor: os), homeIndicator: home, osMajor: os)
+        let m = NativeGeometry.metrics(screenWidth: sc.width, screenHeight: sc.height, osMajor: os)
         guard let fr = NativeGeometry.frames(width: bounds.width, height: bounds.height, rows: units, kinds: kinds, metrics: m) else { return }
         for (ri, row) in fr.enumerated() {
             for (ci, f) in row.enumerated() {
