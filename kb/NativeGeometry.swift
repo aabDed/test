@@ -18,7 +18,8 @@ import CoreGraphics
 ///  竖向（实测表，按 屏宽 × 屏高 × 系统）：行距、键高、最后一行底边到我们按键区底边的距离；第一行顶到按键区顶固定 8。
 ///   iOS 27 起的全面屏小屏（375×812、390、393、402），原生最后一行会伸到第三方键盘底边以下 4pt（系统给第三方键盘的
 ///   地球 / 话筒条比原生的高，根视图以外又会被裁掉），这几档前三行仍按原生，底行截在区内（矮 4pt）。
-///  圆角：经典 5（圆弧）、玻璃 8.5（连续曲线）；阴影：经典有 1pt 键底阴影，玻璃没有。
+///  圆角：都是连续曲线（cornerCurve .continuous）——经典 5、玻璃 8（2026-12-12 截图逐行轮廓对照：原生和合成的连续 5 / 连续 8
+///  每 1pt 行缩进差 ≤ 0.1pt；圆弧 5 / 连续 8.5 都差得更多）；阴影：经典有 1pt 键底阴影，玻璃没有。
 ///
 /// 纯计算、不依赖 UIKit：单元测试 tools/test/nativegeom（Linux 能跑，对照 tools/test/nativegeom/table.csv）。
 enum NativeGeometry {
@@ -130,7 +131,7 @@ enum NativeGeometry {
             let m = lookup(classicTable, w: W, h: H)
             return Metrics(width: W, side: side, pitch: pitch, gap: gap, bottomGap: big ? 5 : 6, keyW: keyW, edge: edge, nineShift: big ? 0.5 : 0,
                            shiftW: m?.shiftW ?? (keyW * 4 / 3), keyH: m?.keyH ?? 42, rowPitch: m?.rowPitch ?? 54,
-                           top: 8, bottom: m?.bottom ?? 4, radius: 5, continuousCorners: false, shadow: true)
+                           top: 8, bottom: m?.bottom ?? 4, radius: 5, continuousCorners: true, shadow: true)
         case .glass:
             let side: CGFloat = 6.5
             let pitch = (W - 2 * side + gap) / 10
@@ -138,7 +139,7 @@ enum NativeGeometry {
             let m = lookup(osMajor >= 27 ? glass27Table : glass26Table, w: W, h: H)
             return Metrics(width: W, side: side, pitch: pitch, gap: gap, bottomGap: gap, keyW: keyW, edge: 0, nineShift: 0,
                            shiftW: m?.shiftW ?? (keyW * 1.2308 + 4.09), keyH: m?.keyH ?? 43, rowPitch: m?.rowPitch ?? 54,
-                           top: 8, bottom: m?.bottom ?? 3, radius: 8.5, continuousCorners: true, shadow: false)
+                           top: 8, bottom: m?.bottom ?? 3, radius: 8, continuousCorners: true, shadow: false)
         }
     }
 
