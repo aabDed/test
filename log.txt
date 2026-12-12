@@ -1,0 +1,518 @@
+[0s] $ xcrun simctl list devicetypes -j
+ "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Watch Series 3 (38mm).simdevicetype",
+      "maxRuntimeVersion" : 589823,
+      "maxRuntimeVersionString" : "8.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-3-38mm",
+      "modelIdentifier" : "Watch3,3",
+      "minRuntimeVersionString" : "4.0.0",
+      "minRuntimeVersion" : 262144,
+      "name" : "Apple Watch Series 3 (38mm)"
+    },
+    {
+      "productFamily" : "Apple Watch",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Watch Series 2 (42mm).simdevicetype",
+      "maxRuntimeVersion" : 458751,
+      "maxRuntimeVersionString" : "6.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-2-42mm",
+      "modelIdentifier" : "Watch2,4",
+      "minRuntimeVersionString" : "3.0.0",
+      "minRuntimeVersion" : 196608,
+      "name" : "Apple Watch Series 2 (42mm)"
+    },
+    {
+      "productFamily" : "Apple Watch",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Watch Series 2 (38mm).simdevicetype",
+      "maxRuntimeVersion" : 458751,
+      "maxRuntimeVersionString" : "6.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-2-38mm",
+      "modelIdentifier" : "Watch2,3",
+      "minRuntimeVersionString" : "3.0.0",
+      "minRuntimeVersion" : 196608,
+      "name" : "Apple Watch Series 2 (38mm)"
+    },
+    {
+      "productFamily" : "Apple Vision",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+      "maxRuntimeVersion" : 4294967295,
+      "maxRuntimeVersionString" : "65535.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+      "modelIdentifier" : "RealityDevice14,1",
+      "minRuntimeVersionString" : "3.0.0",
+      "minRuntimeVersion" : 196608,
+      "name" : "Apple Vision Pro"
+    },
+    {
+      "productFamily" : "Apple Vision",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro (at 2732x2048).simdevicetype",
+      "maxRuntimeVersion" : 156416,
+      "maxRuntimeVersionString" : "2.99.0",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro",
+      "modelIdentifier" : "RealityDevice14,1",
+      "minRuntimeVersionString" : "1.0.0",
+      "minRuntimeVersion" : 65536,
+      "name" : "Apple Vision Pro (at 2732x2048)"
+    },
+    {
+      "productFamily" : "iPhone",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/iPod touch (7th generation).simdevicetype",
+      "maxRuntimeVersion" : 1048575,
+      "maxRuntimeVersionString" : "15.255.255",
+      "identifier" : "com.apple.CoreSimulator.SimDeviceType.iPod-touch--7th-generation-",
+      "modelIdentifier" : "iPod9,1",
+      "minRuntimeVersionString" : "12.3.1",
+      "minRuntimeVersion" : 787201,
+      "name" : "iPod touch (7th generation)"
+    }
+  ]
+}
+
+[0s] $ xcrun simctl list runtimes -j
+les\/DeviceTypes\/Apple Vision Pro (at 2732x2048).simdevicetype",
+          "name" : "Apple Vision Pro (at 2732x2048)",
+          "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro",
+          "productFamily" : "Apple Vision"
+        }
+      ],
+      "identifier" : "com.apple.CoreSimulator.SimRuntime.xrOS-2-5",
+      "platform" : "xrOS",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_22O473\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 2.5.simruntime",
+      "runtimeRoot" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_22O473\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 2.5.simruntime\/Contents\/Resources\/RuntimeRoot",
+      "lastUsage" : {
+        "arm64" : "0001-01-01T00:00:00Z"
+      },
+      "name" : "visionOS 2.5"
+    },
+    {
+      "isAvailable" : true,
+      "version" : "26.1",
+      "isInternal" : false,
+      "buildversion" : "23N47",
+      "supportedArchitectures" : [
+        "arm64"
+      ],
+      "supportedDeviceTypes" : [
+        {
+          "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+          "name" : "Apple Vision Pro",
+          "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+          "productFamily" : "Apple Vision"
+        }
+      ],
+      "identifier" : "com.apple.CoreSimulator.SimRuntime.xrOS-26-1",
+      "platform" : "xrOS",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23N47\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.1.simruntime",
+      "runtimeRoot" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23N47\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.1.simruntime\/Contents\/Resources\/RuntimeRoot",
+      "lastUsage" : {
+        "arm64" : "0001-01-01T00:00:00Z"
+      },
+      "name" : "visionOS 26.1"
+    },
+    {
+      "isAvailable" : true,
+      "version" : "26.2",
+      "isInternal" : false,
+      "buildversion" : "23N301",
+      "supportedArchitectures" : [
+        "arm64"
+      ],
+      "supportedDeviceTypes" : [
+        {
+          "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Profiles\/DeviceTypes\/Apple Vision Pro.simdevicetype",
+          "name" : "Apple Vision Pro",
+          "identifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro-4K",
+          "productFamily" : "Apple Vision"
+        }
+      ],
+      "identifier" : "com.apple.CoreSimulator.SimRuntime.xrOS-26-2",
+      "platform" : "xrOS",
+      "bundlePath" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23N301\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.2.simruntime",
+      "runtimeRoot" : "\/Library\/Developer\/CoreSimulator\/Volumes\/xrOS_23N301\/Library\/Developer\/CoreSimulator\/Profiles\/Runtimes\/xrOS 26.2.simruntime\/Contents\/Resources\/RuntimeRoot",
+      "lastUsage" : {
+        "arm64" : "0001-01-01T00:00:00Z"
+      },
+      "name" : "visionOS 26.2"
+    }
+  ]
+}
+
+[0s] $ xcodebuild -version
+Xcode 26.3
+Build version 17C529
+
+[0s] $ defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+
+[0s] $ xcrun simctl create geom com.apple.CoreSimulator.SimDeviceType.iPhone-11-Pro-Max com.apple.CoreSimulator.SimRuntime.iOS-18-6
+A9C96285-1BD2-41FF-8A5C-42FE2E24A962
+
+[3s] $ xcrun simctl boot A9C96285-1BD2-41FF-8A5C-42FE2E24A962
+
+[76s] $ xcrun simctl bootstatus A9C96285-1BD2-41FF-8A5C-42FE2E24A962 -b
+ion
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:36 seconds
+
+[2026-12-12 13:21:58 +0000] Status=2, isTerminal=NO, Elapsed=00:53.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.securityd.KeychainMigrator (KeychainMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:37 seconds
+
+[2026-12-12 13:21:59 +0000] Status=2, isTerminal=NO, Elapsed=00:55.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:40 seconds
+
+[2026-12-12 13:22:00 +0000] Status=2, isTerminal=NO, Elapsed=00:55.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:42 seconds
+
+[2026-12-12 13:22:01 +0000] Status=2, isTerminal=NO, Elapsed=00:56.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:43 seconds
+
+[2026-12-12 13:22:02 +0000] Status=2, isTerminal=NO, Elapsed=00:57.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:44 seconds
+
+[2026-12-12 13:22:03 +0000] Status=2, isTerminal=NO, Elapsed=00:58.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:45 seconds
+
+[2026-12-12 13:22:04 +0000] Status=2, isTerminal=NO, Elapsed=00:59.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:46 seconds
+
+[2026-12-12 13:22:04 +0000] Status=2, isTerminal=NO, Elapsed=01:00.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:47 seconds
+
+[2026-12-12 13:22:05 +0000] Status=2, isTerminal=NO, Elapsed=01:01.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.WebBookmarks.migrator (WebBookmarks.migrator)
+		Migration Elapsed:00:48 seconds
+
+[2026-12-12 13:22:06 +0000] Status=2, isTerminal=NO, Elapsed=01:02.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.PassbookDataMigrator (PassbookDataMigrator.migrator)
+		Migration Elapsed:00:49 seconds
+
+[2026-12-12 13:22:07 +0000] Status=2, isTerminal=NO, Elapsed=01:03.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.PreferencesMigrator (PreferencesMigrator.migrator)
+		Migration Elapsed:00:50 seconds
+
+[2026-12-12 13:22:09 +0000] Status=4, isTerminal=NO, Elapsed=01:05.
+	Waiting on System App
+
+[2026-12-12 13:22:10 +0000] Status=4, isTerminal=NO, Elapsed=01:05.
+	Waiting on System App
+
+[2026-12-12 13:22:11 +0000] Status=4, isTerminal=NO, Elapsed=01:06.
+	Waiting on System App
+
+[2026-12-12 13:22:16 +0000] Status=4294967295, isTerminal=YES, Elapsed=01:11.
+	Finished
+
+
+[99s] $ xcrun simctl install A9C96285-1BD2-41FF-8A5C-42FE2E24A962 build/Host.app
+
+[113s] $ xcrun simctl spawn A9C96285-1BD2-41FF-8A5C-42FE2E24A962 defaults write -g AppleLanguages -array en-US
+
+[132s] $ xcrun simctl spawn A9C96285-1BD2-41FF-8A5C-42FE2E24A962 defaults write -g AppleLocale en_US
+
+[137s] $ xcrun simctl spawn A9C96285-1BD2-41FF-8A5C-42FE2E24A962 defaults write -g AppleKeyboards -array en_US@sw=QWERTY;hw=Automatic
+
+[137s] $ xcrun simctl spawn A9C96285-1BD2-41FF-8A5C-42FE2E24A962 defaults write -g AppleKeyboardsExpanded -int 1
+
+[138s] $ xcrun simctl spawn A9C96285-1BD2-41FF-8A5C-42FE2E24A962 defaults write -g KeyboardLastUsed -string en_US@sw=QWERTY;hw=Automatic
+
+[138s] $ xcrun simctl spawn A9C96285-1BD2-41FF-8A5C-42FE2E24A962 defaults write com.apple.Preferences KeyboardLastUsed -string en_US@sw=QWERTY;hw=Automatic
+
+[141s] $ xcrun simctl spawn A9C96285-1BD2-41FF-8A5C-42FE2E24A962 defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+
+[144s] $ xcrun simctl shutdown A9C96285-1BD2-41FF-8A5C-42FE2E24A962
+
+[151s] $ xcrun simctl boot A9C96285-1BD2-41FF-8A5C-42FE2E24A962
+
+[189s] $ xcrun simctl bootstatus A9C96285-1BD2-41FF-8A5C-42FE2E24A962 -b
+Monitoring boot status for geom (A9C96285-1BD2-41FF-8A5C-42FE2E24A962).
+Device already booted, nothing to do.
+
+
+[192s] $ xcrun simctl status_bar A9C96285-1BD2-41FF-8A5C-42FE2E24A962 override --time 9:41 --batteryState charged --batteryLevel 100
+
+[193s] $ xcrun simctl ui A9C96285-1BD2-41FF-8A5C-42FE2E24A962 appearance light
+
+[302s] $ xcrun simctl terminate A9C96285-1BD2-41FF-8A5C-42FE2E24A962 test.geom.host
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate test.geom.host.
+found nothing to terminate
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	The request to terminate "test.geom.host" failed. found nothing to terminate
+	found nothing to terminate
+
+[316s] $ xcrun simctl launch A9C96285-1BD2-41FF-8A5C-42FE2E24A962 test.geom.host
+test.geom.host: 11653
+
+[328s] $ xcrun simctl io A9C96285-1BD2-41FF-8A5C-42FE2E24A962 screenshot shots/iPhone11ProMax_18.6/native_light.png
+Detected file type 'PNG' from extension
+Wrote screenshot to: shots/iPhone11ProMax_18.6/native_light.png
+
+[329s] $ xcrun simctl ui A9C96285-1BD2-41FF-8A5C-42FE2E24A962 appearance dark
+
+[330s] $ xcrun simctl terminate A9C96285-1BD2-41FF-8A5C-42FE2E24A962 test.geom.host
+
+[332s] $ xcrun simctl launch A9C96285-1BD2-41FF-8A5C-42FE2E24A962 test.geom.host
+test.geom.host: 12222
+
+[343s] $ xcrun simctl io A9C96285-1BD2-41FF-8A5C-42FE2E24A962 screenshot shots/iPhone11ProMax_18.6/native_dark.png
+Detected file type 'PNG' from extension
+Wrote screenshot to: shots/iPhone11ProMax_18.6/native_dark.png
+
+[345s] $ xcrun simctl spawn A9C96285-1BD2-41FF-8A5C-42FE2E24A962 defaults write -g AppleLanguages -array en-US
+
+[347s] $ xcrun simctl spawn A9C96285-1BD2-41FF-8A5C-42FE2E24A962 defaults write -g AppleLocale en_US
+
+[348s] $ xcrun simctl spawn A9C96285-1BD2-41FF-8A5C-42FE2E24A962 defaults write -g AppleKeyboards -array test.geom.host.kb en_US@sw=QWERTY;hw=Automatic
+
+[349s] $ xcrun simctl spawn A9C96285-1BD2-41FF-8A5C-42FE2E24A962 defaults write -g AppleKeyboardsExpanded -int 1
+
+[351s] $ xcrun simctl spawn A9C96285-1BD2-41FF-8A5C-42FE2E24A962 defaults write -g KeyboardLastUsed -string test.geom.host.kb
+
+[351s] $ xcrun simctl spawn A9C96285-1BD2-41FF-8A5C-42FE2E24A962 defaults write com.apple.Preferences KeyboardLastUsed -string test.geom.host.kb
+
+[352s] $ xcrun simctl spawn A9C96285-1BD2-41FF-8A5C-42FE2E24A962 defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+
+[356s] $ xcrun simctl shutdown A9C96285-1BD2-41FF-8A5C-42FE2E24A962
+
+[358s] $ xcrun simctl boot A9C96285-1BD2-41FF-8A5C-42FE2E24A962
+
+[404s] $ xcrun simctl bootstatus A9C96285-1BD2-41FF-8A5C-42FE2E24A962 -b
+Monitoring boot status for geom (A9C96285-1BD2-41FF-8A5C-42FE2E24A962).
+Device already booted, nothing to do.
+
+
+[408s] $ xcrun simctl status_bar A9C96285-1BD2-41FF-8A5C-42FE2E24A962 override --time 9:41 --batteryState charged --batteryLevel 100
+
+[408s] $ xcrun simctl ui A9C96285-1BD2-41FF-8A5C-42FE2E24A962 appearance light
+
+[427s] $ xcrun simctl terminate A9C96285-1BD2-41FF-8A5C-42FE2E24A962 test.geom.host
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate test.geom.host.
+found nothing to terminate
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	The request to terminate "test.geom.host" failed. found nothing to terminate
+	found nothing to terminate
+
+[437s] $ xcrun simctl launch A9C96285-1BD2-41FF-8A5C-42FE2E24A962 test.geom.host
+test.geom.host: 14385
+
+[450s] $ xcrun simctl io A9C96285-1BD2-41FF-8A5C-42FE2E24A962 screenshot shots/iPhone11ProMax_18.6/ours_light.png
+Detected file type 'PNG' from extension
+Wrote screenshot to: shots/iPhone11ProMax_18.6/ours_light.png
+
+[451s] $ xcrun simctl ui A9C96285-1BD2-41FF-8A5C-42FE2E24A962 appearance dark
+
+[452s] $ xcrun simctl terminate A9C96285-1BD2-41FF-8A5C-42FE2E24A962 test.geom.host
+
+[454s] $ xcrun simctl launch A9C96285-1BD2-41FF-8A5C-42FE2E24A962 test.geom.host
+test.geom.host: 15083
+
+[465s] $ xcrun simctl io A9C96285-1BD2-41FF-8A5C-42FE2E24A962 screenshot shots/iPhone11ProMax_18.6/ours_dark.png
+Detected file type 'PNG' from extension
+Wrote screenshot to: shots/iPhone11ProMax_18.6/ours_dark.png
+
+[469s] $ xcrun simctl shutdown A9C96285-1BD2-41FF-8A5C-42FE2E24A962
+
+[469s] $ xcrun simctl delete A9C96285-1BD2-41FF-8A5C-42FE2E24A962
+
+[469s] $ xcrun simctl create geom com.apple.CoreSimulator.SimDeviceType.iPhone-11 com.apple.CoreSimulator.SimRuntime.iOS-18-6
+16EE1A26-66C3-43C5-B584-5FC1975F10AE
+
+[471s] $ xcrun simctl boot 16EE1A26-66C3-43C5-B584-5FC1975F10AE
+
+[533s] $ xcrun simctl bootstatus 16EE1A26-66C3-43C5-B584-5FC1975F10AE -b
+Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:36 seconds
+
+[2026-12-12 13:29:35 +0000] Status=2, isTerminal=NO, Elapsed=00:41.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:37 seconds
+
+[2026-12-12 13:29:36 +0000] Status=2, isTerminal=NO, Elapsed=00:42.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:38 seconds
+
+[2026-12-12 13:29:37 +0000] Status=2, isTerminal=NO, Elapsed=00:43.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:39 seconds
+
+[2026-12-12 13:29:38 +0000] Status=2, isTerminal=NO, Elapsed=00:44.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:40 seconds
+
+[2026-12-12 13:29:40 +0000] Status=2, isTerminal=NO, Elapsed=00:47.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:41 seconds
+
+[2026-12-12 13:29:42 +0000] Status=2, isTerminal=NO, Elapsed=00:48.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:43 seconds
+
+[2026-12-12 13:29:43 +0000] Status=2, isTerminal=NO, Elapsed=00:49.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:44 seconds
+
+[2026-12-12 13:29:43 +0000] Status=2, isTerminal=NO, Elapsed=00:49.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:45 seconds
+
+[2026-12-12 13:29:44 +0000] Status=2, isTerminal=NO, Elapsed=00:50.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:46 seconds
+
+[2026-12-12 13:29:45 +0000] Status=2, isTerminal=NO, Elapsed=00:51.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.MobileSafari.migrator (MobileSafari.migrator)
+		Migration Elapsed:00:47 seconds
+
+[2026-12-12 13:29:47 +0000] Status=2, isTerminal=NO, Elapsed=00:53.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.PreferencesMigrator (PreferencesMigrator.migrator)
+		Migration Elapsed:00:48 seconds
+
+[2026-12-12 13:29:51 +0000] Status=2, isTerminal=NO, Elapsed=00:57.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.cleanup.migrator (MCCleanup.migrator)
+		Migration Elapsed:00:49 seconds
+
+[2026-12-12 13:29:56 +0000] Status=4294967295, isTerminal=YES, Elapsed=01:02.
+	Finished
+
+
+[593s] $ xcrun simctl install 16EE1A26-66C3-43C5-B584-5FC1975F10AE build/Host.app
+
+[601s] $ xcrun simctl spawn 16EE1A26-66C3-43C5-B584-5FC1975F10AE defaults write -g AppleLanguages -array en-US
+
+[608s] $ xcrun simctl spawn 16EE1A26-66C3-43C5-B584-5FC1975F10AE defaults write -g AppleLocale en_US
+
+[614s] $ xcrun simctl spawn 16EE1A26-66C3-43C5-B584-5FC1975F10AE defaults write -g AppleKeyboards -array en_US@sw=QWERTY;hw=Automatic
+
+[619s] $ xcrun simctl spawn 16EE1A26-66C3-43C5-B584-5FC1975F10AE defaults write -g AppleKeyboardsExpanded -int 1
+
+[621s] $ xcrun simctl spawn 16EE1A26-66C3-43C5-B584-5FC1975F10AE defaults write -g KeyboardLastUsed -string en_US@sw=QWERTY;hw=Automatic
+
+[623s] $ xcrun simctl spawn 16EE1A26-66C3-43C5-B584-5FC1975F10AE defaults write com.apple.Preferences KeyboardLastUsed -string en_US@sw=QWERTY;hw=Automatic
+
+[624s] $ xcrun simctl spawn 16EE1A26-66C3-43C5-B584-5FC1975F10AE defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+
+[628s] $ xcrun simctl shutdown 16EE1A26-66C3-43C5-B584-5FC1975F10AE
+
+[630s] $ xcrun simctl boot 16EE1A26-66C3-43C5-B584-5FC1975F10AE
+
+[660s] $ xcrun simctl bootstatus 16EE1A26-66C3-43C5-B584-5FC1975F10AE -b
+Monitoring boot status for geom (16EE1A26-66C3-43C5-B584-5FC1975F10AE).
+Device already booted, nothing to do.
+
+
+[665s] $ xcrun simctl status_bar 16EE1A26-66C3-43C5-B584-5FC1975F10AE override --time 9:41 --batteryState charged --batteryLevel 100
+
+[666s] $ xcrun simctl ui 16EE1A26-66C3-43C5-B584-5FC1975F10AE appearance light
+
+[725s] $ xcrun simctl terminate 16EE1A26-66C3-43C5-B584-5FC1975F10AE test.geom.host
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate test.geom.host.
+found nothing to terminate
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	The request to terminate "test.geom.host" failed. found nothing to terminate
+	found nothing to terminate
+
+[739s] $ xcrun simctl launch 16EE1A26-66C3-43C5-B584-5FC1975F10AE test.geom.host
+test.geom.host: 20692
+
+[751s] $ xcrun simctl io 16EE1A26-66C3-43C5-B584-5FC1975F10AE screenshot shots/iPhone11_18.6/native_light.png
+Detected file type 'PNG' from extension
+Wrote screenshot to: shots/iPhone11_18.6/native_light.png
+
+[751s] $ xcrun simctl ui 16EE1A26-66C3-43C5-B584-5FC1975F10AE appearance dark
+
+[753s] $ xcrun simctl terminate 16EE1A26-66C3-43C5-B584-5FC1975F10AE test.geom.host
+
+[756s] $ xcrun simctl launch 16EE1A26-66C3-43C5-B584-5FC1975F10AE test.geom.host
+test.geom.host: 21404
+
+[766s] $ xcrun simctl io 16EE1A26-66C3-43C5-B584-5FC1975F10AE screenshot shots/iPhone11_18.6/native_dark.png
+Detected file type 'PNG' from extension
+Wrote screenshot to: shots/iPhone11_18.6/native_dark.png
+
+[767s] $ xcrun simctl spawn 16EE1A26-66C3-43C5-B584-5FC1975F10AE defaults write -g AppleLanguages -array en-US
+
+[768s] $ xcrun simctl spawn 16EE1A26-66C3-43C5-B584-5FC1975F10AE defaults write -g AppleLocale en_US
+
+[769s] $ xcrun simctl spawn 16EE1A26-66C3-43C5-B584-5FC1975F10AE defaults write -g AppleKeyboards -array test.geom.host.kb en_US@sw=QWERTY;hw=Automatic
+
+[770s] $ xcrun simctl spawn 16EE1A26-66C3-43C5-B584-5FC1975F10AE defaults write -g AppleKeyboardsExpanded -int 1
+
+[771s] $ xcrun simctl spawn 16EE1A26-66C3-43C5-B584-5FC1975F10AE defaults write -g KeyboardLastUsed -string test.geom.host.kb
+
+[772s] $ xcrun simctl spawn 16EE1A26-66C3-43C5-B584-5FC1975F10AE defaults write com.apple.Preferences KeyboardLastUsed -string test.geom.host.kb
+
+[773s] $ xcrun simctl spawn 16EE1A26-66C3-43C5-B584-5FC1975F10AE defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+
+[777s] $ xcrun simctl shutdown 16EE1A26-66C3-43C5-B584-5FC1975F10AE
+
+[779s] $ xcrun simctl boot 16EE1A26-66C3-43C5-B584-5FC1975F10AE
+
+[811s] $ xcrun simctl bootstatus 16EE1A26-66C3-43C5-B584-5FC1975F10AE -b
+Monitoring boot status for geom (16EE1A26-66C3-43C5-B584-5FC1975F10AE).
+Device already booted, nothing to do.
+
+
+[817s] $ xcrun simctl status_bar 16EE1A26-66C3-43C5-B584-5FC1975F10AE override --time 9:41 --batteryState charged --batteryLevel 100
+
+[818s] $ xcrun simctl ui 16EE1A26-66C3-43C5-B584-5FC1975F10AE appearance light
+
+[834s] $ xcrun simctl terminate 16EE1A26-66C3-43C5-B584-5FC1975F10AE test.geom.host
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate test.geom.host.
+found nothing to terminate
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	The request to terminate "test.geom.host" failed. found nothing to terminate
+	found nothing to terminate
+
+[841s] $ xcrun simctl launch 16EE1A26-66C3-43C5-B584-5FC1975F10AE test.geom.host
+test.geom.host: 23518
+
+[852s] $ xcrun simctl io 16EE1A26-66C3-43C5-B584-5FC1975F10AE screenshot shots/iPhone11_18.6/ours_light.png
+Detected file type 'PNG' from extension
+Wrote screenshot to: shots/iPhone11_18.6/ours_light.png
+
+[853s] $ xcrun simctl ui 16EE1A26-66C3-43C5-B584-5FC1975F10AE appearance dark
+
+[854s] $ xcrun simctl terminate 16EE1A26-66C3-43C5-B584-5FC1975F10AE test.geom.host
+
+[856s] $ xcrun simctl launch 16EE1A26-66C3-43C5-B584-5FC1975F10AE test.geom.host
+test.geom.host: 24367
+
+[867s] $ xcrun simctl io 16EE1A26-66C3-43C5-B584-5FC1975F10AE screenshot shots/iPhone11_18.6/ours_dark.png
+Detected file type 'PNG' from extension
+Wrote screenshot to: shots/iPhone11_18.6/ours_dark.png
+
+[871s] $ xcrun simctl shutdown 16EE1A26-66C3-43C5-B584-5FC1975F10AE
+
+[871s] $ xcrun simctl delete 16EE1A26-66C3-43C5-B584-5FC1975F10AE
+
