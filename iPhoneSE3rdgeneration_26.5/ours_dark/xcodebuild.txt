@@ -1,0 +1,666 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun build/dd/Build/Products/Dummy_iphonesimulator26.5-arm64-x86_64.xctestrun -destination id=7A3D642F-74EB-4083-9887-9EA37179D09B "-only-testing:KBUITests/KBTests/testPlan"
+
+2026-12-12 15:58:43.830 xcodebuild[42772:139094] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-12 15:58:43.854 xcodebuild[42772:139094] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:7A3D642F-74EB-4083-9887-9EA37179D09B, OS:26.5, name:pop }
+{ platform:iOS Simulator, arch:x86_64, id:7A3D642F-74EB-4083-9887-9EA37179D09B, OS:26.5, name:pop }
+2026-12-12 15:58:47.656 xcodebuild[42772:139094] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-12 15:58:54.452059+0000 KBUITests-Runner[43082:140127] [Default] Running tests...
+2026-12-12 15:58:54.738083+0000 KBUITests-Runner[43082:141151] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+2026-12-12 15:58:56.038627+0000 KBUITests-Runner[43082:141240] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2026-12-12 15:58:56.125.
+Test Suite 'KBUITests.xctest' started at 2026-12-12 15:58:56.126.
+Test Suite 'KBTests' started at 2026-12-12 15:58:56.126.
+Test Case '-[KBUITests.KBTests testPlan]' started.
+    t =     0.01s Start Test at 2026-12-12 15:58:56.132
+    t =     0.07s Set Up
+    t =     0.08s Open test.geom.host
+    t =     0.08s     Launch test.geom.host
+    t =     0.08s         Terminate test.geom.host:38789
+objc[43082]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1072c0310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106648398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     2.60s         Setting up automation session
+    t =     3.06s         Wait for test.geom.host to idle
+    t =     5.44s Waiting 12.0s for Keyboard (First Match) to exist
+    t =     6.48s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =     6.48s         Checking existence of `Keyboard (First Match)`
+    t =     6.62s         Capturing element debug description
+    t =     7.47s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =     7.47s         Checking existence of `Keyboard (First Match)`
+    t =     7.50s         Capturing element debug description
+    t =     8.46s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =     8.50s         Checking existence of `Keyboard (First Match)`
+    t =     8.82s         Capturing element debug description
+    t =     9.46s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =     9.46s         Checking existence of `Keyboard (First Match)`
+    t =     9.54s         Capturing element debug description
+    t =    10.46s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    10.46s         Checking existence of `Keyboard (First Match)`
+    t =    10.49s         Capturing element debug description
+    t =    11.52s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    11.52s         Checking existence of `Keyboard (First Match)`
+    t =    11.55s         Capturing element debug description
+    t =    12.46s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    12.46s         Checking existence of `Keyboard (First Match)`
+    t =    12.50s         Capturing element debug description
+    t =    13.45s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    13.45s         Checking existence of `Keyboard (First Match)`
+    t =    13.49s         Capturing element debug description
+    t =    14.45s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    14.45s         Checking existence of `Keyboard (First Match)`
+    t =    14.49s         Capturing element debug description
+    t =    15.45s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    15.45s         Checking existence of `Keyboard (First Match)`
+    t =    15.48s         Capturing element debug description
+    t =    16.53s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    16.53s         Checking existence of `Keyboard (First Match)`
+    t =    16.56s         Capturing element debug description
+    t =    17.45s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    17.45s         Checking existence of `Keyboard (First Match)`
+    t =    17.50s         Capturing element debug description
+    t =    17.50s     Checking existence of `Keyboard (First Match)`
+    t =    17.55s Collecting debug information to assist test failure triage
+    t =    17.55s     Requesting snapshot of accessibility hierarchy for app with pid 43693
+plan: dump:zh0;lp:zhL_A:A;lpdrag:dragA:A,120;tap:符;dump:sym;lp:symComma:，;lpdrag:dragComma:，,45;tap:中;lp:symEnComma:,;tap:123;dump:num;lp:numDot:.
+    t =    19.69s Checking existence of `Keyboard (First Match)`
+    t =    19.71s Checking existence of `"kbframe" StaticText`
+    t =    19.72s Find the "kbframe" StaticText
+    t =    19.73s Checking existence of `Keyboard (First Match)`
+    t =    19.76s Find the Application 'test.geom.host'
+    t =    19.80s Checking existence of `Keyboard (First Match)`
+    t =    19.93s Find the Window (First Match)
+定位块：本地 (2.0, 70.0) 屏幕 2.0,443.0 平移 (0.0, 373.0)
+    t =    20.07s Checking existence of `Keyboard (First Match)`
+    t =    20.09s Checking existence of `Keyboard (First Match)`
+    t =    20.12s Checking existence of `Keyboard (First Match)`
+    t =    20.14s Checking existence of `Keyboard (First Match)`
+    t =    20.16s Checking existence of `Keyboard (First Match)`
+    t =    20.19s Checking existence of `Keyboard (First Match)`
+    t =    20.21s Checking existence of `Keyboard (First Match)`
+    t =    20.24s Checking existence of `Keyboard (First Match)`
+    t =    20.26s Checking existence of `Keyboard (First Match)`
+    t =    20.29s Checking existence of `Keyboard (First Match)`
+    t =    20.31s Checking existence of `Keyboard (First Match)`
+    t =    20.33s Checking existence of `Keyboard (First Match)`
+    t =    20.36s Checking existence of `Keyboard (First Match)`
+    t =    20.38s Checking existence of `Keyboard (First Match)`
+    t =    20.40s Checking existence of `Keyboard (First Match)`
+    t =    20.43s Checking existence of `Keyboard (First Match)`
+    t =    20.45s Checking existence of `Keyboard (First Match)`
+    t =    20.47s Checking existence of `Keyboard (First Match)`
+    t =    20.50s Checking existence of `Keyboard (First Match)`
+    t =    20.52s Checking existence of `Keyboard (First Match)`
+    t =    20.54s Checking existence of `Keyboard (First Match)`
+    t =    20.56s Checking existence of `Keyboard (First Match)`
+    t =    20.58s Checking existence of `Keyboard (First Match)`
+    t =    20.61s Checking existence of `Keyboard (First Match)`
+    t =    20.63s Checking existence of `Keyboard (First Match)`
+    t =    20.65s Checking existence of `Keyboard (First Match)`
+    t =    20.67s Checking existence of `Keyboard (First Match)`
+    t =    20.70s Requesting snapshot of accessibility hierarchy for app with pid 43693
+    t =    20.82s Requesting snapshot of accessibility hierarchy for app with pid 43693
+    t =    20.85s Checking existence of `Keyboard (First Match)`
+    t =    20.88s Find the Application 'test.geom.host'
+    t =    20.93s Checking existence of `Keyboard (First Match)`
+    t =    20.95s Checking existence of `Keyboard (First Match)`
+    t =    20.98s Checking existence of `Keyboard (First Match)`
+    t =    21.01s Checking existence of `Keyboard (First Match)`
+    t =    21.03s Checking existence of `Keyboard (First Match)`
+    t =    21.05s Checking existence of `Keyboard (First Match)`
+    t =    21.08s Checking existence of `Keyboard (First Match)`
+    t =    21.10s Checking existence of `Keyboard (First Match)`
+    t =    21.13s Checking existence of `Keyboard (First Match)`
+    t =    21.15s Checking existence of `Keyboard (First Match)`
+    t =    21.18s Checking existence of `Keyboard (First Match)`
+    t =    21.21s Checking existence of `Keyboard (First Match)`
+    t =    21.23s Checking existence of `Keyboard (First Match)`
+    t =    21.25s Checking existence of `Keyboard (First Match)`
+    t =    21.28s Checking existence of `Keyboard (First Match)`
+    t =    21.30s Checking existence of `Keyboard (First Match)`
+    t =    21.33s Checking existence of `Keyboard (First Match)`
+    t =    21.35s Checking existence of `Keyboard (First Match)`
+    t =    21.37s Checking existence of `Keyboard (First Match)`
+    t =    21.40s Checking existence of `Keyboard (First Match)`
+    t =    21.42s Checking existence of `Keyboard (First Match)`
+    t =    21.45s Checking existence of `Keyboard (First Match)`
+    t =    21.47s Checking existence of `Keyboard (First Match)`
+    t =    21.49s Checking existence of `Keyboard (First Match)`
+    t =    21.52s Checking existence of `Keyboard (First Match)`
+    t =    21.54s Checking existence of `Keyboard (First Match)`
+    t =    21.57s Checking existence of `Keyboard (First Match)`
+    t =    21.59s Checking existence of `Keyboard (First Match)`
+dump zh0: 34 keys
+    t =    21.63s Checking existence of `Keyboard (First Match)`
+    t =    21.65s Find the Application 'test.geom.host'
+    t =    21.70s Checking existence of `Keyboard (First Match)`
+    t =    21.73s Checking existence of `Keyboard (First Match)`
+    t =    21.76s Checking existence of `Keyboard (First Match)`
+    t =    21.78s Checking existence of `Keyboard (First Match)`
+    t =    21.80s Checking existence of `Keyboard (First Match)`
+    t =    21.82s Checking existence of `Keyboard (First Match)`
+    t =    21.84s Checking existence of `Keyboard (First Match)`
+    t =    21.87s Checking existence of `Keyboard (First Match)`
+    t =    21.89s Checking existence of `Keyboard (First Match)`
+    t =    21.93s Checking existence of `Keyboard (First Match)`
+    t =    21.95s Checking existence of `Keyboard (First Match)`
+    t =    21.99s Checking existence of `Keyboard (First Match)`
+    t =    22.02s Checking existence of `Keyboard (First Match)`
+    t =    22.05s Checking existence of `Keyboard (First Match)`
+    t =    22.08s Checking existence of `Keyboard (First Match)`
+    t =    22.11s Checking existence of `Keyboard (First Match)`
+    t =    22.13s Checking existence of `Keyboard (First Match)`
+    t =    22.15s Checking existence of `Keyboard (First Match)`
+    t =    22.18s Checking existence of `Keyboard (First Match)`
+    t =    22.20s Checking existence of `Keyboard (First Match)`
+    t =    22.22s Checking existence of `Keyboard (First Match)`
+    t =    22.24s Checking existence of `Keyboard (First Match)`
+    t =    22.27s Checking existence of `Keyboard (First Match)`
+    t =    22.29s Checking existence of `Keyboard (First Match)`
+    t =    22.32s Checking existence of `Keyboard (First Match)`
+    t =    22.38s Checking existence of `Keyboard (First Match)`
+    t =    22.41s Checking existence of `Keyboard (First Match)`
+    t =    22.44s Checking existence of `Keyboard (First Match)`
+@@HOLD zhL_A
+    t =    22.47s Press Application 'test.geom.host'[0.00, 0.00] -> (40.2, 534.0) for 4.0 seconds
+    t =    22.47s     Wait for test.geom.host to idle
+    t =    22.47s     Find the Application 'test.geom.host'
+    t =    22.49s     Check for interrupting elements affecting "Host" Application
+    t =    22.53s     Synthesize event
+    t =    22.54s         Find the Application 'test.geom.host'
+    t =    22.56s         Find the Application 'test.geom.host'
+    t =    22.58s         Find the Application 'test.geom.host'
+shot zhL_A timer 2.10
+shot zhL_A bg 2.61
+    t =    26.83s     Wait for test.geom.host to idle
+released zhL_A 4.38
+    t =    27.65s Checking existence of `Keyboard (First Match)`
+    t =    27.68s Find the Application 'test.geom.host'
+    t =    27.73s Checking existence of `Keyboard (First Match)`
+    t =    27.76s Checking existence of `Keyboard (First Match)`
+    t =    27.80s Checking existence of `Keyboard (First Match)`
+    t =    27.82s Checking existence of `Keyboard (First Match)`
+    t =    27.85s Checking existence of `Keyboard (First Match)`
+    t =    27.87s Checking existence of `Keyboard (First Match)`
+    t =    27.90s Checking existence of `Keyboard (First Match)`
+    t =    27.92s Checking existence of `Keyboard (First Match)`
+    t =    27.96s Checking existence of `Keyboard (First Match)`
+    t =    27.99s Checking existence of `Keyboard (First Match)`
+    t =    28.02s Checking existence of `Keyboard (First Match)`
+    t =    28.04s Checking existence of `Keyboard (First Match)`
+    t =    28.07s Checking existence of `Keyboard (First Match)`
+    t =    28.10s Checking existence of `Keyboard (First Match)`
+    t =    28.13s Checking existence of `Keyboard (First Match)`
+    t =    28.16s Checking existence of `Keyboard (First Match)`
+    t =    28.18s Checking existence of `Keyboard (First Match)`
+    t =    28.21s Checking existence of `Keyboard (First Match)`
+    t =    28.24s Checking existence of `Keyboard (First Match)`
+    t =    28.26s Checking existence of `Keyboard (First Match)`
+    t =    28.29s Checking existence of `Keyboard (First Match)`
+    t =    28.32s Checking existence of `Keyboard (First Match)`
+    t =    28.36s Checking existence of `Keyboard (First Match)`
+    t =    28.38s Checking existence of `Keyboard (First Match)`
+    t =    28.41s Checking existence of `Keyboard (First Match)`
+    t =    28.44s Checking existence of `Keyboard (First Match)`
+    t =    28.47s Checking existence of `Keyboard (First Match)`
+    t =    28.49s Checking existence of `Keyboard (First Match)`
+@@HOLD dragA
+    t =    28.52s Press Application 'test.geom.host'[0.00, 0.00] -> (40.2, 534.0) for 1.0 seconds, then drag to Application 'test.geom.host'[0.00, 0.00] -> (160.2, 530.0) with velocity of 250.00 pixels per second, and then hold for 4.0 seconds 
+    t =    28.52s     Wait for test.geom.host to idle
+    t =    28.53s     Find the Application 'test.geom.host'
+    t =    28.55s     Check for interrupting elements affecting "Host" Application
+    t =    28.58s     Synthesize event
+    t =    28.59s         Find the Application 'test.geom.host'
+    t =    28.61s         Find the Application 'test.geom.host'
+    t =    28.64s         Find the Application 'test.geom.host'
+    t =    28.67s         Find the Application 'test.geom.host'
+    t =    28.70s         Find the Application 'test.geom.host'
+shot dragA timer 3.33
+    t =    34.43s     Wait for test.geom.host to idle
+released dragA 5.91
+    t =    35.24s Checking existence of `Keyboard (First Match)`
+    t =    35.30s Find the Application 'test.geom.host'
+    t =    35.37s Checking existence of `Keyboard (First Match)`
+    t =    35.42s Checking existence of `Keyboard (First Match)`
+    t =    35.45s Checking existence of `Keyboard (First Match)`
+    t =    35.49s Checking existence of `Keyboard (First Match)`
+    t =    35.53s Checking existence of `Keyboard (First Match)`
+    t =    35.57s Checking existence of `Keyboard (First Match)`
+    t =    35.61s Checking existence of `Keyboard (First Match)`
+    t =    35.64s Checking existence of `Keyboard (First Match)`
+    t =    35.68s Checking existence of `Keyboard (First Match)`
+    t =    35.71s Checking existence of `Keyboard (First Match)`
+    t =    35.75s Checking existence of `Keyboard (First Match)`
+    t =    35.78s Checking existence of `Keyboard (First Match)`
+    t =    35.82s Checking existence of `Keyboard (First Match)`
+    t =    35.86s Checking existence of `Keyboard (First Match)`
+    t =    35.91s Checking existence of `Keyboard (First Match)`
+    t =    35.95s Checking existence of `Keyboard (First Match)`
+    t =    35.99s Checking existence of `Keyboard (First Match)`
+    t =    36.02s Checking existence of `Keyboard (First Match)`
+    t =    36.06s Checking existence of `Keyboard (First Match)`
+    t =    36.10s Checking existence of `Keyboard (First Match)`
+    t =    36.13s Checking existence of `Keyboard (First Match)`
+    t =    36.16s Checking existence of `Keyboard (First Match)`
+    t =    36.20s Checking existence of `Keyboard (First Match)`
+    t =    36.25s Checking existence of `Keyboard (First Match)`
+    t =    36.28s Checking existence of `Keyboard (First Match)`
+    t =    36.31s Checking existence of `Keyboard (First Match)`
+    t =    36.35s Checking existence of `Keyboard (First Match)`
+    t =    36.39s Checking existence of `Keyboard (First Match)`
+    t =    36.43s Tap Application 'test.geom.host'[0.00, 0.00] -> (27.5, 588.0)
+    t =    36.43s     Wait for test.geom.host to idle
+    t =    36.43s     Find the Application 'test.geom.host'
+    t =    36.46s     Check for interrupting elements affecting "Host" Application
+    t =    36.51s     Synthesize event
+    t =    36.52s         Find the Application 'test.geom.host'
+    t =    36.57s         Find the Application 'test.geom.host'
+    t =    36.61s         Find the Application 'test.geom.host'
+    t =    36.94s     Wait for test.geom.host to idle
+tap 符
+    t =    37.76s Checking existence of `Keyboard (First Match)`
+    t =    37.79s Checking existence of `"kbframe" StaticText`
+    t =    37.80s Find the "kbframe" StaticText
+    t =    37.81s Checking existence of `Keyboard (First Match)`
+    t =    37.84s Find the Application 'test.geom.host'
+    t =    37.89s Checking existence of `Keyboard (First Match)`
+    t =    37.92s Checking existence of `Keyboard (First Match)`
+    t =    37.95s Checking existence of `Keyboard (First Match)`
+    t =    37.97s Checking existence of `Keyboard (First Match)`
+    t =    38.00s Checking existence of `Keyboard (First Match)`
+    t =    38.02s Checking existence of `Keyboard (First Match)`
+    t =    38.05s Checking existence of `Keyboard (First Match)`
+    t =    38.07s Checking existence of `Keyboard (First Match)`
+    t =    38.10s Checking existence of `Keyboard (First Match)`
+    t =    38.13s Checking existence of `Keyboard (First Match)`
+    t =    38.15s Checking existence of `Keyboard (First Match)`
+    t =    38.18s Checking existence of `Keyboard (First Match)`
+    t =    38.21s Checking existence of `Keyboard (First Match)`
+    t =    38.25s Checking existence of `Keyboard (First Match)`
+    t =    38.27s Checking existence of `Keyboard (First Match)`
+    t =    38.30s Checking existence of `Keyboard (First Match)`
+    t =    38.33s Checking existence of `Keyboard (First Match)`
+    t =    38.35s Checking existence of `Keyboard (First Match)`
+    t =    38.38s Checking existence of `Keyboard (First Match)`
+    t =    38.40s Checking existence of `Keyboard (First Match)`
+    t =    38.43s Checking existence of `Keyboard (First Match)`
+    t =    38.46s Checking existence of `Keyboard (First Match)`
+    t =    38.48s Checking existence of `Keyboard (First Match)`
+    t =    38.51s Checking existence of `Keyboard (First Match)`
+    t =    38.54s Checking existence of `Keyboard (First Match)`
+    t =    38.56s Checking existence of `Keyboard (First Match)`
+    t =    38.59s Checking existence of `Keyboard (First Match)`
+    t =    38.61s Checking existence of `Keyboard (First Match)`
+    t =    38.64s Requesting snapshot of accessibility hierarchy for app with pid 43693
+    t =    38.79s Requesting snapshot of accessibility hierarchy for app with pid 43693
+    t =    38.83s Checking existence of `Keyboard (First Match)`
+    t =    38.86s Find the Application 'test.geom.host'
+    t =    38.92s Checking existence of `Keyboard (First Match)`
+    t =    38.95s Checking existence of `Keyboard (First Match)`
+    t =    38.97s Checking existence of `Keyboard (First Match)`
+    t =    39.00s Checking existence of `Keyboard (First Match)`
+    t =    39.02s Checking existence of `Keyboard (First Match)`
+    t =    39.04s Checking existence of `Keyboard (First Match)`
+    t =    39.07s Checking existence of `Keyboard (First Match)`
+    t =    39.09s Checking existence of `Keyboard (First Match)`
+    t =    39.12s Checking existence of `Keyboard (First Match)`
+    t =    39.15s Checking existence of `Keyboard (First Match)`
+    t =    39.18s Checking existence of `Keyboard (First Match)`
+    t =    39.20s Checking existence of `Keyboard (First Match)`
+    t =    39.23s Checking existence of `Keyboard (First Match)`
+    t =    39.27s Checking existence of `Keyboard (First Match)`
+    t =    39.31s Checking existence of `Keyboard (First Match)`
+    t =    39.35s Checking existence of `Keyboard (First Match)`
+    t =    39.39s Checking existence of `Keyboard (First Match)`
+    t =    39.43s Checking existence of `Keyboard (First Match)`
+    t =    39.46s Checking existence of `Keyboard (First Match)`
+    t =    39.50s Checking existence of `Keyboard (First Match)`
+    t =    39.53s Checking existence of `Keyboard (First Match)`
+    t =    39.56s Checking existence of `Keyboard (First Match)`
+    t =    39.59s Checking existence of `Keyboard (First Match)`
+    t =    39.61s Checking existence of `Keyboard (First Match)`
+    t =    39.63s Checking existence of `Keyboard (First Match)`
+    t =    39.66s Checking existence of `Keyboard (First Match)`
+    t =    39.69s Checking existence of `Keyboard (First Match)`
+    t =    39.74s Checking existence of `Keyboard (First Match)`
+dump sym: 34 keys
+    t =    39.76s Checking existence of `Keyboard (First Match)`
+    t =    39.79s Find the Application 'test.geom.host'
+    t =    39.86s Checking existence of `Keyboard (First Match)`
+    t =    39.89s Checking existence of `Keyboard (First Match)`
+    t =    39.92s Checking existence of `Keyboard (First Match)`
+    t =    39.95s Checking existence of `Keyboard (First Match)`
+    t =    39.97s Checking existence of `Keyboard (First Match)`
+    t =    39.99s Checking existence of `Keyboard (First Match)`
+    t =    40.02s Checking existence of `Keyboard (First Match)`
+    t =    40.05s Checking existence of `Keyboard (First Match)`
+    t =    40.08s Checking existence of `Keyboard (First Match)`
+    t =    40.11s Checking existence of `Keyboard (First Match)`
+    t =    40.14s Checking existence of `Keyboard (First Match)`
+    t =    40.18s Checking existence of `Keyboard (First Match)`
+    t =    40.21s Checking existence of `Keyboard (First Match)`
+    t =    40.23s Checking existence of `Keyboard (First Match)`
+    t =    40.25s Checking existence of `Keyboard (First Match)`
+    t =    40.28s Checking existence of `Keyboard (First Match)`
+    t =    40.31s Checking existence of `Keyboard (First Match)`
+    t =    40.35s Checking existence of `Keyboard (First Match)`
+    t =    40.37s Checking existence of `Keyboard (First Match)`
+    t =    40.39s Checking existence of `Keyboard (First Match)`
+    t =    40.42s Checking existence of `Keyboard (First Match)`
+    t =    40.44s Checking existence of `Keyboard (First Match)`
+    t =    40.46s Checking existence of `Keyboard (First Match)`
+    t =    40.49s Checking existence of `Keyboard (First Match)`
+    t =    40.53s Checking existence of `Keyboard (First Match)`
+    t =    40.55s Checking existence of `Keyboard (First Match)`
+    t =    40.57s Checking existence of `Keyboard (First Match)`
+    t =    40.60s Checking existence of `Keyboard (First Match)`
+@@HOLD symComma
+    t =    40.63s Press Application 'test.geom.host'[0.00, 0.00] -> (263.4, 581.5) for 4.0 seconds
+    t =    40.63s     Wait for test.geom.host to idle
+    t =    40.64s     Find the Application 'test.geom.host'
+    t =    40.67s     Check for interrupting elements affecting "Host" Application
+    t =    40.71s     Synthesize event
+    t =    40.71s         Find the Application 'test.geom.host'
+    t =    40.73s         Find the Application 'test.geom.host'
+    t =    40.76s         Find the Application 'test.geom.host'
+shot symComma timer 2.08
+shot symComma bg 2.62
+    t =    45.02s     Wait for test.geom.host to idle
+released symComma 4.39
+    t =    45.83s Checking existence of `Keyboard (First Match)`
+    t =    45.88s Find the Application 'test.geom.host'
+    t =    45.95s Checking existence of `Keyboard (First Match)`
+    t =    45.99s Checking existence of `Keyboard (First Match)`
+    t =    46.03s Checking existence of `Keyboard (First Match)`
+    t =    46.07s Checking existence of `Keyboard (First Match)`
+    t =    46.12s Checking existence of `Keyboard (First Match)`
+    t =    46.15s Checking existence of `Keyboard (First Match)`
+    t =    46.20s Checking existence of `Keyboard (First Match)`
+    t =    46.23s Checking existence of `Keyboard (First Match)`
+    t =    46.26s Checking existence of `Keyboard (First Match)`
+    t =    46.28s Checking existence of `Keyboard (First Match)`
+    t =    46.31s Checking existence of `Keyboard (First Match)`
+    t =    46.34s Checking existence of `Keyboard (First Match)`
+    t =    46.37s Checking existence of `Keyboard (First Match)`
+    t =    46.40s Checking existence of `Keyboard (First Match)`
+    t =    46.45s Checking existence of `Keyboard (First Match)`
+    t =    46.50s Checking existence of `Keyboard (First Match)`
+    t =    46.55s Checking existence of `Keyboard (First Match)`
+    t =    46.59s Checking existence of `Keyboard (First Match)`
+    t =    46.62s Checking existence of `Keyboard (First Match)`
+    t =    46.65s Checking existence of `Keyboard (First Match)`
+    t =    46.69s Checking existence of `Keyboard (First Match)`
+    t =    46.72s Checking existence of `Keyboard (First Match)`
+    t =    46.75s Checking existence of `Keyboard (First Match)`
+    t =    46.78s Checking existence of `Keyboard (First Match)`
+    t =    46.81s Checking existence of `Keyboard (First Match)`
+    t =    46.83s Checking existence of `Keyboard (First Match)`
+    t =    46.87s Checking existence of `Keyboard (First Match)`
+    t =    46.91s Checking existence of `Keyboard (First Match)`
+@@HOLD dragComma
+    t =    46.94s Press Application 'test.geom.host'[0.00, 0.00] -> (263.4, 581.5) for 1.0 seconds, then drag to Application 'test.geom.host'[0.00, 0.00] -> (308.4, 577.5) with velocity of 250.00 pixels per second, and then hold for 4.0 seconds 
+    t =    46.94s     Wait for test.geom.host to idle
+    t =    46.95s     Find the Application 'test.geom.host'
+    t =    46.98s     Check for interrupting elements affecting "Host" Application
+    t =    47.01s     Synthesize event
+    t =    47.02s         Find the Application 'test.geom.host'
+    t =    47.04s         Find the Application 'test.geom.host'
+    t =    47.08s         Find the Application 'test.geom.host'
+    t =    47.12s         Find the Application 'test.geom.host'
+    t =    47.16s         Find the Application 'test.geom.host'
+shot dragComma timer 3.28
+    t =    52.60s     Wait for test.geom.host to idle
+released dragComma 5.66
+    t =    53.41s Checking existence of `Keyboard (First Match)`
+    t =    53.44s Find the Application 'test.geom.host'
+    t =    53.49s Checking existence of `Keyboard (First Match)`
+    t =    53.51s Checking existence of `Keyboard (First Match)`
+    t =    53.54s Checking existence of `Keyboard (First Match)`
+    t =    53.56s Checking existence of `Keyboard (First Match)`
+    t =    53.59s Checking existence of `Keyboard (First Match)`
+    t =    53.62s Checking existence of `Keyboard (First Match)`
+    t =    53.65s Checking existence of `Keyboard (First Match)`
+    t =    53.67s Checking existence of `Keyboard (First Match)`
+    t =    53.69s Checking existence of `Keyboard (First Match)`
+    t =    53.71s Checking existence of `Keyboard (First Match)`
+    t =    53.74s Checking existence of `Keyboard (First Match)`
+    t =    53.76s Checking existence of `Keyboard (First Match)`
+    t =    53.78s Checking existence of `Keyboard (First Match)`
+    t =    53.81s Checking existence of `Keyboard (First Match)`
+    t =    53.83s Checking existence of `Keyboard (First Match)`
+    t =    53.85s Checking existence of `Keyboard (First Match)`
+    t =    53.88s Checking existence of `Keyboard (First Match)`
+    t =    53.90s Checking existence of `Keyboard (First Match)`
+    t =    53.92s Checking existence of `Keyboard (First Match)`
+    t =    53.95s Checking existence of `Keyboard (First Match)`
+    t =    53.97s Checking existence of `Keyboard (First Match)`
+    t =    53.99s Checking existence of `Keyboard (First Match)`
+    t =    54.02s Checking existence of `Keyboard (First Match)`
+    t =    54.04s Checking existence of `Keyboard (First Match)`
+    t =    54.07s Checking existence of `Keyboard (First Match)`
+    t =    54.09s Checking existence of `Keyboard (First Match)`
+    t =    54.11s Checking existence of `Keyboard (First Match)`
+    t =    54.14s Checking existence of `Keyboard (First Match)`
+    t =    54.17s Tap Application 'test.geom.host'[0.00, 0.00] -> (69.4, 632.5)
+    t =    54.17s     Wait for test.geom.host to idle
+    t =    54.18s     Find the Application 'test.geom.host'
+    t =    54.20s     Check for interrupting elements affecting "Host" Application
+    t =    54.25s     Synthesize event
+    t =    54.25s         Find the Application 'test.geom.host'
+    t =    54.28s         Find the Application 'test.geom.host'
+    t =    54.31s         Find the Application 'test.geom.host'
+    t =    54.61s     Wait for test.geom.host to idle
+tap 中
+    t =    55.42s Checking existence of `Keyboard (First Match)`
+    t =    55.45s Find the Application 'test.geom.host'
+    t =    55.50s Checking existence of `Keyboard (First Match)`
+    t =    55.52s Checking existence of `Keyboard (First Match)`
+    t =    55.55s Checking existence of `Keyboard (First Match)`
+    t =    55.58s Checking existence of `Keyboard (First Match)`
+    t =    55.60s Checking existence of `Keyboard (First Match)`
+    t =    55.63s Checking existence of `Keyboard (First Match)`
+    t =    55.66s Checking existence of `Keyboard (First Match)`
+    t =    55.68s Checking existence of `Keyboard (First Match)`
+    t =    55.71s Checking existence of `Keyboard (First Match)`
+    t =    55.73s Checking existence of `Keyboard (First Match)`
+    t =    55.76s Checking existence of `Keyboard (First Match)`
+    t =    55.78s Checking existence of `Keyboard (First Match)`
+    t =    55.81s Checking existence of `Keyboard (First Match)`
+    t =    55.83s Checking existence of `Keyboard (First Match)`
+    t =    55.85s Checking existence of `Keyboard (First Match)`
+    t =    55.88s Checking existence of `Keyboard (First Match)`
+    t =    55.90s Checking existence of `Keyboard (First Match)`
+    t =    55.93s Checking existence of `Keyboard (First Match)`
+    t =    55.95s Checking existence of `Keyboard (First Match)`
+    t =    55.98s Checking existence of `Keyboard (First Match)`
+    t =    56.01s Checking existence of `Keyboard (First Match)`
+    t =    56.03s Checking existence of `Keyboard (First Match)`
+    t =    56.06s Checking existence of `Keyboard (First Match)`
+    t =    56.08s Checking existence of `Keyboard (First Match)`
+    t =    56.11s Checking existence of `Keyboard (First Match)`
+    t =    56.14s Checking existence of `Keyboard (First Match)`
+    t =    56.16s Checking existence of `Keyboard (First Match)`
+    t =    56.19s Checking existence of `Keyboard (First Match)`
+@@HOLD symEnComma
+    t =    56.21s Press Application 'test.geom.host'[0.00, 0.00] -> (263.4, 581.5) for 4.0 seconds
+    t =    56.21s     Wait for test.geom.host to idle
+    t =    56.22s     Find the Application 'test.geom.host'
+    t =    56.24s     Check for interrupting elements affecting "Host" Application
+    t =    56.27s     Synthesize event
+    t =    56.27s         Find the Application 'test.geom.host'
+    t =    56.30s         Find the Application 'test.geom.host'
+    t =    56.33s         Find the Application 'test.geom.host'
+shot symEnComma timer 2.06
+shot symEnComma bg 2.68
+    t =    60.58s     Wait for test.geom.host to idle
+released symEnComma 4.37
+    t =    61.40s Checking existence of `Keyboard (First Match)`
+    t =    61.43s Find the Application 'test.geom.host'
+    t =    61.48s Checking existence of `Keyboard (First Match)`
+    t =    61.50s Checking existence of `Keyboard (First Match)`
+    t =    61.52s Checking existence of `Keyboard (First Match)`
+    t =    61.54s Checking existence of `Keyboard (First Match)`
+    t =    61.57s Checking existence of `Keyboard (First Match)`
+    t =    61.62s Checking existence of `Keyboard (First Match)`
+    t =    61.65s Checking existence of `Keyboard (First Match)`
+    t =    61.68s Checking existence of `Keyboard (First Match)`
+    t =    61.71s Checking existence of `Keyboard (First Match)`
+    t =    61.74s Checking existence of `Keyboard (First Match)`
+    t =    61.76s Checking existence of `Keyboard (First Match)`
+    t =    61.79s Checking existence of `Keyboard (First Match)`
+    t =    61.81s Checking existence of `Keyboard (First Match)`
+    t =    61.84s Checking existence of `Keyboard (First Match)`
+    t =    61.87s Checking existence of `Keyboard (First Match)`
+    t =    61.89s Checking existence of `Keyboard (First Match)`
+    t =    61.91s Checking existence of `Keyboard (First Match)`
+    t =    61.94s Checking existence of `Keyboard (First Match)`
+    t =    61.96s Checking existence of `Keyboard (First Match)`
+    t =    62.00s Checking existence of `Keyboard (First Match)`
+    t =    62.03s Checking existence of `Keyboard (First Match)`
+    t =    62.06s Checking existence of `Keyboard (First Match)`
+    t =    62.08s Checking existence of `Keyboard (First Match)`
+    t =    62.10s Checking existence of `Keyboard (First Match)`
+    t =    62.13s Checking existence of `Keyboard (First Match)`
+    t =    62.17s Checking existence of `Keyboard (First Match)`
+    t =    62.19s Checking existence of `Keyboard (First Match)`
+    t =    62.21s Checking existence of `Keyboard (First Match)`
+    t =    62.23s Tap Application 'test.geom.host'[0.00, 0.00] -> (25.1, 632.5)
+    t =    62.23s     Wait for test.geom.host to idle
+    t =    62.23s     Find the Application 'test.geom.host'
+    t =    62.26s     Check for interrupting elements affecting "Host" Application
+    t =    62.30s     Synthesize event
+    t =    62.30s         Find the Application 'test.geom.host'
+    t =    62.32s         Find the Application 'test.geom.host'
+    t =    62.35s         Find the Application 'test.geom.host'
+    t =    62.65s     Wait for test.geom.host to idle
+tap 123
+    t =    63.46s Checking existence of `Keyboard (First Match)`
+    t =    63.48s Checking existence of `"kbframe" StaticText`
+    t =    63.49s Find the "kbframe" StaticText
+    t =    63.49s Checking existence of `Keyboard (First Match)`
+    t =    63.51s Find the Application 'test.geom.host'
+    t =    63.57s Checking existence of `Keyboard (First Match)`
+    t =    63.62s Checking existence of `Keyboard (First Match)`
+    t =    63.64s Checking existence of `Keyboard (First Match)`
+    t =    63.66s Checking existence of `Keyboard (First Match)`
+    t =    63.67s Checking existence of `Keyboard (First Match)`
+    t =    63.69s Checking existence of `Keyboard (First Match)`
+    t =    63.71s Checking existence of `Keyboard (First Match)`
+    t =    63.74s Checking existence of `Keyboard (First Match)`
+    t =    63.76s Checking existence of `Keyboard (First Match)`
+    t =    63.78s Checking existence of `Keyboard (First Match)`
+    t =    63.81s Checking existence of `Keyboard (First Match)`
+    t =    63.84s Checking existence of `Keyboard (First Match)`
+    t =    63.86s Checking existence of `Keyboard (First Match)`
+    t =    63.88s Checking existence of `Keyboard (First Match)`
+    t =    63.91s Checking existence of `Keyboard (First Match)`
+    t =    63.93s Checking existence of `Keyboard (First Match)`
+    t =    63.96s Checking existence of `Keyboard (First Match)`
+    t =    63.99s Checking existence of `Keyboard (First Match)`
+    t =    64.01s Checking existence of `Keyboard (First Match)`
+    t =    64.03s Checking existence of `Keyboard (First Match)`
+    t =    64.05s Checking existence of `Keyboard (First Match)`
+    t =    64.07s Checking existence of `Keyboard (First Match)`
+    t =    64.09s Checking existence of `Keyboard (First Match)`
+    t =    64.11s Checking existence of `Keyboard (First Match)`
+    t =    64.13s Checking existence of `Keyboard (First Match)`
+    t =    64.15s Checking existence of `Keyboard (First Match)`
+    t =    64.17s Checking existence of `Keyboard (First Match)`
+    t =    64.19s Checking existence of `Keyboard (First Match)`
+    t =    64.21s Requesting snapshot of accessibility hierarchy for app with pid 43693
+    t =    64.34s Requesting snapshot of accessibility hierarchy for app with pid 43693
+    t =    64.37s Checking existence of `Keyboard (First Match)`
+    t =    64.39s Find the Application 'test.geom.host'
+    t =    64.44s Checking existence of `Keyboard (First Match)`
+    t =    64.46s Checking existence of `Keyboard (First Match)`
+    t =    64.48s Checking existence of `Keyboard (First Match)`
+    t =    64.51s Checking existence of `Keyboard (First Match)`
+    t =    64.53s Checking existence of `Keyboard (First Match)`
+    t =    64.55s Checking existence of `Keyboard (First Match)`
+    t =    64.57s Checking existence of `Keyboard (First Match)`
+    t =    64.60s Checking existence of `Keyboard (First Match)`
+    t =    64.62s Checking existence of `Keyboard (First Match)`
+    t =    64.64s Checking existence of `Keyboard (First Match)`
+    t =    64.66s Checking existence of `Keyboard (First Match)`
+    t =    64.69s Checking existence of `Keyboard (First Match)`
+    t =    64.72s Checking existence of `Keyboard (First Match)`
+    t =    64.74s Checking existence of `Keyboard (First Match)`
+    t =    64.77s Checking existence of `Keyboard (First Match)`
+    t =    64.79s Checking existence of `Keyboard (First Match)`
+    t =    64.81s Checking existence of `Keyboard (First Match)`
+    t =    64.83s Checking existence of `Keyboard (First Match)`
+    t =    64.86s Checking existence of `Keyboard (First Match)`
+    t =    64.88s Checking existence of `Keyboard (First Match)`
+    t =    64.90s Checking existence of `Keyboard (First Match)`
+    t =    64.92s Checking existence of `Keyboard (First Match)`
+    t =    64.95s Checking existence of `Keyboard (First Match)`
+    t =    64.97s Checking existence of `Keyboard (First Match)`
+    t =    64.99s Checking existence of `Keyboard (First Match)`
+    t =    65.01s Checking existence of `Keyboard (First Match)`
+    t =    65.03s Checking existence of `Keyboard (First Match)`
+    t =    65.05s Checking existence of `Keyboard (First Match)`
+dump num: 22 keys
+    t =    65.08s Checking existence of `Keyboard (First Match)`
+    t =    65.10s Find the Application 'test.geom.host'
+    t =    65.15s Checking existence of `Keyboard (First Match)`
+    t =    65.18s Checking existence of `Keyboard (First Match)`
+    t =    65.21s Checking existence of `Keyboard (First Match)`
+    t =    65.23s Checking existence of `Keyboard (First Match)`
+    t =    65.25s Checking existence of `Keyboard (First Match)`
+    t =    65.26s Checking existence of `Keyboard (First Match)`
+    t =    65.29s Checking existence of `Keyboard (First Match)`
+    t =    65.31s Checking existence of `Keyboard (First Match)`
+    t =    65.34s Checking existence of `Keyboard (First Match)`
+    t =    65.36s Checking existence of `Keyboard (First Match)`
+    t =    65.38s Checking existence of `Keyboard (First Match)`
+    t =    65.42s Checking existence of `Keyboard (First Match)`
+    t =    65.45s Checking existence of `Keyboard (First Match)`
+    t =    65.47s Checking existence of `Keyboard (First Match)`
+    t =    65.50s Checking existence of `Keyboard (First Match)`
+    t =    65.52s Checking existence of `Keyboard (First Match)`
+    t =    65.56s Checking existence of `Keyboard (First Match)`
+    t =    65.58s Checking existence of `Keyboard (First Match)`
+    t =    65.60s Checking existence of `Keyboard (First Match)`
+    t =    65.64s Checking existence of `Keyboard (First Match)`
+    t =    65.66s Checking existence of `Keyboard (First Match)`
+    t =    65.68s Checking existence of `Keyboard (First Match)`
+    t =    65.70s Checking existence of `Keyboard (First Match)`
+    t =    65.72s Checking existence of `Keyboard (First Match)`
+    t =    65.76s Checking existence of `Keyboard (First Match)`
+    t =    65.81s Checking existence of `Keyboard (First Match)`
+    t =    65.83s Checking existence of `Keyboard (First Match)`
+    t =    65.86s Checking existence of `Keyboard (First Match)`
+@@HOLD numDot
+    t =    65.89s Press Application 'test.geom.host'[0.00, 0.00] -> (261.3, 596.8) for 4.0 seconds
+    t =    65.89s     Wait for test.geom.host to idle
+    t =    65.89s     Find the Application 'test.geom.host'
+    t =    65.91s     Check for interrupting elements affecting "Host" Application
+    t =    65.95s     Synthesize event
+    t =    65.95s         Find the Application 'test.geom.host'
+    t =    65.97s         Find the Application 'test.geom.host'
+    t =    66.00s         Find the Application 'test.geom.host'
+shot numDot timer 2.09
+shot numDot bg 2.61
+    t =    70.24s     Wait for test.geom.host to idle
+released numDot 4.35
+    t =    71.05s Tear Down
+Test Case '-[KBUITests.KBTests testPlan]' passed (71.295 seconds).
+Test Suite 'KBTests' passed at 2026-12-12 16:00:07.426.
+	 Executed 1 test, with 0 failures (0 unexpected) in 71.295 (71.300) seconds
+Test Suite 'KBUITests.xctest' passed at 2026-12-12 16:00:07.427.
+	 Executed 1 test, with 0 failures (0 unexpected) in 71.295 (71.301) seconds
+Test Suite 'Selected tests' passed at 2026-12-12 16:00:07.427.
+	 Executed 1 test, with 0 failures (0 unexpected) in 71.295 (71.302) seconds
+2026-12-12 16:00:08.217 xcodebuild[42772:139094] [MT] IDETestOperationsObserverDebug: 80.552 elapsed -- Testing started completed.
+2026-12-12 16:00:08.217 xcodebuild[42772:139094] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-12 16:00:08.217 xcodebuild[42772:139094] [MT] IDETestOperationsObserverDebug: 80.552 sec, +80.552 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/KBUITest-dcifhlhqgiuuvjdtkcrdabpqnozv/Logs/Test/Test-Dummy-2026.12.12_15-58-43-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
+
+exit 0

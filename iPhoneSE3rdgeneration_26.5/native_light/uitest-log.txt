@@ -1,0 +1,15 @@
+plan: nav:数字;lpdrag:dragComma:，,-50;nav:数字;lpdrag:dragMinus:-,100;nav:数字;lpdrag:dragYen:¥,-50;nav:数字>符号;lpdrag:dragHash:#,45
+@@HOLD dragComma
+shot dragComma timer 4.05
+released dragComma 7.00
+@@HOLD dragMinus
+shot dragMinus timer 3.75
+released dragMinus 8.56
+nav: 没找到 数字
+@@HOLD dragYen
+shot dragYen timer 3.30
+released dragYen 7.97
+nav: 没找到 数字
+@@HOLD dragHash
+shot dragHash timer 3.35
+released dragHash 6.28
