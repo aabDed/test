@@ -1,0 +1,205 @@
+plan: dump:zh0;lp:zhL_q:q;lp:zhL_a:a;tap:数字|123|more|更多;dump:num;lpall:num:数字|123|more|更多;nav:数字|123|more|更多;tap:符号|#+=|symbols|更多符号;dump:sym;lpall:sym:数字|123|more|更多>符号|#+=|symbols|更多符号
+dump zh0: 32 keys
+@@HOLD zhL_q
+shot zhL_q timer 2.19
+shot zhL_q bg 2.81
+released zhL_q 4.52
+@@HOLD zhL_a
+shot zhL_a timer 2.16
+shot zhL_a bg 2.80
+released zhL_a 4.40
+tap 数字
+dump num: 32 keys
+@@HOLD num__002D
+shot num__002D timer 2.12
+shot num__002D bg 2.77
+released num__002D 4.34
+@@HOLD num__002F
+shot num__002F timer 2.13
+shot num__002F bg 2.77
+released num__002F 4.36
+@@HOLD num__FF1A
+shot num__FF1A timer 2.21
+shot num__FF1A bg 2.74
+released num__FF1A 4.39
+@@HOLD num__FF1B
+shot num__FF1B timer 2.16
+shot num__FF1B bg 2.78
+released num__FF1B 4.41
+lpall num: （ 不在，重新导航
+@@HOLD num__FF08
+shot num__FF08 timer 2.19
+shot num__FF08 bg 2.80
+released num__FF08 4.34
+lpall num: ） 不在，重新导航
+@@HOLD num__FF09
+shot num__FF09 timer 2.20
+shot num__FF09 bg 2.73
+released num__FF09 4.32
+lpall num: ¥ 不在，重新导航
+@@HOLD num__00A5
+shot num__00A5 timer 2.20
+shot num__00A5 bg 2.71
+released num__00A5 4.37
+@@HOLD num__0040
+shot num__0040 timer 2.23
+shot num__0040 bg 2.75
+released num__0040 4.41
+lpall num: “ 不在，重新导航
+@@HOLD num__201C
+shot num__201C timer 2.12
+shot num__201C bg 2.73
+released num__201C 4.32
+lpall num: ” 不在，重新导航
+@@HOLD num__201D
+shot num__201D timer 2.18
+shot num__201D bg 2.80
+released num__201D 4.32
+lpall num: 。 不在，重新导航
+@@HOLD num__3002
+shot num__3002 timer 2.15
+shot num__3002 bg 2.79
+released num__3002 4.35
+lpall num: ， 不在，重新导航
+@@HOLD num__FF0C
+shot num__FF0C timer 2.24
+shot num__FF0C bg 2.77
+released num__FF0C 4.37
+lpall num: 、 不在，重新导航
+@@HOLD num__3001
+shot num__3001 timer 2.17
+shot num__3001 bg 2.75
+released num__3001 4.35
+lpall num: ？ 不在，重新导航
+@@HOLD num__FF1F
+shot num__FF1F timer 2.13
+shot num__FF1F bg 2.76
+released num__FF1F 4.39
+lpall num: ！ 不在，重新导航
+@@HOLD num__FF01
+shot num__FF01 timer 2.16
+shot num__FF01 bg 2.79
+released num__FF01 4.38
+lpall num: . 不在，重新导航
+@@HOLD num__002E
+shot num__002E timer 2.15
+shot num__002E bg 2.78
+released num__002E 4.35
+nav: 没找到 数字|123|more|更多
+tap 符号
+dump sym: 32 keys
+@@HOLD sym__3010
+shot sym__3010 timer 2.17
+shot sym__3010 bg 2.80
+released sym__3010 4.42
+lpall sym: 】 不在，重新导航
+@@HOLD sym__3011
+shot sym__3011 timer 2.22
+shot sym__3011 bg 2.74
+released sym__3011 4.42
+lpall sym: ｛ 不在，重新导航
+@@HOLD sym__FF5B
+shot sym__FF5B timer 2.19
+shot sym__FF5B bg 2.73
+released sym__FF5B 4.38
+lpall sym: ｝ 不在，重新导航
+@@HOLD sym__FF5D
+shot sym__FF5D timer 2.19
+shot sym__FF5D bg 2.72
+released sym__FF5D 4.41
+lpall sym: # 不在，重新导航
+@@HOLD sym__0023
+shot sym__0023 timer 2.21
+shot sym__0023 bg 2.74
+released sym__0023 4.37
+lpall sym: % 不在，重新导航
+@@HOLD sym__0025
+shot sym__0025 timer 2.13
+shot sym__0025 bg 2.75
+released sym__0025 4.37
+lpall sym: ^ 不在，重新导航
+@@HOLD sym__005E
+shot sym__005E timer 2.13
+shot sym__005E bg 2.77
+released sym__005E 4.34
+lpall sym: * 不在，重新导航
+@@HOLD sym__002A
+shot sym__002A timer 2.17
+shot sym__002A bg 2.81
+released sym__002A 4.57
+lpall sym: + 不在，重新导航
+@@HOLD sym__002B
+shot sym__002B timer 2.23
+shot sym__002B bg 2.75
+released sym__002B 4.41
+lpall sym: = 不在，重新导航
+@@HOLD sym__003D
+shot sym__003D timer 2.17
+shot sym__003D bg 2.80
+released sym__003D 4.45
+lpall sym: _ 不在，重新导航
+@@HOLD sym__005F
+shot sym__005F timer 2.15
+shot sym__005F bg 2.78
+released sym__005F 4.40
+lpall sym: — 不在，重新导航
+@@HOLD sym__2014
+shot sym__2014 timer 2.15
+shot sym__2014 bg 2.78
+released sym__2014 4.37
+@@HOLD sym__005C
+shot sym__005C timer 2.14
+shot sym__005C bg 2.77
+released sym__005C 4.37
+lpall sym: ｜ 不在，重新导航
+@@HOLD sym__FF5C
+shot sym__FF5C timer 2.15
+shot sym__FF5C bg 2.78
+released sym__FF5C 4.35
+lpall sym: ～ 不在，重新导航
+@@HOLD sym__FF5E
+shot sym__FF5E timer 2.22
+shot sym__FF5E bg 2.74
+released sym__FF5E 4.41
+@@HOLD sym__300A
+shot sym__300A timer 2.13
+shot sym__300A bg 2.74
+released sym__300A 4.43
+lpall sym: 》 不在，重新导航
+@@HOLD sym__300B
+shot sym__300B timer 2.13
+shot sym__300B bg 2.74
+released sym__300B 4.33
+lpall sym: $ 不在，重新导航
+@@HOLD sym__0024
+shot sym__0024 timer 2.15
+shot sym__0024 bg 2.77
+released sym__0024 4.36
+@@HOLD sym__00B7
+shot sym__00B7 timer 2.17
+shot sym__00B7 bg 2.80
+released sym__00B7 4.40
+lpall sym: … 不在，重新导航
+@@HOLD sym__2026
+shot sym__2026 timer 2.20
+shot sym__2026 bg 2.73
+released sym__2026 4.38
+@@HOLD sym__FF0C
+shot sym__FF0C timer 2.13
+shot sym__FF0C bg 2.74
+released sym__FF0C 4.37
+lpall sym: ？ 不在，重新导航
+@@HOLD sym__FF1F
+shot sym__FF1F timer 2.22
+shot sym__FF1F bg 2.74
+released sym__FF1F 4.36
+lpall sym: ！ 不在，重新导航
+@@HOLD sym__FF01
+shot sym__FF01 timer 2.15
+shot sym__FF01 bg 2.76
+released sym__FF01 4.35
+lpall sym: ' 不在，重新导航
+@@HOLD sym__0027
+shot sym__0027 timer 2.14
+shot sym__0027 bg 2.78
+released sym__0027 4.39
